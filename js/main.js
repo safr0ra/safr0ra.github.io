@@ -17,6 +17,7 @@
   const emailBtn = document.getElementById("contact-email-btn");
   const emailCard = document.getElementById("contact-email-card");
   const emailText = document.getElementById("contact-email-text");
+  const PORTRAIT_PATH = "assets/images/portrait.jpg";
 
   /* --------------------------------------------------------------------------
      Utilities
@@ -78,28 +79,39 @@
      Smooth scrolling + active section
      -------------------------------------------------------------------------- */
 
-  navLinks.forEach(function (link) {
-    link.addEventListener("click", function (event) {
-      const hash = link.getAttribute("href");
-      if (!hash || hash === "#") return;
+  function scrollToHash(hash, updateHistory) {
+    if (!hash || hash === "#") return false;
+    const target = document.querySelector(hash);
+    if (!target) return false;
 
-      const target = document.querySelector(hash);
-      if (!target) return;
+    target.scrollIntoView({
+      behavior: prefersReducedMotion() ? "auto" : "smooth",
+      block: "start",
+    });
 
-      event.preventDefault();
-      closeNav();
-
-      target.scrollIntoView({
-        behavior: prefersReducedMotion() ? "auto" : "smooth",
-        block: "start",
-      });
-
+    if (updateHistory) {
       if (history.pushState) {
         history.pushState(null, "", hash);
       } else {
         window.location.hash = hash;
       }
-    });
+    }
+
+    return true;
+  }
+
+  document.addEventListener("click", function (event) {
+    const link = event.target.closest("a[href^='#']");
+    if (!link || link.hasAttribute("download")) return;
+    if (link.getAttribute("aria-disabled") === "true") return;
+
+    const hash = link.getAttribute("href");
+    if (!hash || hash === "#") return;
+    if (!document.querySelector(hash)) return;
+
+    event.preventDefault();
+    closeNav();
+    scrollToHash(hash, true);
   });
 
   function updateActiveNav() {
@@ -115,7 +127,13 @@
 
     navLinks.forEach(function (link) {
       const href = link.getAttribute("href");
-      link.classList.toggle("is-active", href === "#" + currentId);
+      const isActive = href === "#" + currentId;
+      link.classList.toggle("is-active", isActive);
+      if (isActive) {
+        link.setAttribute("aria-current", "true");
+      } else {
+        link.removeAttribute("aria-current");
+      }
     });
   }
 
@@ -220,6 +238,9 @@
     const image = document.getElementById("hero-portrait-image");
     if (!hero || !portrait || !image) return;
 
+    const portraitPath =
+      image.getAttribute("data-src") || PORTRAIT_PATH;
+
     function showPortrait() {
       if (!image.naturalWidth) return;
       portrait.hidden = false;
@@ -231,20 +252,35 @@
       portrait.hidden = true;
       portrait.classList.add("is-hidden");
       hero.classList.remove("has-portrait");
+      image.removeAttribute("src");
     }
 
     hidePortrait();
 
-    if (image.complete) {
-      if (image.naturalWidth > 0) {
-        showPortrait();
-      } else {
-        hidePortrait();
-      }
-    }
-
     image.addEventListener("load", showPortrait);
     image.addEventListener("error", hidePortrait);
+
+    function probe(method) {
+      return fetch(portraitPath, { method: method, cache: "no-store" }).then(function (response) {
+        if (response && response.ok) return true;
+        if (method === "HEAD" && response && response.status === 405) {
+          return probe("GET");
+        }
+        return false;
+      });
+    }
+
+    probe("HEAD")
+      .then(function (isAvailable) {
+        if (!isAvailable) {
+          hidePortrait();
+          return;
+        }
+        image.src = portraitPath;
+      })
+      .catch(function () {
+        hidePortrait();
+      });
   }
 
   /* --------------------------------------------------------------------------
@@ -265,6 +301,10 @@
       if (emailCard) {
         emailCard.hidden = true;
         emailCard.classList.add("is-hidden");
+      }
+      if (emailText) {
+        emailText.removeAttribute("href");
+        emailText.textContent = "";
       }
       return;
     }

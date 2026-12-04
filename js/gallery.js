@@ -294,6 +294,17 @@
     updateLightbox();
   }
 
+  function getFocusableElements() {
+    if (!lightboxEl) return [];
+    return Array.prototype.slice.call(
+      lightboxEl.querySelectorAll(
+        'button:not([hidden]), [href], input, select, textarea, video[controls], [tabindex]:not([tabindex="-1"])'
+      )
+    ).filter(function (el) {
+      return !el.hasAttribute("disabled") && el.offsetParent !== null;
+    });
+  }
+
   function bindLightboxControls() {
     if (!lightboxEl) return;
 
@@ -306,9 +317,38 @@
 
     document.addEventListener("keydown", function (event) {
       if (lightboxEl.hidden) return;
-      if (event.key === "Escape") closeLightbox();
-      if (event.key === "ArrowLeft") showPrev();
-      if (event.key === "ArrowRight") showNext();
+
+      if (event.key === "Escape") {
+        closeLightbox();
+        return;
+      }
+      if (event.key === "ArrowLeft") {
+        showPrev();
+        return;
+      }
+      if (event.key === "ArrowRight") {
+        showNext();
+        return;
+      }
+
+      if (event.key !== "Tab") return;
+
+      var focusable = getFocusableElements();
+      if (!focusable.length) {
+        event.preventDefault();
+        return;
+      }
+
+      var first = focusable[0];
+      var last = focusable[focusable.length - 1];
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     });
   }
 

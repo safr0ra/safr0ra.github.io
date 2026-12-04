@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://safr0ra.github.io/sitemap.xml

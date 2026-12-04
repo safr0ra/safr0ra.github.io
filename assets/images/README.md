@@ -31,3 +31,11 @@ Do not commit stock photos or AI-generated stand-ins.
 See [`gallery/README.md`](gallery/README.md) for the full workflow.
 
 Artwork metadata lives in `js/gallery-data.js`. The published site only shows entries listed there with real media files — empty categories and unfinished placeholders remain hidden.
+
+
+## Brand / SEO images
+
+Already included:
+
+- `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`
+- `og-share.jpg` — Open Graph / social sharing card (replace with a custom 1200×630 image if desired)
