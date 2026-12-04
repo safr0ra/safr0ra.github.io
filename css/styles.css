@@ -1196,6 +1196,15 @@ code {
   color: var(--color-text-muted);
 }
 
+.project-note {
+  margin: 0;
+  padding: 0.55rem 0.75rem;
+  border-left: 2px solid var(--color-burgundy);
+  color: var(--color-text-muted);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
 .project-body {
   display: grid;
   align-content: start;

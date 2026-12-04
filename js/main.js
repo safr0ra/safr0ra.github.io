@@ -373,6 +373,14 @@
     );
   }
 
+  function setupPersonalPortfolioScreenshot() {
+    setupProjectCoverImage(
+      "personal-portfolio-image",
+      "personal-portfolio-placeholder",
+      "assets/images/projects/personal-portfolio.jpg"
+    );
+  }
+
   function setupOptionalProjectGallery(galleryId, gridId, optionalImages) {
     const gallery = document.getElementById(galleryId);
     const grid = document.getElementById(gridId);
@@ -599,6 +607,7 @@
   setupDigitalChinaGallery();
   setupRelationalDatabasesScreenshot();
   setupCsharpProjectsScreenshot();
+  setupPersonalPortfolioScreenshot();
   setupEcommerceUxUiScreenshot();
   setupEcommerceUxUiGallery();
   setupContactEmail();
