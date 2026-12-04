@@ -44,7 +44,14 @@
           <li><a href="#education">Education</a></li>
           <li><a href="#experience">Experience</a></li>
           <li><a href="#contact">Contact</a></li>
-          <li><a class="nav-cta" href="#cv">Download CV</a></li>
+          <li>
+            <a
+              class="nav-cta js-cv-download is-hidden"
+              href="assets/documents/Arina_Safronova_CV.pdf"
+              download="Arina_Safronova_CV.pdf"
+              hidden
+            >Download CV</a>
+          </li>
         </ul>
       </nav>
     </div>
@@ -885,17 +892,19 @@
         </header>
         <div class="cv-actions">
           <a
-            class="btn btn-primary is-disabled"
-            href="assets/cv/arina-safronova-cv.pdf"
-            download
-            aria-disabled="true"
-            tabindex="-1"
+            class="btn btn-primary js-cv-download is-hidden"
             id="cv-download"
+            href="assets/documents/Arina_Safronova_CV.pdf"
+            download="Arina_Safronova_CV.pdf"
+            hidden
           >
             Download CV (PDF)
           </a>
-          <p class="placeholder-note" role="note">
-            <strong>Placeholder:</strong> Add your CV file at <code>assets/cv/arina-safronova-cv.pdf</code>, then enable this button in the markup.
+          <p class="cv-unavailable" id="cv-unavailable" role="status">
+            The CV download will appear here once
+            <code>Arina_Safronova_CV.pdf</code>
+            is published in
+            <code>assets/documents/</code>.
           </p>
         </div>
       </div>

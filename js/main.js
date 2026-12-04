@@ -146,6 +146,71 @@
   });
 
   /* --------------------------------------------------------------------------
+     CV download (hidden until PDF is available)
+     -------------------------------------------------------------------------- */
+
+  function setupCvDownloads() {
+    const config = window.SITE_CONFIG || {};
+    const cvPath =
+      typeof config.CV_PDF_PATH === "string" && config.CV_PDF_PATH.trim()
+        ? config.CV_PDF_PATH.trim()
+        : "assets/documents/Arina_Safronova_CV.pdf";
+    const links = document.querySelectorAll(".js-cv-download");
+    const unavailable = document.getElementById("cv-unavailable");
+
+    function setAvailable(isAvailable) {
+      links.forEach(function (link) {
+        link.href = cvPath;
+        link.setAttribute("download", "Arina_Safronova_CV.pdf");
+        if (isAvailable) {
+          link.hidden = false;
+          link.classList.remove("is-hidden");
+          link.removeAttribute("aria-disabled");
+          link.removeAttribute("tabindex");
+        } else {
+          link.hidden = true;
+          link.classList.add("is-hidden");
+          link.setAttribute("aria-disabled", "true");
+          link.setAttribute("tabindex", "-1");
+        }
+
+        const navItem = link.closest("li");
+        if (navItem) {
+          navItem.hidden = !isAvailable;
+        }
+      });
+
+      if (unavailable) {
+        unavailable.hidden = isAvailable;
+      }
+
+      document.body.classList.toggle("has-cv", isAvailable);
+    }
+
+    setAvailable(false);
+
+    function probe(method) {
+      return fetch(cvPath, { method: method, cache: "no-store" }).then(function (response) {
+        if (response && response.ok) {
+          return true;
+        }
+        if (method === "HEAD" && response && response.status === 405) {
+          return probe("GET");
+        }
+        return false;
+      });
+    }
+
+    probe("HEAD")
+      .then(function (isAvailable) {
+        setAvailable(Boolean(isAvailable));
+      })
+      .catch(function () {
+        setAvailable(false);
+      });
+  }
+
+  /* --------------------------------------------------------------------------
      Hero portrait (hidden until assets/images/portrait.jpg loads)
      -------------------------------------------------------------------------- */
 
@@ -267,6 +332,7 @@
 
   setupHeroPortrait();
   setupContactEmail();
+  setupCvDownloads();
   setupReveals();
   updateHeaderState();
   updateActiveNav();
