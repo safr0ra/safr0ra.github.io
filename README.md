@@ -17,7 +17,8 @@ No build step, backend, or paid services. Compatible with GitHub Pages.
 ```text
 ├── index.html              # Single-page portfolio
 ├── css/styles.css          # Dark Luxury visual system
-├── js/main.js              # Navigation, project filters, form helper, reveals
+├── js/main.js              # Navigation, project filters, contact email, reveals
+├── js/site-config.js       # Configurable contact email
 ├── js/gallery-data.js      # Design Gallery artwork entries
 ├── js/gallery.js           # Gallery filters + lightbox
 └── assets/
@@ -50,7 +51,7 @@ Then visit `http://localhost:8000`.
 
 ## Placeholders
 
-Content that is not yet available is clearly marked as placeholders (project screenshots, portrait, email address, CV file). The Design Gallery stays empty until real artworks are added in `js/gallery-data.js` — empty categories and unfinished placeholders remain hidden.
+Content that is not yet available is clearly marked as placeholders (project screenshots, portrait, CV file). Set `CONTACT_EMAIL` in `js/site-config.js` to reveal the email button. The Design Gallery stays empty until real artworks are added in `js/gallery-data.js` — empty categories and unfinished placeholders remain hidden.
 
 ## Profiles
 

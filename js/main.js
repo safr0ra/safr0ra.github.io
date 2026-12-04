@@ -1,6 +1,6 @@
 /**
  * Arina Safronova — Portfolio interactions
- * Navigation, smooth scrolling, project filters, form helper, reveals
+ * Navigation, smooth scrolling, project filters, contact email, reveals
  */
 
 (function () {
@@ -13,9 +13,10 @@
   const sections = document.querySelectorAll("main section[id]");
   const filterButtons = document.querySelectorAll("#projects .filter-btn");
   const projectCards = document.querySelectorAll(".project-card");
-  const contactForm = document.getElementById("contact-form");
-  const formStatus = document.getElementById("form-status");
   const footerYear = document.getElementById("footer-year");
+  const emailBtn = document.getElementById("contact-email-btn");
+  const emailCard = document.getElementById("contact-email-card");
+  const emailText = document.getElementById("contact-email-text");
 
   /* --------------------------------------------------------------------------
      Utilities
@@ -145,53 +146,41 @@
   });
 
   /* --------------------------------------------------------------------------
-     Contact form (mailto fallback — no backend)
+     Configurable contact email
      -------------------------------------------------------------------------- */
 
-  if (contactForm) {
-    contactForm.addEventListener("submit", function (event) {
-      event.preventDefault();
+  function setupContactEmail() {
+    const config = window.SITE_CONFIG || {};
+    const email = typeof config.CONTACT_EMAIL === "string" ? config.CONTACT_EMAIL.trim() : "";
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-      const nameInput = contactForm.querySelector("#contact-name");
-      const emailInput = contactForm.querySelector("#contact-email");
-      const messageInput = contactForm.querySelector("#contact-message");
-
-      const name = nameInput ? nameInput.value.trim() : "";
-      const email = emailInput ? emailInput.value.trim() : "";
-      const message = messageInput ? messageInput.value.trim() : "";
-
-      if (!name || !email || !message) {
-        if (formStatus) {
-          formStatus.textContent = "Please complete all fields before sending.";
-          formStatus.className = "form-status is-error";
-        }
-        return;
+    if (!email || !emailPattern.test(email)) {
+      if (emailBtn) {
+        emailBtn.hidden = true;
+        emailBtn.classList.add("is-hidden");
+        emailBtn.removeAttribute("href");
       }
-
-      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!emailPattern.test(email)) {
-        if (formStatus) {
-          formStatus.textContent = "Please enter a valid email address.";
-          formStatus.className = "form-status is-error";
-        }
-        return;
+      if (emailCard) {
+        emailCard.hidden = true;
+        emailCard.classList.add("is-hidden");
       }
+      return;
+    }
 
-      // Recipient email is a placeholder until a real address is provided.
-      const recipient = "email-placeholder@example.com";
-      const subject = encodeURIComponent("Portfolio inquiry from " + name);
-      const body = encodeURIComponent(
-        "Name: " + name + "\nEmail: " + email + "\n\n" + message
-      );
+    const mailto = "mailto:" + email;
 
-      if (formStatus) {
-        formStatus.textContent =
-          "Opening your email client… Replace the recipient placeholder with your address when ready.";
-        formStatus.className = "form-status is-success";
-      }
+    if (emailBtn) {
+      emailBtn.hidden = false;
+      emailBtn.classList.remove("is-hidden");
+      emailBtn.href = mailto;
+    }
 
-      window.location.href = "mailto:" + recipient + "?subject=" + subject + "&body=" + body;
-    });
+    if (emailCard && emailText) {
+      emailCard.hidden = false;
+      emailCard.classList.remove("is-hidden");
+      emailText.href = mailto;
+      emailText.textContent = email;
+    }
   }
 
   /* --------------------------------------------------------------------------
@@ -200,7 +189,7 @@
 
   function setupReveals() {
     const targets = document.querySelectorAll(
-      ".section-header, .about-grid, .profile-panels, .skills-primary, .skills-secondary, #projects .filter-bar, .project-featured, .projects-grid, #gallery .section-header, .gallery-empty, .gallery-grid, .timeline, .contact-grid, .cv-panel"
+      ".section-header, .about-grid, .profile-panels, .skills-primary, .skills-secondary, #projects .filter-bar, .project-featured, .projects-grid, #gallery .section-header, .gallery-empty, .gallery-grid, .timeline, .contact-cta-panel, .contact-cards, .cv-panel"
     );
 
     targets.forEach(function (el) {
@@ -239,6 +228,7 @@
     footerYear.textContent = String(new Date().getFullYear());
   }
 
+  setupContactEmail();
   setupReveals();
   updateHeaderState();
   updateActiveNav();
