@@ -9,7 +9,7 @@ Suggested filenames (JPEG or WebP):
 - `relational-databases.jpg` — cover for Relational Database Design & SQL (appears automatically when present)
 - `csharp-projects.jpg` — cover for C# & Object-Oriented Programming (appears automatically when present)
 - `ecommerce-ux-ui.jpg` — cover for E-commerce UX/UI Research & Design (appears automatically when present)
-- `website-quality-audit.jpg`
+- `website-quality-audit.jpg` — cover for Website Quality Audit & Software Testing (appears automatically when present)
 - `bridge-to-china.jpg`
 
 ## Digital China additional gallery (optional)
@@ -27,5 +27,13 @@ Upload Figma designs or research materials later with these exact names. They ap
 - `ecommerce-ux-ui-01.jpg`
 - `ecommerce-ux-ui-02.jpg`
 - `ecommerce-ux-ui-03.jpg`
+
+## Website Quality Audit additional gallery (optional)
+
+Upload audit screenshots or testing documentation later with these exact names. They appear automatically under the project when present; if missing, the gallery stays hidden.
+
+- `website-quality-audit-01.jpg`
+- `website-quality-audit-02.jpg`
+- `website-quality-audit-03.jpg`
 
 Do not commit fictional screenshots.
