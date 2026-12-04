@@ -373,25 +373,10 @@
     );
   }
 
-  function setupDigitalChinaGallery() {
-    const gallery = document.getElementById("digital-china-gallery");
-    const grid = document.getElementById("digital-china-gallery-grid");
+  function setupOptionalProjectGallery(galleryId, gridId, optionalImages) {
+    const gallery = document.getElementById(galleryId);
+    const grid = document.getElementById(gridId);
     if (!gallery || !grid) return;
-
-    const optionalImages = [
-      {
-        src: "assets/images/projects/digital-china-01.jpg",
-        alt: "Additional Digital China screenshot 1",
-      },
-      {
-        src: "assets/images/projects/digital-china-02.jpg",
-        alt: "Additional Digital China screenshot 2",
-      },
-      {
-        src: "assets/images/projects/digital-china-03.jpg",
-        alt: "Additional Digital China screenshot 3",
-      },
-    ];
 
     Promise.all(
       optionalImages.map(function (item) {
@@ -423,6 +408,48 @@
       gallery.hidden = false;
       gallery.classList.remove("is-hidden");
     });
+  }
+
+  function setupDigitalChinaGallery() {
+    setupOptionalProjectGallery("digital-china-gallery", "digital-china-gallery-grid", [
+      {
+        src: "assets/images/projects/digital-china-01.jpg",
+        alt: "Additional Digital China screenshot 1",
+      },
+      {
+        src: "assets/images/projects/digital-china-02.jpg",
+        alt: "Additional Digital China screenshot 2",
+      },
+      {
+        src: "assets/images/projects/digital-china-03.jpg",
+        alt: "Additional Digital China screenshot 3",
+      },
+    ]);
+  }
+
+  function setupEcommerceUxUiScreenshot() {
+    setupProjectCoverImage(
+      "ecommerce-ux-ui-image",
+      "ecommerce-ux-ui-placeholder",
+      "assets/images/projects/ecommerce-ux-ui.jpg"
+    );
+  }
+
+  function setupEcommerceUxUiGallery() {
+    setupOptionalProjectGallery("ecommerce-ux-ui-gallery", "ecommerce-ux-ui-gallery-grid", [
+      {
+        src: "assets/images/projects/ecommerce-ux-ui-01.jpg",
+        alt: "E-commerce UX/UI design or research material 1",
+      },
+      {
+        src: "assets/images/projects/ecommerce-ux-ui-02.jpg",
+        alt: "E-commerce UX/UI design or research material 2",
+      },
+      {
+        src: "assets/images/projects/ecommerce-ux-ui-03.jpg",
+        alt: "E-commerce UX/UI design or research material 3",
+      },
+    ]);
   }
 
   /* --------------------------------------------------------------------------
@@ -572,6 +599,8 @@
   setupDigitalChinaGallery();
   setupRelationalDatabasesScreenshot();
   setupCsharpProjectsScreenshot();
+  setupEcommerceUxUiScreenshot();
+  setupEcommerceUxUiGallery();
   setupContactEmail();
   setupCvDownloads();
   setupReveals();
