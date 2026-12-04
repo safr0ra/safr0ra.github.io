@@ -15,12 +15,15 @@ No build step, backend, or paid services. Compatible with GitHub Pages.
 ## Structure
 
 ```text
-├── index.html          # Single-page portfolio
-├── css/styles.css      # Dark Luxury visual system
-├── js/main.js          # Navigation, filters, form helper, reveals
+├── index.html              # Single-page portfolio
+├── css/styles.css          # Dark Luxury visual system
+├── js/main.js              # Navigation, project filters, form helper, reveals
+├── js/gallery-data.js      # Design Gallery artwork entries
+├── js/gallery.js           # Gallery filters + lightbox
 └── assets/
-    ├── cv/             # Place CV PDF here
-    └── images/         # Portrait, project, and gallery images
+    ├── cv/                 # Place CV PDF here
+    └── images/
+        └── gallery/        # Published gallery media (see README there)
 ```
 
 ## Sections
@@ -47,7 +50,7 @@ Then visit `http://localhost:8000`.
 
 ## Placeholders
 
-Content that is not yet available is clearly marked as placeholders (projects, experience, gallery assets, email address, CV file). Replace those notes and assets as real material is ready — do not invent qualifications or achievements.
+Content that is not yet available is clearly marked as placeholders (project screenshots, portrait, email address, CV file). The Design Gallery stays empty until real artworks are added in `js/gallery-data.js` — empty categories and unfinished placeholders remain hidden.
 
 ## Profiles
 

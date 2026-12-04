@@ -11,7 +11,7 @@
   const navToggle = document.querySelector(".nav-toggle");
   const navLinks = document.querySelectorAll(".site-nav a[href^='#']");
   const sections = document.querySelectorAll("main section[id]");
-  const filterButtons = document.querySelectorAll(".filter-btn");
+  const filterButtons = document.querySelectorAll("#projects .filter-btn");
   const projectCards = document.querySelectorAll(".project-card");
   const contactForm = document.getElementById("contact-form");
   const formStatus = document.getElementById("form-status");
@@ -200,7 +200,7 @@
 
   function setupReveals() {
     const targets = document.querySelectorAll(
-      ".section-header, .about-grid, .profile-panels, .skills-primary, .skills-secondary, .filter-bar, .project-featured, .projects-grid, .gallery-grid, .timeline, .contact-grid, .cv-panel"
+      ".section-header, .about-grid, .profile-panels, .skills-primary, .skills-secondary, #projects .filter-bar, .project-featured, .projects-grid, #gallery .section-header, .gallery-empty, .gallery-grid, .timeline, .contact-grid, .cv-panel"
     );
 
     targets.forEach(function (el) {

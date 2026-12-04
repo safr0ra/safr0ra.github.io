@@ -625,86 +625,56 @@
           <p class="section-index">04</p>
           <h2 id="gallery-heading" class="section-title">Design Gallery</h2>
           <p class="section-intro">
-            A curated space for visual and interface design work. Items below are ready for your assets.
+            Academic and personal design work across photo editing, illustration, animation, UI/UX and digital art.
           </p>
         </header>
 
-        <ul class="gallery-grid">
-          <li class="gallery-item">
-            <figure>
-              <div class="placeholder-media gallery-placeholder">
-                <span class="placeholder-label">Design asset 01</span>
-                <span class="placeholder-hint">Add image or mockup</span>
-              </div>
-              <figcaption>
-                <span class="gallery-caption-title">Design Title Placeholder</span>
-                <span class="gallery-caption-meta">Category · Year</span>
-              </figcaption>
-            </figure>
-          </li>
-          <li class="gallery-item">
-            <figure>
-              <div class="placeholder-media gallery-placeholder">
-                <span class="placeholder-label">Design asset 02</span>
-                <span class="placeholder-hint">Add image or mockup</span>
-              </div>
-              <figcaption>
-                <span class="gallery-caption-title">Design Title Placeholder</span>
-                <span class="gallery-caption-meta">Category · Year</span>
-              </figcaption>
-            </figure>
-          </li>
-          <li class="gallery-item">
-            <figure>
-              <div class="placeholder-media gallery-placeholder">
-                <span class="placeholder-label">Design asset 03</span>
-                <span class="placeholder-hint">Add image or mockup</span>
-              </div>
-              <figcaption>
-                <span class="gallery-caption-title">Design Title Placeholder</span>
-                <span class="gallery-caption-meta">Category · Year</span>
-              </figcaption>
-            </figure>
-          </li>
-          <li class="gallery-item">
-            <figure>
-              <div class="placeholder-media gallery-placeholder">
-                <span class="placeholder-label">Design asset 04</span>
-                <span class="placeholder-hint">Add image or mockup</span>
-              </div>
-              <figcaption>
-                <span class="gallery-caption-title">Design Title Placeholder</span>
-                <span class="gallery-caption-meta">Category · Year</span>
-              </figcaption>
-            </figure>
-          </li>
-          <li class="gallery-item">
-            <figure>
-              <div class="placeholder-media gallery-placeholder">
-                <span class="placeholder-label">Design asset 05</span>
-                <span class="placeholder-hint">Add image or mockup</span>
-              </div>
-              <figcaption>
-                <span class="gallery-caption-title">Design Title Placeholder</span>
-                <span class="gallery-caption-meta">Category · Year</span>
-              </figcaption>
-            </figure>
-          </li>
-          <li class="gallery-item">
-            <figure>
-              <div class="placeholder-media gallery-placeholder">
-                <span class="placeholder-label">Design asset 06</span>
-                <span class="placeholder-hint">Add image or mockup</span>
-              </div>
-              <figcaption>
-                <span class="gallery-caption-title">Design Title Placeholder</span>
-                <span class="gallery-caption-meta">Category · Year</span>
-              </figcaption>
-            </figure>
-          </li>
-        </ul>
+        <div
+          class="gallery-filters filter-bar is-hidden"
+          id="gallery-filters"
+          role="group"
+          aria-label="Filter gallery by category"
+          hidden
+        ></div>
+
+        <ul class="gallery-grid" id="gallery-grid" aria-live="polite"></ul>
+
+        <p class="gallery-empty" id="gallery-empty" role="status">
+          Design works will appear here as they are published. Add artwork entries in
+          <code>js/gallery-data.js</code> and media files under <code>assets/images/gallery/</code>.
+        </p>
       </div>
     </section>
+
+    <div
+      class="lightbox"
+      id="lightbox"
+      hidden
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="lightbox-title"
+    >
+      <div class="lightbox-backdrop" data-lightbox-close></div>
+      <div class="lightbox-dialog">
+        <button class="lightbox-close" type="button" data-lightbox-close aria-label="Close gallery viewer">
+          <span aria-hidden="true">×</span>
+        </button>
+        <button class="lightbox-nav lightbox-prev" type="button" aria-label="Previous artwork">
+          <span aria-hidden="true">‹</span>
+        </button>
+        <button class="lightbox-nav lightbox-next" type="button" aria-label="Next artwork">
+          <span aria-hidden="true">›</span>
+        </button>
+        <div class="lightbox-media" id="lightbox-media"></div>
+        <div class="lightbox-meta">
+          <p class="lightbox-category" id="lightbox-category"></p>
+          <h3 class="lightbox-title" id="lightbox-title"></h3>
+          <p class="lightbox-description" id="lightbox-description"></p>
+          <p class="lightbox-software" id="lightbox-software"></p>
+          <p class="lightbox-count" id="lightbox-count" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
 
     <!-- 6. Education -->
     <section class="section" id="education" aria-labelledby="education-heading">
@@ -882,6 +852,8 @@
     </div>
   </footer>
 
+  <script src="js/gallery-data.js" defer></script>
+  <script src="js/gallery.js" defer></script>
   <script src="js/main.js" defer></script>
 </body>
 </html>
