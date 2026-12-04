@@ -304,6 +304,67 @@
     });
   }
 
+  function setupProjectCoverImage(imageId, placeholderId, fallbackPath) {
+    const image = document.getElementById(imageId);
+    const placeholder = document.getElementById(placeholderId);
+    if (!image) return;
+
+    const imagePath = image.getAttribute("data-src") || fallbackPath;
+
+    function clearLoadingStyles() {
+      image.style.opacity = "";
+      image.style.position = "";
+      image.style.inset = "";
+    }
+
+    function showImage() {
+      if (!image.naturalWidth) return;
+      clearLoadingStyles();
+      image.hidden = false;
+      image.classList.remove("is-hidden");
+      if (placeholder) {
+        placeholder.hidden = true;
+        placeholder.classList.add("is-hidden");
+      }
+    }
+
+    function showPlaceholder() {
+      clearLoadingStyles();
+      image.hidden = true;
+      image.classList.add("is-hidden");
+      image.removeAttribute("src");
+      if (placeholder) {
+        placeholder.hidden = false;
+        placeholder.classList.remove("is-hidden");
+      }
+    }
+
+    showPlaceholder();
+    image.addEventListener("load", showImage);
+    image.addEventListener("error", showPlaceholder);
+
+    probeAsset(imagePath).then(function (isAvailable) {
+      if (!isAvailable) {
+        showPlaceholder();
+        return;
+      }
+      image.hidden = false;
+      image.classList.remove("is-hidden");
+      image.style.opacity = "0";
+      image.style.position = "absolute";
+      image.style.inset = "0";
+      image.src = imagePath;
+    });
+  }
+
+  function setupRelationalDatabasesScreenshot() {
+    setupProjectCoverImage(
+      "relational-databases-image",
+      "relational-databases-placeholder",
+      "assets/images/projects/relational-databases.jpg"
+    );
+  }
+
   function setupDigitalChinaGallery() {
     const gallery = document.getElementById("digital-china-gallery");
     const grid = document.getElementById("digital-china-gallery-grid");
@@ -501,6 +562,7 @@
   setupHeroPortrait();
   setupDigitalChinaScreenshot();
   setupDigitalChinaGallery();
+  setupRelationalDatabasesScreenshot();
   setupContactEmail();
   setupCvDownloads();
   setupReveals();

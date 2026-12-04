@@ -6,7 +6,7 @@ Suggested filenames (JPEG or WebP):
 
 - `digital-china.jpg` — featured cover for Digital China
 - `personal-portfolio.jpg`
-- `relational-databases.jpg`
+- `relational-databases.jpg` — cover for Relational Database Design & SQL (appears automatically when present)
 - `csharp-projects.jpg`
 - `ecommerce-ux-ui.jpg`
 - `website-quality-audit.jpg`
