@@ -1178,7 +1178,7 @@ code {
 }
 
 .project-card-image.is-hidden,
-#relational-databases-placeholder.is-hidden {
+.project-image-slot.is-hidden {
   display: none !important;
 }
 
