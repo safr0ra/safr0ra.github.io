@@ -624,6 +624,98 @@ code {
   border-bottom: 1px solid var(--color-border-strong);
 }
 
+.profile-panels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-xl);
+  margin-top: var(--space-3xl);
+}
+
+.profile-panel {
+  padding: var(--space-xl);
+  border: 1px solid var(--color-border);
+  background: rgba(25, 25, 29, 0.45);
+}
+
+.profile-panel-wide {
+  grid-column: 1 / -1;
+}
+
+.profile-panel-title {
+  margin-bottom: var(--space-lg);
+  font-size: clamp(1.45rem, 2vw, 1.75rem);
+}
+
+.detail-list {
+  display: grid;
+  gap: 0;
+}
+
+.detail-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: var(--space-md);
+  align-items: baseline;
+  padding: 0.85rem 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.detail-row:last-child {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.detail-row dt {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--color-text);
+}
+
+.detail-row dd {
+  margin: 0;
+  text-align: right;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--color-text-muted);
+}
+
+.strength-list,
+.preference-list {
+  display: grid;
+  gap: 0;
+}
+
+.strength-list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--space-xl);
+}
+
+.strength-list li,
+.preference-list li {
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+}
+
+.strength-list li:nth-child(-n + 2),
+.preference-list li:first-child {
+  border-top: 1px solid var(--color-border);
+}
+
+.preference-list li {
+  padding-left: 0;
+}
+
+.preference-list li::before {
+  content: "";
+  display: inline-block;
+  width: 0.4rem;
+  height: 0.4rem;
+  margin-right: 0.75rem;
+  border-radius: 50%;
+  background: var(--color-accent);
+  vertical-align: 0.15em;
+}
+
 /* --------------------------------------------------------------------------
    Skills
    -------------------------------------------------------------------------- */
@@ -886,6 +978,12 @@ code {
   color: var(--color-text-subtle);
 }
 
+.timeline-note {
+  margin-top: var(--space-md);
+  max-width: 36rem;
+  color: var(--color-text-muted);
+}
+
 /* --------------------------------------------------------------------------
    Contact
    -------------------------------------------------------------------------- */
@@ -1127,8 +1225,13 @@ code {
   .about-grid,
   .contact-grid,
   .skills-grid,
-  .projects-grid {
+  .projects-grid,
+  .profile-panels {
     grid-template-columns: 1fr;
+  }
+
+  .profile-panel-wide {
+    grid-column: auto;
   }
 
   .gallery-grid {
@@ -1213,8 +1316,26 @@ code {
 
   .cv-panel,
   .contact-form,
-  .about-meta {
+  .about-meta,
+  .profile-panel {
     padding: var(--space-xl);
+  }
+
+  .strength-list {
+    grid-template-columns: 1fr;
+  }
+
+  .strength-list li:nth-child(2) {
+    border-top: none;
+  }
+
+  .detail-row {
+    grid-template-columns: 1fr;
+    gap: var(--space-2xs);
+  }
+
+  .detail-row dd {
+    text-align: left;
   }
 
   .footer-inner {

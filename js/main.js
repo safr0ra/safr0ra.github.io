@@ -200,7 +200,7 @@
 
   function setupReveals() {
     const targets = document.querySelectorAll(
-      ".section-header, .about-grid, .skills-grid, .filter-bar, .projects-grid, .gallery-grid, .timeline, .contact-grid, .cv-panel"
+      ".section-header, .about-grid, .profile-panels, .skills-grid, .filter-bar, .projects-grid, .gallery-grid, .timeline, .contact-grid, .cv-panel"
     );
 
     targets.forEach(function (el) {
