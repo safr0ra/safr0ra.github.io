@@ -489,6 +489,31 @@
     );
   }
 
+  function setupBridgeToChinaScreenshot() {
+    setupProjectCoverImage(
+      "bridge-to-china-image",
+      "bridge-to-china-placeholder",
+      "assets/images/projects/bridge-to-china.jpg"
+    );
+  }
+
+  function setupBridgeToChinaGallery() {
+    setupOptionalProjectGallery("bridge-to-china-gallery", "bridge-to-china-gallery-grid", [
+      {
+        src: "assets/images/projects/bridge-to-china-01.jpg",
+        alt: "Bridge to China BPMN diagram or business documentation 1",
+      },
+      {
+        src: "assets/images/projects/bridge-to-china-02.jpg",
+        alt: "Bridge to China BPMN diagram or business documentation 2",
+      },
+      {
+        src: "assets/images/projects/bridge-to-china-03.jpg",
+        alt: "Bridge to China BPMN diagram or business documentation 3",
+      },
+    ]);
+  }
+
   /* --------------------------------------------------------------------------
      Hero portrait (hidden until assets/images/portrait.jpg loads)
      -------------------------------------------------------------------------- */
@@ -641,6 +666,8 @@
   setupEcommerceUxUiGallery();
   setupWebsiteQualityAuditScreenshot();
   setupWebsiteQualityAuditGallery();
+  setupBridgeToChinaScreenshot();
+  setupBridgeToChinaGallery();
   setupContactEmail();
   setupCvDownloads();
   setupReveals();

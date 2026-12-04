@@ -10,7 +10,7 @@ Suggested filenames (JPEG or WebP):
 - `csharp-projects.jpg` — cover for C# & Object-Oriented Programming (appears automatically when present)
 - `ecommerce-ux-ui.jpg` — cover for E-commerce UX/UI Research & Design (appears automatically when present)
 - `website-quality-audit.jpg` — cover for Website Quality Audit & Software Testing (appears automatically when present)
-- `bridge-to-china.jpg`
+- `bridge-to-china.jpg` — cover for Bridge to China — Online Language School (appears automatically when present; academic concept, not an operating company)
 
 ## Digital China additional gallery (optional)
 
@@ -35,5 +35,13 @@ Upload audit screenshots or testing documentation later with these exact names. 
 - `website-quality-audit-01.jpg`
 - `website-quality-audit-02.jpg`
 - `website-quality-audit-03.jpg`
+
+## Bridge to China additional gallery (optional)
+
+Upload BPMN diagrams or business documentation later with these exact names. They appear automatically under the project when present; if missing, the gallery stays hidden.
+
+- `bridge-to-china-01.jpg`
+- `bridge-to-china-02.jpg`
+- `bridge-to-china-03.jpg`
 
 Do not commit fictional screenshots.
