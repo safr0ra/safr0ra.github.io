@@ -229,6 +229,80 @@
   }
 
   /* --------------------------------------------------------------------------
+     Featured project screenshot (Digital China)
+     -------------------------------------------------------------------------- */
+
+  function setupDigitalChinaScreenshot() {
+    const image = document.getElementById("digital-china-image");
+    const placeholder = document.getElementById("digital-china-placeholder");
+    if (!image) return;
+
+    const imagePath =
+      image.getAttribute("data-src") || "assets/images/projects/digital-china.jpg";
+
+    function clearLoadingStyles() {
+      image.style.opacity = "";
+      image.style.position = "";
+      image.style.inset = "";
+    }
+
+    function showImage() {
+      if (!image.naturalWidth) return;
+      clearLoadingStyles();
+      image.hidden = false;
+      image.classList.remove("is-hidden");
+      if (placeholder) {
+        placeholder.hidden = true;
+        placeholder.classList.add("is-hidden");
+      }
+    }
+
+    function showPlaceholder() {
+      clearLoadingStyles();
+      image.hidden = true;
+      image.classList.add("is-hidden");
+      image.removeAttribute("src");
+      if (placeholder) {
+        placeholder.hidden = false;
+        placeholder.classList.remove("is-hidden");
+      }
+    }
+
+    showPlaceholder();
+    image.addEventListener("load", showImage);
+    image.addEventListener("error", showPlaceholder);
+
+    function probe(method) {
+      return fetch(imagePath, { method: method, cache: "no-store" }).then(function (response) {
+        if (response && response.ok) return true;
+        if (method === "HEAD" && response && response.status === 405) {
+          return probe("GET");
+        }
+        return false;
+      });
+    }
+
+    probe("HEAD")
+      .then(function (isAvailable) {
+        if (!isAvailable) {
+          showPlaceholder();
+          return;
+        }
+        // Keep the image in layout (not display:none) so the browser can load it,
+        // but leave it invisible until the load handler reveals it.
+        image.hidden = false;
+        image.classList.remove("is-hidden");
+        image.style.opacity = "0";
+        image.style.position = "absolute";
+        image.style.inset = "0";
+        image.src = imagePath;
+      })
+      .catch(function () {
+        showPlaceholder();
+      });
+  }
+
+  /* --------------------------------------------------------------------------
      Hero portrait (hidden until assets/images/portrait.jpg loads)
      -------------------------------------------------------------------------- */
 
@@ -371,6 +445,7 @@
   }
 
   setupHeroPortrait();
+  setupDigitalChinaScreenshot();
   setupContactEmail();
   setupCvDownloads();
   setupReveals();
