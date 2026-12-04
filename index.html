@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Arina Safronova — Web Technologies Student & Aspiring Full-Stack Developer based in Tallinn, Estonia. Portfolio of projects, skills, and design work.">
+  <meta name="author" content="Arina Safronova">
+  <meta name="theme-color" content="#0C0C0E">
+  <title>Arina Safronova — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <a class="logo" href="#home" aria-label="Arina Safronova — Home">
+        <span class="logo-mark">AS</span>
+        <span class="logo-text">Arina Safronova</span>
+      </a>
+
+      <button
+        class="nav-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="site-nav"
+        aria-label="Open menu"
+      >
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a class="nav-cta" href="#cv">Download CV</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 1. Home -->
+    <section class="hero" id="home" aria-labelledby="hero-name">
+      <div class="hero-media" aria-hidden="true">
+        <div class="placeholder-media hero-placeholder">
+          <span class="placeholder-label">Portrait placeholder</span>
+          <span class="placeholder-hint">Replace with professional photo</span>
+        </div>
+      </div>
+      <div class="hero-content">
+        <p class="hero-eyebrow">Tallinn, Estonia</p>
+        <h1 id="hero-name" class="hero-name">Arina Safronova</h1>
+        <p class="hero-lede">
+          Web Technologies Student &amp; Aspiring Full-Stack Developer seeking an IT internship for Summer 2027.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projects">View Projects</a>
+          <a class="btn btn-ghost" href="#contact">Get in Touch</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. About Me -->
+    <section class="section" id="about" aria-labelledby="about-heading">
+      <div class="section-inner">
+        <header class="section-header">
+          <p class="section-index">01</p>
+          <h2 id="about-heading" class="section-title">About Me</h2>
+        </header>
+
+        <div class="about-grid">
+          <div class="about-copy">
+            <p class="lead">
+              I am a second-year Web Technologies student at the Estonian Entrepreneurship University of Applied Sciences (Mainor), based in Tallinn.
+            </p>
+            <p>
+              My interests span frontend and backend development, full-stack systems, databases, and digital design. I am building a foundation across these areas and looking for an IT internship in Summer 2027 to grow through real project work.
+            </p>
+            <p class="placeholder-note" role="note">
+              <strong>Placeholder:</strong> Add a short personal story, values, or learning focus here when ready.
+            </p>
+          </div>
+
+          <aside class="about-meta" aria-label="Profile details">
+            <dl class="meta-list">
+              <div class="meta-item">
+                <dt>Location</dt>
+                <dd>Tallinn, Estonia</dd>
+              </div>
+              <div class="meta-item">
+                <dt>Focus</dt>
+                <dd>Full-stack &amp; digital design</dd>
+              </div>
+              <div class="meta-item">
+                <dt>Availability</dt>
+                <dd>IT internship — Summer 2027</dd>
+              </div>
+              <div class="meta-item">
+                <dt>Profiles</dt>
+                <dd class="meta-links">
+                  <a href="https://github.com/safr0ra" target="_blank" rel="noopener noreferrer">GitHub</a>
+                  <a href="https://www.linkedin.com/in/arina-safronova-70097b381/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                </dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Technical Skills -->
+    <section class="section section-surface" id="skills" aria-labelledby="skills-heading">
+      <div class="section-inner">
+        <header class="section-header">
+          <p class="section-index">02</p>
+          <h2 id="skills-heading" class="section-title">Technical Skills</h2>
+          <p class="section-intro">
+            Areas of study and practice. Proficiency levels and tool lists will be refined as learning progresses.
+          </p>
+        </header>
+
+        <ul class="skills-grid">
+          <li class="skill-block">
+            <h3 class="skill-title">Frontend Development</h3>
+            <p class="skill-desc">Building interfaces and user-facing experiences for the web.</p>
+            <p class="placeholder-note" role="note"><strong>Placeholder:</strong> List languages, frameworks, and tools (e.g. HTML, CSS, JavaScript).</p>
+          </li>
+          <li class="skill-block">
+            <h3 class="skill-title">Backend Development</h3>
+            <p class="skill-desc">Server-side logic, APIs, and application architecture.</p>
+            <p class="placeholder-note" role="note"><strong>Placeholder:</strong> List languages, frameworks, and tools.</p>
+          </li>
+          <li class="skill-block">
+            <h3 class="skill-title">Full-Stack Development</h3>
+            <p class="skill-desc">Connecting client and server into complete web applications.</p>
+            <p class="placeholder-note" role="note"><strong>Placeholder:</strong> Note stack preferences and related tools.</p>
+          </li>
+          <li class="skill-block">
+            <h3 class="skill-title">Databases</h3>
+            <p class="skill-desc">Data modelling, queries, and persistence for applications.</p>
+            <p class="placeholder-note" role="note"><strong>Placeholder:</strong> List database systems and related skills.</p>
+          </li>
+          <li class="skill-block">
+            <h3 class="skill-title">Digital Design</h3>
+            <p class="skill-desc">Visual design for digital products and presentation.</p>
+            <p class="placeholder-note" role="note"><strong>Placeholder:</strong> List design tools and focus areas.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 4. Projects -->
+    <section class="section" id="projects" aria-labelledby="projects-heading">
+      <div class="section-inner">
+        <header class="section-header">
+          <p class="section-index">03</p>
+          <h2 id="projects-heading" class="section-title">Projects</h2>
+          <p class="section-intro">
+            Selected work will appear here. Cards below are structural placeholders ready for real projects.
+          </p>
+        </header>
+
+        <div class="filter-bar" role="group" aria-label="Filter projects by category">
+          <button class="filter-btn is-active" type="button" data-filter="all">All</button>
+          <button class="filter-btn" type="button" data-filter="frontend">Frontend</button>
+          <button class="filter-btn" type="button" data-filter="backend">Backend</button>
+          <button class="filter-btn" type="button" data-filter="fullstack">Full-Stack</button>
+          <button class="filter-btn" type="button" data-filter="design">Design</button>
+        </div>
+
+        <ul class="projects-grid">
+          <li class="project-card" data-category="frontend">
+            <article>
+              <div class="project-media">
+                <div class="placeholder-media">
+                  <span class="placeholder-label">Project image</span>
+                  <span class="placeholder-hint">Add screenshot or cover</span>
+                </div>
+              </div>
+              <div class="project-body">
+                <p class="project-category">Frontend</p>
+                <h3 class="project-title">Project Title Placeholder</h3>
+                <p class="project-summary">
+                  Short description placeholder. Replace with the project overview, your role, and key outcomes.
+                </p>
+                <p class="placeholder-note" role="note"><strong>Placeholder:</strong> Tech stack, live demo, and repository links.</p>
+                <div class="project-links">
+                  <a class="text-link is-disabled" href="#" aria-disabled="true" tabindex="-1">Live Demo</a>
+                  <a class="text-link is-disabled" href="#" aria-disabled="true" tabindex="-1">Repository</a>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <li class="project-card" data-category="backend">
+            <article>
+              <div class="project-media">
+                <div class="placeholder-media">
+                  <span class="placeholder-label">Project image</span>
+                  <span class="placeholder-hint">Add screenshot or cover</span>
+                </div>
+              </div>
+              <div class="project-body">
+                <p class="project-category">Backend</p>
+                <h3 class="project-title">Project Title Placeholder</h3>
+                <p class="project-summary">
+                  Short description placeholder. Replace with the project overview, your role, and key outcomes.
+                </p>
+                <p class="placeholder-note" role="note"><strong>Placeholder:</strong> Tech stack, live demo, and repository links.</p>
+                <div class="project-links">
+                  <a class="text-link is-disabled" href="#" aria-disabled="true" tabindex="-1">Live Demo</a>
+                  <a class="text-link is-disabled" href="#" aria-disabled="true" tabindex="-1">Repository</a>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <li class="project-card" data-category="fullstack">
+            <article>
+              <div class="project-media">
+                <div class="placeholder-media">
+                  <span class="placeholder-label">Project image</span>
+                  <span class="placeholder-hint">Add screenshot or cover</span>
+                </div>
+              </div>
+              <div class="project-body">
+                <p class="project-category">Full-Stack</p>
+                <h3 class="project-title">Project Title Placeholder</h3>
+                <p class="project-summary">
+                  Short description placeholder. Replace with the project overview, your role, and key outcomes.
+                </p>
+                <p class="placeholder-note" role="note"><strong>Placeholder:</strong> Tech stack, live demo, and repository links.</p>
+                <div class="project-links">
+                  <a class="text-link is-disabled" href="#" aria-disabled="true" tabindex="-1">Live Demo</a>
+                  <a class="text-link is-disabled" href="#" aria-disabled="true" tabindex="-1">Repository</a>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <li class="project-card" data-category="design">
+            <article>
+              <div class="project-media">
+                <div class="placeholder-media">
+                  <span class="placeholder-label">Project image</span>
+                  <span class="placeholder-hint">Add screenshot or cover</span>
+                </div>
+              </div>
+              <div class="project-body">
+                <p class="project-category">Design</p>
+                <h3 class="project-title">Project Title Placeholder</h3>
+                <p class="project-summary">
+                  Short description placeholder. Replace with the project overview, your role, and key outcomes.
+                </p>
+                <p class="placeholder-note" role="note"><strong>Placeholder:</strong> Tools used and case study link.</p>
+                <div class="project-links">
+                  <a class="text-link is-disabled" href="#" aria-disabled="true" tabindex="-1">Case Study</a>
+                </div>
+              </div>
+            </article>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 5. Design Gallery -->
+    <section class="section section-surface" id="gallery" aria-labelledby="gallery-heading">
+      <div class="section-inner">
+        <header class="section-header">
+          <p class="section-index">04</p>
+          <h2 id="gallery-heading" class="section-title">Design Gallery</h2>
+          <p class="section-intro">
+            A curated space for visual and interface design work. Items below are ready for your assets.
+          </p>
+        </header>
+
+        <ul class="gallery-grid">
+          <li class="gallery-item">
+            <figure>
+              <div class="placeholder-media gallery-placeholder">
+                <span class="placeholder-label">Design asset 01</span>
+                <span class="placeholder-hint">Add image or mockup</span>
+              </div>
+              <figcaption>
+                <span class="gallery-caption-title">Design Title Placeholder</span>
+                <span class="gallery-caption-meta">Category · Year</span>
+              </figcaption>
+            </figure>
+          </li>
+          <li class="gallery-item">
+            <figure>
+              <div class="placeholder-media gallery-placeholder">
+                <span class="placeholder-label">Design asset 02</span>
+                <span class="placeholder-hint">Add image or mockup</span>
+              </div>
+              <figcaption>
+                <span class="gallery-caption-title">Design Title Placeholder</span>
+                <span class="gallery-caption-meta">Category · Year</span>
+              </figcaption>
+            </figure>
+          </li>
+          <li class="gallery-item">
+            <figure>
+              <div class="placeholder-media gallery-placeholder">
+                <span class="placeholder-label">Design asset 03</span>
+                <span class="placeholder-hint">Add image or mockup</span>
+              </div>
+              <figcaption>
+                <span class="gallery-caption-title">Design Title Placeholder</span>
+                <span class="gallery-caption-meta">Category · Year</span>
+              </figcaption>
+            </figure>
+          </li>
+          <li class="gallery-item">
+            <figure>
+              <div class="placeholder-media gallery-placeholder">
+                <span class="placeholder-label">Design asset 04</span>
+                <span class="placeholder-hint">Add image or mockup</span>
+              </div>
+              <figcaption>
+                <span class="gallery-caption-title">Design Title Placeholder</span>
+                <span class="gallery-caption-meta">Category · Year</span>
+              </figcaption>
+            </figure>
+          </li>
+          <li class="gallery-item">
+            <figure>
+              <div class="placeholder-media gallery-placeholder">
+                <span class="placeholder-label">Design asset 05</span>
+                <span class="placeholder-hint">Add image or mockup</span>
+              </div>
+              <figcaption>
+                <span class="gallery-caption-title">Design Title Placeholder</span>
+                <span class="gallery-caption-meta">Category · Year</span>
+              </figcaption>
+            </figure>
+          </li>
+          <li class="gallery-item">
+            <figure>
+              <div class="placeholder-media gallery-placeholder">
+                <span class="placeholder-label">Design asset 06</span>
+                <span class="placeholder-hint">Add image or mockup</span>
+              </div>
+              <figcaption>
+                <span class="gallery-caption-title">Design Title Placeholder</span>
+                <span class="gallery-caption-meta">Category · Year</span>
+              </figcaption>
+            </figure>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 6. Education -->
+    <section class="section" id="education" aria-labelledby="education-heading">
+      <div class="section-inner">
+        <header class="section-header">
+          <p class="section-index">05</p>
+          <h2 id="education-heading" class="section-title">Education</h2>
+        </header>
+
+        <ol class="timeline">
+          <li class="timeline-item">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-content">
+              <p class="timeline-period">In progress · Second year</p>
+              <h3 class="timeline-title">Web Technologies</h3>
+              <p class="timeline-org">Estonian Entrepreneurship University of Applied Sciences (Mainor)</p>
+              <p class="timeline-location">Tallinn, Estonia</p>
+              <p class="placeholder-note" role="note">
+                <strong>Placeholder:</strong> Add relevant coursework, focus modules, or academic projects when ready.
+              </p>
+            </div>
+          </li>
+          <li class="timeline-item timeline-item-placeholder">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-content">
+              <p class="timeline-period">Additional entry</p>
+              <h3 class="timeline-title">Education Entry Placeholder</h3>
+              <p class="timeline-org">Institution name</p>
+              <p class="placeholder-note" role="note">
+                <strong>Placeholder:</strong> Optional prior studies, certifications, or short courses.
+              </p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 7. Work Experience -->
+    <section class="section section-surface" id="experience" aria-labelledby="experience-heading">
+      <div class="section-inner">
+        <header class="section-header">
+          <p class="section-index">06</p>
+          <h2 id="experience-heading" class="section-title">Work Experience</h2>
+          <p class="section-intro">
+            Professional roles and internships will be listed here. Entries below are structural placeholders only.
+          </p>
+        </header>
+
+        <ol class="timeline">
+          <li class="timeline-item timeline-item-placeholder">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-content">
+              <p class="timeline-period">Dates placeholder</p>
+              <h3 class="timeline-title">Role Title Placeholder</h3>
+              <p class="timeline-org">Organisation name</p>
+              <p class="placeholder-note" role="note">
+                <strong>Placeholder:</strong> Responsibilities, technologies used, and outcomes. Do not invent experience — replace when available.
+              </p>
+            </div>
+          </li>
+          <li class="timeline-item timeline-item-placeholder">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-content">
+              <p class="timeline-period">Dates placeholder</p>
+              <h3 class="timeline-title">Role Title Placeholder</h3>
+              <p class="timeline-org">Organisation name</p>
+              <p class="placeholder-note" role="note">
+                <strong>Placeholder:</strong> Responsibilities, technologies used, and outcomes.
+              </p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 8. Contact -->
+    <section class="section" id="contact" aria-labelledby="contact-heading">
+      <div class="section-inner contact-layout">
+        <header class="section-header">
+          <p class="section-index">07</p>
+          <h2 id="contact-heading" class="section-title">Contact</h2>
+          <p class="section-intro">
+            Open to conversations about internships, collaboration, and learning opportunities for Summer 2027.
+          </p>
+        </header>
+
+        <div class="contact-grid">
+          <div class="contact-details">
+            <h3 class="contact-subtitle">Connect</h3>
+            <ul class="contact-list">
+              <li>
+                <span class="contact-label">Location</span>
+                <span>Tallinn, Estonia</span>
+              </li>
+              <li>
+                <span class="contact-label">Email</span>
+                <span class="placeholder-inline" role="note">Email placeholder — add address</span>
+              </li>
+              <li>
+                <span class="contact-label">GitHub</span>
+                <a href="https://github.com/safr0ra" target="_blank" rel="noopener noreferrer">github.com/safr0ra</a>
+              </li>
+              <li>
+                <span class="contact-label">LinkedIn</span>
+                <a href="https://www.linkedin.com/in/arina-safronova-70097b381/" target="_blank" rel="noopener noreferrer">arina-safronova</a>
+              </li>
+            </ul>
+          </div>
+
+          <form class="contact-form" id="contact-form" novalidate>
+            <p class="form-note" role="note">
+              This form is front-end only for now. Submissions open a mail draft until a form service is connected.
+            </p>
+            <div class="form-field">
+              <label for="contact-name">Name</label>
+              <input id="contact-name" name="name" type="text" autocomplete="name" required>
+            </div>
+            <div class="form-field">
+              <label for="contact-email">Email</label>
+              <input id="contact-email" name="email" type="email" autocomplete="email" required>
+            </div>
+            <div class="form-field">
+              <label for="contact-message">Message</label>
+              <textarea id="contact-message" name="message" rows="5" required></textarea>
+            </div>
+            <button class="btn btn-primary" type="submit">Send Message</button>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Download CV -->
+    <section class="section section-cv" id="cv" aria-labelledby="cv-heading">
+      <div class="section-inner cv-panel">
+        <header class="section-header">
+          <p class="section-index">08</p>
+          <h2 id="cv-heading" class="section-title">Download CV</h2>
+          <p class="section-intro">
+            Curriculum vitae for internship and collaboration inquiries.
+          </p>
+        </header>
+        <div class="cv-actions">
+          <a
+            class="btn btn-primary is-disabled"
+            href="assets/cv/arina-safronova-cv.pdf"
+            download
+            aria-disabled="true"
+            tabindex="-1"
+            id="cv-download"
+          >
+            Download CV (PDF)
+          </a>
+          <p class="placeholder-note" role="note">
+            <strong>Placeholder:</strong> Add your CV file at <code>assets/cv/arina-safronova-cv.pdf</code>, then enable this button in the markup.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-brand">Arina Safronova</p>
+      <p class="footer-meta">&copy; <span id="footer-year"></span> · Tallinn, Estonia</p>
+      <ul class="footer-links">
+        <li><a href="https://github.com/safr0ra" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/arina-safronova-70097b381/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="#top">Back to top</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
