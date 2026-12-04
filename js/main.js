@@ -460,6 +460,35 @@
     ]);
   }
 
+  function setupWebsiteQualityAuditScreenshot() {
+    setupProjectCoverImage(
+      "website-quality-audit-image",
+      "website-quality-audit-placeholder",
+      "assets/images/projects/website-quality-audit.jpg"
+    );
+  }
+
+  function setupWebsiteQualityAuditGallery() {
+    setupOptionalProjectGallery(
+      "website-quality-audit-gallery",
+      "website-quality-audit-gallery-grid",
+      [
+        {
+          src: "assets/images/projects/website-quality-audit-01.jpg",
+          alt: "Website quality audit screenshot or testing documentation 1",
+        },
+        {
+          src: "assets/images/projects/website-quality-audit-02.jpg",
+          alt: "Website quality audit screenshot or testing documentation 2",
+        },
+        {
+          src: "assets/images/projects/website-quality-audit-03.jpg",
+          alt: "Website quality audit screenshot or testing documentation 3",
+        },
+      ]
+    );
+  }
+
   /* --------------------------------------------------------------------------
      Hero portrait (hidden until assets/images/portrait.jpg loads)
      -------------------------------------------------------------------------- */
@@ -610,6 +639,8 @@
   setupPersonalPortfolioScreenshot();
   setupEcommerceUxUiScreenshot();
   setupEcommerceUxUiGallery();
+  setupWebsiteQualityAuditScreenshot();
+  setupWebsiteQualityAuditGallery();
   setupContactEmail();
   setupCvDownloads();
   setupReveals();
