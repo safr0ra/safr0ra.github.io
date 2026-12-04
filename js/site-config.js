@@ -12,6 +12,6 @@
  */
 
 window.SITE_CONFIG = {
-  CONTACT_EMAIL: "",
+  CONTACT_EMAIL: "safronovaa.arinaa@gmail.com",
   CV_PDF_PATH: "assets/documents/Arina_Safronova_CV.pdf",
 };
