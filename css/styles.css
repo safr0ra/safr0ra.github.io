@@ -1000,6 +1000,59 @@ code {
   background: var(--color-accent-soft);
 }
 
+.project-featured {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 0;
+  margin-bottom: var(--space-2xl);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  transition:
+    border-color var(--duration) ease,
+    box-shadow var(--duration) ease;
+}
+
+.project-featured:hover,
+.project-featured:focus-within {
+  border-color: rgba(173, 37, 69, 0.45);
+  box-shadow: var(--shadow-soft);
+}
+
+.project-featured-media {
+  min-height: 22rem;
+  overflow: hidden;
+}
+
+.project-featured-media .placeholder-media {
+  min-height: 100%;
+  border: none;
+  border-right: 1px solid var(--color-border);
+  transition: transform var(--duration) var(--ease-out);
+}
+
+.project-featured:hover .placeholder-media {
+  transform: scale(1.02);
+}
+
+.project-featured-body {
+  display: grid;
+  align-content: center;
+  gap: var(--space-md);
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.project-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.project-featured .project-title {
+  font-size: clamp(2rem, 3.5vw, 2.75rem);
+}
+
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1016,7 +1069,7 @@ code {
   display: none;
 }
 
-.project-card article {
+.projects-grid .project-card article {
   height: 100%;
   display: flex;
   flex-direction: column;
@@ -1028,8 +1081,8 @@ code {
     box-shadow var(--duration) ease;
 }
 
-.project-card:hover article,
-.project-card:focus-within article {
+.projects-grid .project-card:hover article,
+.projects-grid .project-card:focus-within article {
   border-color: rgba(173, 37, 69, 0.45);
   transform: translateY(-4px);
   box-shadow: var(--shadow-soft);
@@ -1047,7 +1100,7 @@ code {
   transition: transform var(--duration) var(--ease-out);
 }
 
-.project-card:hover .placeholder-media {
+.projects-grid .project-card:hover .placeholder-media {
   transform: scale(1.02);
 }
 
@@ -1074,10 +1127,96 @@ code {
   color: var(--color-text-muted);
 }
 
+.tech-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: var(--space-2xs);
+}
+
+.tech-tags li {
+  padding: 0.28rem 0.55rem;
+  border: 1px solid var(--color-border);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.project-expand {
+  margin-top: var(--space-xs);
+}
+
+.project-expand > summary {
+  cursor: pointer;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: 0.35rem 0;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  transition: color var(--duration-fast) ease;
+}
+
+.project-expand > summary::-webkit-details-marker {
+  display: none;
+}
+
+.project-expand > summary::before {
+  content: "";
+  width: 0.4rem;
+  height: 0.4rem;
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform var(--duration-fast) ease;
+}
+
+.project-expand[open] > summary::before {
+  transform: rotate(45deg);
+}
+
+.project-expand > summary:hover,
+.project-expand > summary:focus-visible {
+  color: var(--color-text);
+}
+
+.project-expand .feature-list,
+.project-expand p {
+  margin-top: var(--space-sm);
+}
+
+.feature-list {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.feature-list li {
+  position: relative;
+  padding-left: 0.95rem;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+
+.feature-list li::before {
+  content: "";
+  position: absolute;
+  top: 0.6em;
+  left: 0;
+  width: 0.3rem;
+  height: 0.3rem;
+  border-radius: 50%;
+  background: var(--color-burgundy);
+}
+
 .project-links {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-lg);
+  gap: var(--space-md);
   margin-top: var(--space-sm);
 }
 
@@ -1544,8 +1683,18 @@ code {
   .contact-grid,
   .skills-primary,
   .projects-grid,
-  .profile-panels {
+  .profile-panels,
+  .project-featured {
     grid-template-columns: 1fr;
+  }
+
+  .project-featured-media {
+    min-height: 16rem;
+  }
+
+  .project-featured-media .placeholder-media {
+    border-right: none;
+    border-bottom: 1px solid var(--color-border);
   }
 
   .profile-panel-wide,
