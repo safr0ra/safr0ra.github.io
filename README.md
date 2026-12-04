@@ -12,6 +12,8 @@ Live site (GitHub Pages): [safr0ra.github.io](https://safr0ra.github.io).
 
 No build step, backend, or paid services. Compatible with GitHub Pages (includes `.nojekyll`).
 
+For step-by-step content updates (projects, screenshots, gallery, portrait, CV, contact, skills), see [`CONTENT_GUIDE.md`](CONTENT_GUIDE.md).
+
 ## Structure
 
 ```text
