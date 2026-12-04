@@ -2,15 +2,29 @@
 
 Use this folder for:
 
-- Professional portrait (hero)
+- Professional portrait: `portrait.jpg`
 - Project screenshots and covers
 - Design gallery media in `gallery/`
 
 Keep filenames descriptive and lowercase with hyphens, for example:
 
-- `portrait-arina.jpg`
+- `portrait.jpg`
 - `project-digital-china-cover.webp`
 - `gallery/photo-retouch-01.jpg`
+
+## Hero portrait
+
+1. Export your professional photograph as JPEG.
+2. Save it exactly as:
+
+```text
+assets/images/portrait.jpg
+```
+
+3. Prefer a clear portrait crop. The site preserves the original proportions with `object-fit: contain` inside an elegant frame — the image is never stretched.
+4. Refresh the website. When the file is present, the hero portrait frame appears automatically. If the file is missing, the portrait container stays hidden and the hero remains text-focused.
+
+Do not commit stock photos or AI-generated stand-ins.
 
 ## Design Gallery
 

@@ -24,8 +24,18 @@ No build step, backend, or paid services. Compatible with GitHub Pages.
 └── assets/
     ├── cv/                 # Place CV PDF here
     └── images/
+        ├── portrait.jpg    # Optional hero portrait (hidden until present)
         └── gallery/        # Published gallery media (see README there)
 ```
+
+## Hero portrait
+
+1. Add your professional photograph at `assets/images/portrait.jpg`.
+2. Refresh the site — the framed portrait appears automatically in the hero.
+3. If the file is absent, the portrait container stays hidden (no placeholder image is shown).
+4. The layout keeps original proportions (`object-fit: contain`) and never stretches the photo.
+
+Details: [`assets/images/README.md`](assets/images/README.md).
 
 ## Sections
 
@@ -51,7 +61,7 @@ Then visit `http://localhost:8000`.
 
 ## Placeholders
 
-Content that is not yet available is clearly marked as placeholders (project screenshots, portrait, CV file). Set `CONTACT_EMAIL` in `js/site-config.js` to reveal the email button. The Design Gallery stays empty until real artworks are added in `js/gallery-data.js` — empty categories and unfinished placeholders remain hidden.
+Content that is not yet available is clearly marked as placeholders (project screenshots, CV file). Set `CONTACT_EMAIL` in `js/site-config.js` to reveal the email button. Add `assets/images/portrait.jpg` to reveal the hero portrait. The Design Gallery stays empty until real artworks are added in `js/gallery-data.js` — empty categories and unfinished placeholders remain hidden.
 
 ## Profiles
 

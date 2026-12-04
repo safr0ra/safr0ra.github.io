@@ -146,6 +146,43 @@
   });
 
   /* --------------------------------------------------------------------------
+     Hero portrait (hidden until assets/images/portrait.jpg loads)
+     -------------------------------------------------------------------------- */
+
+  function setupHeroPortrait() {
+    const hero = document.getElementById("home");
+    const portrait = document.getElementById("hero-portrait");
+    const image = document.getElementById("hero-portrait-image");
+    if (!hero || !portrait || !image) return;
+
+    function showPortrait() {
+      if (!image.naturalWidth) return;
+      portrait.hidden = false;
+      portrait.classList.remove("is-hidden");
+      hero.classList.add("has-portrait");
+    }
+
+    function hidePortrait() {
+      portrait.hidden = true;
+      portrait.classList.add("is-hidden");
+      hero.classList.remove("has-portrait");
+    }
+
+    hidePortrait();
+
+    if (image.complete) {
+      if (image.naturalWidth > 0) {
+        showPortrait();
+      } else {
+        hidePortrait();
+      }
+    }
+
+    image.addEventListener("load", showPortrait);
+    image.addEventListener("error", hidePortrait);
+  }
+
+  /* --------------------------------------------------------------------------
      Configurable contact email
      -------------------------------------------------------------------------- */
 
@@ -228,6 +265,7 @@
     footerYear.textContent = String(new Date().getFullYear());
   }
 
+  setupHeroPortrait();
   setupContactEmail();
   setupReveals();
   updateHeaderState();
