@@ -8,7 +8,7 @@ Suggested filenames (JPEG or WebP):
 - `personal-portfolio.jpg`
 - `relational-databases.jpg` — cover for Relational Database Design & SQL (appears automatically when present)
 - `csharp-projects.jpg` — cover for C# & Object-Oriented Programming (appears automatically when present)
-- `ecommerce-ux-ui.jpg`
+- `ecommerce-ux-ui.jpg` — cover for E-commerce UX/UI Research & Design (appears automatically when present)
 - `website-quality-audit.jpg`
 - `bridge-to-china.jpg`
 
@@ -19,5 +19,13 @@ Upload extra screenshots later with these exact names. They appear automatically
 - `digital-china-01.jpg`
 - `digital-china-02.jpg`
 - `digital-china-03.jpg`
+
+## E-commerce UX/UI additional gallery (optional)
+
+Upload Figma designs or research materials later with these exact names. They appear automatically under the project when present; if missing, the gallery stays hidden.
+
+- `ecommerce-ux-ui-01.jpg`
+- `ecommerce-ux-ui-02.jpg`
+- `ecommerce-ux-ui-03.jpg`
 
 Do not commit fictional screenshots.
