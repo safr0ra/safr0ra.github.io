@@ -365,6 +365,14 @@
     );
   }
 
+  function setupCsharpProjectsScreenshot() {
+    setupProjectCoverImage(
+      "csharp-projects-image",
+      "csharp-projects-placeholder",
+      "assets/images/projects/csharp-projects.jpg"
+    );
+  }
+
   function setupDigitalChinaGallery() {
     const gallery = document.getElementById("digital-china-gallery");
     const grid = document.getElementById("digital-china-gallery-grid");
@@ -563,6 +571,7 @@
   setupDigitalChinaScreenshot();
   setupDigitalChinaGallery();
   setupRelationalDatabasesScreenshot();
+  setupCsharpProjectsScreenshot();
   setupContactEmail();
   setupCvDownloads();
   setupReveals();
