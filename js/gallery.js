@@ -9,19 +9,27 @@
     { id: "all", label: "All" },
     { id: "photoshop", label: "Adobe Photoshop" },
     { id: "illustrator", label: "Adobe Illustrator" },
-    { id: "animation", label: "Animation" },
+    { id: "animate", label: "Adobe Animate" },
+    { id: "logo-brand", label: "Logo & Brand Design" },
+    { id: "digital-illustration", label: "Digital Illustration" },
     { id: "ui-ux", label: "UI/UX Design" },
-    { id: "digital-art", label: "Digital Art" },
   ];
+
+  var ALLOWED_CATEGORIES = CATEGORIES.reduce(function (map, item) {
+    if (item.id !== "all") map[item.id] = true;
+    return map;
+  }, {});
+
+  var ALLOWED_MEDIA_TYPES = {
+    image: true,
+    gif: true,
+    video: true,
+  };
 
   var CATEGORY_LABELS = CATEGORIES.reduce(function (map, item) {
     map[item.id] = item.label;
     return map;
   }, {});
-
-  var artworks = Array.isArray(window.GALLERY_ARTWORKS)
-    ? window.GALLERY_ARTWORKS.filter(isValidArtwork)
-    : [];
 
   var filtersEl = document.getElementById("gallery-filters");
   var gridEl = document.getElementById("gallery-grid");
@@ -31,11 +39,13 @@
   var lightboxTitle = document.getElementById("lightbox-title");
   var lightboxDescription = document.getElementById("lightbox-description");
   var lightboxSoftware = document.getElementById("lightbox-software");
+  var lightboxYear = document.getElementById("lightbox-year");
   var lightboxCategory = document.getElementById("lightbox-category");
   var lightboxCount = document.getElementById("lightbox-count");
   var prevBtn = document.querySelector(".lightbox-prev");
   var nextBtn = document.querySelector(".lightbox-next");
 
+  var artworks = [];
   var activeFilter = "all";
   var visibleItems = [];
   var currentIndex = 0;
@@ -45,11 +55,16 @@
     return (
       item &&
       typeof item.id === "string" &&
+      item.id.trim() &&
       typeof item.title === "string" &&
+      item.title.trim() &&
       typeof item.category === "string" &&
+      ALLOWED_CATEGORIES[item.category] &&
       item.media &&
       typeof item.media.src === "string" &&
-      typeof item.media.type === "string"
+      item.media.src.trim() &&
+      typeof item.media.type === "string" &&
+      ALLOWED_MEDIA_TYPES[item.media.type]
     );
   }
 
@@ -62,11 +77,33 @@
       .replace(/'/g, "&#39;");
   }
 
+  function formatYear(year) {
+    if (typeof year === "number" && isFinite(year)) return String(Math.trunc(year));
+    if (typeof year === "string" && year.trim()) return year.trim();
+    return "";
+  }
+
   function getThumbSrc(item) {
     if (item.media.thumb) return item.media.thumb;
     if (item.media.poster) return item.media.poster;
     if (item.media.type === "video") return "";
     return item.media.src;
+  }
+
+  function probeAsset(path) {
+    function probe(method) {
+      return fetch(path, { method: method, cache: "no-store" }).then(function (response) {
+        if (response && response.ok) return true;
+        if (method === "HEAD" && response && response.status === 405) {
+          return probe("GET");
+        }
+        return false;
+      });
+    }
+
+    return probe("HEAD").catch(function () {
+      return false;
+    });
   }
 
   function countByCategory() {
@@ -160,12 +197,17 @@
       .map(function (item, index) {
         var thumb = getThumbSrc(item);
         var categoryLabel = CATEGORY_LABELS[item.category] || item.category;
+        var year = formatYear(item.year);
+        var metaBits = [];
+        if (item.software) metaBits.push(escapeHtml(item.software));
+        if (year) metaBits.push(escapeHtml(year));
+
         var thumbMarkup = thumb
           ? '<img src="' +
             escapeHtml(thumb) +
             '" alt="' +
             escapeHtml(item.title) +
-            '" loading="lazy" decoding="async">'
+            '" loading="lazy" decoding="async" width="640" height="800">'
           : '<div class="gallery-thumb-fallback" aria-hidden="true"></div>';
 
         return (
@@ -187,7 +229,7 @@
           escapeHtml(item.title) +
           "</span>" +
           '<span class="gallery-card-software">' +
-          escapeHtml(item.software || "") +
+          metaBits.join(" · ") +
           "</span>" +
           "</span>" +
           "</button>" +
@@ -206,6 +248,12 @@
 
   function clearLightboxMedia() {
     if (!lightboxMedia) return;
+    var playing = lightboxMedia.querySelector("video");
+    if (playing) {
+      playing.pause();
+      playing.removeAttribute("src");
+      playing.load();
+    }
     lightboxMedia.innerHTML = "";
   }
 
@@ -218,6 +266,7 @@
       video.src = item.media.src;
       video.controls = true;
       video.playsInline = true;
+      video.preload = "metadata";
       video.setAttribute("controlsList", "nodownload");
       if (item.media.poster) video.poster = item.media.poster;
       lightboxMedia.appendChild(video);
@@ -227,6 +276,7 @@
     var img = document.createElement("img");
     img.src = item.media.src;
     img.alt = item.title || "";
+    img.decoding = "async";
     lightboxMedia.appendChild(img);
   }
 
@@ -247,6 +297,11 @@
     if (lightboxSoftware) {
       lightboxSoftware.textContent = item.software ? "Software: " + item.software : "";
       lightboxSoftware.hidden = !item.software;
+    }
+    if (lightboxYear) {
+      var year = formatYear(item.year);
+      lightboxYear.textContent = year ? "Year: " + year : "";
+      lightboxYear.hidden = !year;
     }
     if (lightboxCount) {
       lightboxCount.textContent =
@@ -296,13 +351,15 @@
 
   function getFocusableElements() {
     if (!lightboxEl) return [];
-    return Array.prototype.slice.call(
-      lightboxEl.querySelectorAll(
-        'button:not([hidden]), [href], input, select, textarea, video[controls], [tabindex]:not([tabindex="-1"])'
+    return Array.prototype.slice
+      .call(
+        lightboxEl.querySelectorAll(
+          'button:not([hidden]), [href], input, select, textarea, video[controls], [tabindex]:not([tabindex="-1"])'
+        )
       )
-    ).filter(function (el) {
-      return !el.hasAttribute("disabled") && el.offsetParent !== null;
-    });
+      .filter(function (el) {
+        return !el.hasAttribute("disabled") && el.offsetParent !== null;
+      });
   }
 
   function bindLightboxControls() {
@@ -352,10 +409,39 @@
     });
   }
 
+  function loadAvailableArtworks() {
+    var candidates = Array.isArray(window.GALLERY_ARTWORKS)
+      ? window.GALLERY_ARTWORKS.filter(isValidArtwork)
+      : [];
+
+    if (!candidates.length) {
+      artworks = [];
+      return Promise.resolve();
+    }
+
+    return Promise.all(
+      candidates.map(function (item) {
+        return probeAsset(item.media.src).then(function (isAvailable) {
+          return isAvailable ? item : null;
+        });
+      })
+    ).then(function (results) {
+      artworks = results.filter(Boolean);
+    });
+  }
+
   function init() {
-    renderFilters();
-    renderGrid();
     bindLightboxControls();
+
+    loadAvailableArtworks().then(function () {
+      if (activeFilter !== "all" && !artworks.some(function (item) {
+        return item.category === activeFilter;
+      })) {
+        activeFilter = "all";
+      }
+      renderFilters();
+      renderGrid();
+    });
   }
 
   if (document.readyState === "loading") {
