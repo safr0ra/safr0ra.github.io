@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Arina Safronova — Web Technologies Student & Aspiring Full-Stack Developer based in Tallinn, Estonia. Portfolio of projects, skills, and design work.">
+  <meta name="author" content="Arina Safronova">
+  <meta name="theme-color" content="#0C0C0E">
+  <meta name="robots" content="index,follow">
+  <title>Arina Safronova — Portfolio</title>
+  <link rel="canonical" href="https://safr0ra.github.io/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:site_name" content="Arina Safronova">
+  <meta property="og:url" content="https://safr0ra.github.io/">
+  <meta property="og:title" content="Arina Safronova — Portfolio">
+  <meta property="og:description" content="Web Technologies Student & Aspiring Full-Stack Developer based in Tallinn, Estonia. Portfolio of projects, skills, and design work.">
+  <meta property="og:image" content="https://safr0ra.github.io/assets/images/og-share.jpg">
+  <meta property="og:image:alt" content="Arina Safronova — Portfolio">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Arina Safronova — Portfolio">
+  <meta name="twitter:description" content="Web Technologies Student & Aspiring Full-Stack Developer based in Tallinn, Estonia.">
+  <meta name="twitter:image" content="https://safr0ra.github.io/assets/images/og-share.jpg">
+
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/images/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png" sizes="180x180">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" href="css/styles.css" as="style">
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Outfit:wght@300;400;500;600&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  </noscript>
+  <link rel="stylesheet" href="css/styles.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Arina Safronova",
+    "url": "https://safr0ra.github.io/",
+    "image": "https://safr0ra.github.io/assets/images/og-share.jpg",
+    "jobTitle": "Web Technologies Student & Aspiring Full-Stack Developer",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Tallinn",
+      "addressCountry": "EE"
+    },
+    "sameAs": [
+      "https://github.com/safr0ra",
+      "https://www.linkedin.com/in/arina-safronova-70097b381/"
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <a class="logo" href="#home" aria-label="Arina Safronova — Home">
+        <span class="logo-mark">AS</span>
+        <span class="logo-text">Arina Safronova</span>
+      </a>
+
+      <button
+        class="nav-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="site-nav"
+        aria-label="Open menu"
+      >
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li>
+            <a
+              class="nav-cta js-cv-download is-hidden"
+              href="assets/documents/Arina_Safronova_CV.pdf"
+              download="Arina_Safronova_CV.pdf"
+              hidden
+            >Download CV</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 1. Home -->
+    <section class="hero" id="home" aria-labelledby="hero-name">
+      <div class="hero-ambiance" aria-hidden="true"></div>
+      <div class="hero-layout">
+        <div class="hero-content">
+          <p class="hero-eyebrow">Tallinn, Estonia</p>
+          <h1 id="hero-name" class="hero-name">Arina Safronova</h1>
+          <p class="hero-lede">
+            Web Technologies Student &amp; Aspiring Full-Stack Developer. Available for a Summer 2027 IT Internship.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">View Projects</a>
+            <a class="btn btn-ghost" href="#contact">Get in Touch</a>
+          </div>
+        </div>
+
+        <figure class="hero-portrait is-hidden" id="hero-portrait" hidden>
+          <div class="hero-portrait-glow" aria-hidden="true"></div>
+          <div class="hero-portrait-frame">
+            <img
+              id="hero-portrait-image"
+              class="hero-portrait-image"
+              data-src="assets/images/portrait.jpg"
+              alt="Portrait of Arina Safronova"
+              width="720"
+              height="900"
+              decoding="async"
+            >
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 2. About Me -->
+    <section class="section" id="about" aria-labelledby="about-heading">
+      <div class="section-inner">
+        <header class="section-header">
+          <p class="section-index">01</p>
+          <h2 id="about-heading" class="section-title">About Me</h2>
+        </header>
+
+        <div class="about-grid">
+          <div class="about-copy">
+            <p class="lead">
+              I am a second-year Web Technologies student at the Estonian Entrepreneurship University of Applied Sciences (Mainor), with academic experience in web development, programming, relational databases, software testing and digital design.
+            </p>
+            <p>
+              My professional interests include frontend development, backend development, full-stack development, database systems and graphic design. I enjoy combining logical problem-solving with creativity to develop functional and visually engaging digital products.
+            </p>
+            <p>
+              I am currently seeking an IT internship for Summer 2027, where I can apply my technical knowledge, gain practical experience and contribute to meaningful projects.
+            </p>
+          </div>
+
+          <aside class="about-meta" aria-label="Profile details">
+            <dl class="meta-list">
+              <div class="meta-item">
+                <dt>Location</dt>
+                <dd>Tallinn, Estonia</dd>
+              </div>
+              <div class="meta-item">
+                <dt>Title</dt>
+                <dd>Web Technologies Student &amp; Aspiring Full-Stack Developer</dd>
+              </div>
+              <div class="meta-item">
+                <dt>Availability</dt>
+                <dd>Summer 2027 IT Internship</dd>
+              </div>
+              <div class="meta-item">
+                <dt>Profiles</dt>
+                <dd class="meta-links">
+                  <a href="https://github.com/safr0ra" target="_blank" rel="noopener noreferrer">GitHub</a>
+                  <a href="https://www.linkedin.com/in/arina-safronova-70097b381/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                </dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+
+        <div class="profile-panels" aria-label="Languages, strengths and internship preferences">
+          <section class="profile-panel" aria-labelledby="languages-heading">
+            <h3 id="languages-heading" class="profile-panel-title">Languages</h3>
+            <dl class="detail-list">
+              <div class="detail-row">
+                <dt>Russian</dt>
+                <dd>Native</dd>
+              </div>
+              <div class="detail-row">
+                <dt>English</dt>
+                <dd>C1</dd>
+              </div>
+              <div class="detail-row">
+                <dt>Estonian</dt>
+                <dd>B2</dd>
+              </div>
+              <div class="detail-row">
+                <dt>Mandarin Chinese</dt>
+                <dd>Beginner</dd>
+              </div>
+            </dl>
+          </section>
+
+          <section class="profile-panel" aria-labelledby="strengths-heading">
+            <h3 id="strengths-heading" class="profile-panel-title">Personal Strengths</h3>
+            <ul class="strength-list">
+              <li>Attention to detail</li>
+              <li>Analytical and logical thinking</li>
+              <li>Creativity</li>
+              <li>Responsibility</li>
+              <li>Independent learning</li>
+              <li>Adaptability</li>
+              <li>Organization</li>
+              <li>Persistence</li>
+              <li>Ability to work under pressure</li>
+            </ul>
+          </section>
+
+          <section class="profile-panel profile-panel-wide" aria-labelledby="internship-heading">
+            <h3 id="internship-heading" class="profile-panel-title">Internship Preferences</h3>
+            <ul class="preference-list">
+              <li>Available during Summer 2027</li>
+              <li>Open to international opportunities</li>
+              <li>On-site, hybrid or remote opportunities in Estonia</li>
+              <li>Remote international internships, subject to university approval</li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Technical Skills -->
+    <section class="section section-surface" id="skills" aria-labelledby="skills-heading">
+      <div class="section-inner">
+        <header class="section-header">
+          <p class="section-index">02</p>
+          <h2 id="skills-heading" class="section-title">Technical Skills</h2>
+          <p class="section-intro">
+            Core competencies across web development, programming, databases and digital design, with supporting areas available below.
+          </p>
+        </header>
+
+        <div class="skills-primary">
+          <article class="skill-category">
+            <header class="skill-category-header">
+              <h3 class="skill-title">Frontend Development</h3>
+            </header>
+            <dl class="skill-list">
+              <div class="skill-row"><dt>HTML5</dt><dd>Intermediate</dd></div>
+              <div class="skill-row"><dt>CSS3</dt><dd>Intermediate</dd></div>
+              <div class="skill-row"><dt>JavaScript</dt><dd>Intermediate</dd></div>
+              <div class="skill-row"><dt>Bootstrap 5</dt><dd>Intermediate</dd></div>
+              <div class="skill-row"><dt>jQuery</dt><dd>Intermediate</dd></div>
+              <div class="skill-row"><dt>Responsive Web Design</dt><dd>Intermediate</dd></div>
+            </dl>
+          </article>
+
+          <article class="skill-category">
+            <header class="skill-category-header">
+              <h3 class="skill-title">Backend Development &amp; Programming</h3>
+            </header>
+            <dl class="skill-list">
+              <div class="skill-row"><dt>PHP</dt><dd>Intermediate</dd></div>
+              <div class="skill-row"><dt>C#</dt><dd>Intermediate</dd></div>
+              <div class="skill-row"><dt>Object-Oriented Programming (OOP)</dt><dd>Intermediate</dd></div>
+              <div class="skill-row"><dt>REST API</dt><dd>Intermediate</dd></div>
+              <div class="skill-row"><dt>AJAX</dt><dd>Intermediate</dd></div>
+              <div class="skill-row"><dt>WordPress</dt><dd>Intermediate</dd></div>
+              <div class="skill-row"><dt>.NET</dt><dd>Beginner</dd></div>
+            </dl>
+          </article>
+
+          <article class="skill-category">
+            <header class="skill-category-header">
+              <h3 class="skill-title">Databases</h3>
+            </header>
+            <dl class="skill-list">
+              <div class="skill-row"><dt>SQL</dt><dd>Intermediate</dd></div>
+              <div class="skill-row"><dt>Oracle APEX</dt><dd>Intermediate</dd></div>
+              <div class="skill-row"><dt>Relational Databases</dt><dd>Intermediate</dd></div>
+              <div class="skill-row"><dt>MySQL</dt><dd>Beginner</dd></div>
+              <div class="skill-row"><dt>PostgreSQL</dt><dd>Theoretical Knowledge</dd></div>
+              <div class="skill-row"><dt>Microsoft SQL Server</dt><dd>Theoretical Knowledge</dd></div>
+            </dl>
+          </article>
+
+          <article class="skill-category">
+            <header class="skill-category-header">
+              <h3 class="skill-title">Development Tools</h3>
+            </header>
+            <dl class="skill-list">
+              <div class="skill-row"><dt>Git</dt><dd><span class="level-proficient">Proficient</span></dd></div>
+              <div class="skill-row"><dt>GitHub</dt><dd><span class="level-proficient">Proficient</span></dd></div>
+              <div class="skill-row"><dt>Visual Studio</dt><dd><span class="level-proficient">Proficient</span></dd></div>
+              <div class="skill-row"><dt>Visual Studio Code</dt><dd><span class="level-proficient">Proficient</span></dd></div>
+              <div class="skill-row"><dt>XAMPP</dt><dd><span class="level-proficient">Proficient</span></dd></div>
+            </dl>
+          </article>
+
+          <article class="skill-category skill-category-wide">
+            <header class="skill-category-header">
+              <h3 class="skill-title">UX/UI &amp; Digital Design</h3>
+            </header>
+            <dl class="skill-list">
+              <div class="skill-row"><dt>Figma</dt><dd><span class="level-proficient">Proficient</span></dd></div>
+              <div class="skill-row"><dt>Prototyping</dt><dd><span class="level-proficient">Proficient</span></dd></div>
+              <div class="skill-row"><dt>UX Research</dt><dd>Intermediate</dd></div>
+              <div class="skill-row"><dt>UI Design</dt><dd>Intermediate</dd></div>
+              <div class="skill-row"><dt>Adobe Photoshop</dt><dd>Intermediate</dd></div>
+              <div class="skill-row"><dt>Photo Retouching</dt><dd>Intermediate</dd></div>
+              <div class="skill-row"><dt>Photo Manipulation</dt><dd>Intermediate</dd></div>
+              <div class="skill-row"><dt>2D Animation</dt><dd>Intermediate</dd></div>
+            </dl>
+            <details class="skill-details">
+              <summary>Additional design foundations</summary>
+              <dl class="skill-list">
+                <div class="skill-row"><dt>Adobe Illustrator</dt><dd>Beginner</dd></div>
+                <div class="skill-row"><dt>Adobe Animate</dt><dd>Beginner</dd></div>
+                <div class="skill-row"><dt>Vector Graphics</dt><dd>Beginner</dd></div>
+                <div class="skill-row"><dt>Raster Graphics</dt><dd>Beginner</dd></div>
+                <div class="skill-row"><dt>Logo Design</dt><dd>Beginner</dd></div>
+                <div class="skill-row"><dt>Typography</dt><dd>Beginner</dd></div>
+                <div class="skill-row"><dt>Color Theory</dt><dd>Beginner</dd></div>
+                <div class="skill-row"><dt>Visual Composition</dt><dd>Beginner</dd></div>
+                <div class="skill-row"><dt>Digital Illustration</dt><dd>Beginner</dd></div>
+              </dl>
+            </details>
+          </article>
+        </div>
+
+        <div class="skills-secondary">
+          <h3 class="skills-secondary-heading">Additional Competencies</h3>
+          <p class="skills-secondary-intro">Supporting areas of study and practice. Expand a category to view the full list.</p>
+
+          <div class="skills-accordion">
+            <details class="skill-accordion-item">
+              <summary>
+                <span class="skill-accordion-title">Software Testing &amp; Quality Assurance</span>
+                <span class="skill-accordion-meta">19 skills</span>
+              </summary>
+              <dl class="skill-list">
+                <div class="skill-row"><dt>Software Testing</dt><dd>Intermediate</dd></div>
+                <div class="skill-row"><dt>Test Case Design</dt><dd>Intermediate</dd></div>
+                <div class="skill-row"><dt>Boundary Value Analysis</dt><dd>Intermediate</dd></div>
+                <div class="skill-row"><dt>W3C Validator</dt><dd>Intermediate</dd></div>
+                <div class="skill-row"><dt>Google Lighthouse</dt><dd>Beginner</dd></div>
+                <div class="skill-row"><dt>Chrome DevTools</dt><dd>Beginner</dd></div>
+                <div class="skill-row"><dt>Unit Testing</dt><dd>Beginner</dd></div>
+                <div class="skill-row"><dt>Black-box Testing</dt><dd>Beginner</dd></div>
+                <div class="skill-row"><dt>White-box Testing</dt><dd>Beginner</dd></div>
+                <div class="skill-row"><dt>Gray-box Testing</dt><dd>Beginner</dd></div>
+                <div class="skill-row"><dt>Equivalence Partitioning</dt><dd>Beginner</dd></div>
+                <div class="skill-row"><dt>Exploratory Testing</dt><dd>Beginner</dd></div>
+                <div class="skill-row"><dt>Functional Testing</dt><dd>Beginner</dd></div>
+                <div class="skill-row"><dt>Usability Testing</dt><dd>Beginner</dd></div>
+                <div class="skill-row"><dt>Performance Testing</dt><dd>Beginner</dd></div>
+                <div class="skill-row"><dt>Compatibility Testing</dt><dd>Beginner</dd></div>
+                <div class="skill-row"><dt>Integration Testing</dt><dd>Beginner</dd></div>
+                <div class="skill-row"><dt>System Testing</dt><dd>Beginner</dd></div>
+                <div class="skill-row"><dt>ISTQB Fundamentals</dt><dd>Beginner (not certified)</dd></div>
+              </dl>
+            </details>
+
+            <details class="skill-accordion-item">
+              <summary>
+                <span class="skill-accordion-title">Business &amp; Process Analysis</span>
+                <span class="skill-accordion-meta">8 skills</span>
+              </summary>
+              <dl class="skill-list">
+                <div class="skill-row"><dt>BPMN 2.0</dt><dd>Intermediate</dd></div>
+                <div class="skill-row"><dt>Microsoft Excel</dt><dd>Beginner</dd></div>
+                <div class="skill-row"><dt>Business Modeling</dt><dd>Beginner</dd></div>
+                <div class="skill-row"><dt>Data Analysis</dt><dd>Beginner</dd></div>
+                <div class="skill-row"><dt>Financial Calculations</dt><dd>Beginner</dd></div>
+                <div class="skill-row"><dt>Customer Journey Mapping</dt><dd>Beginner</dd></div>
+                <div class="skill-row"><dt>Business Process Analysis</dt><dd>Beginner</dd></div>
+                <div class="skill-row"><dt>SDLC Fundamentals</dt><dd>Beginner</dd></div>
+              </dl>
+            </details>
+
+            <details class="skill-accordion-item">
+              <summary>
+                <span class="skill-accordion-title">Additional Theoretical Knowledge</span>
+                <span class="skill-accordion-meta">11 topics</span>
+              </summary>
+              <ul class="skill-topic-list" aria-label="Theoretical knowledge topics">
+                <li>Algorithms</li>
+                <li>Console Applications</li>
+                <li>Computer Architecture</li>
+                <li>Computer Hardware</li>
+                <li>Computer Networking</li>
+                <li>IP and Network Protocols</li>
+                <li>Information Security Fundamentals</li>
+                <li>IT Infrastructure Planning</li>
+                <li>IT Asset Management</li>
+                <li>Data Mining</li>
+                <li>Basic 3D Graphics</li>
+              </ul>
+            </details>
+
+            <details class="skill-accordion-item">
+              <summary>
+                <span class="skill-accordion-title">Additional Tools &amp; Platforms</span>
+                <span class="skill-accordion-meta">11 tools</span>
+              </summary>
+              <ul class="skill-topic-list" aria-label="Tools and platforms">
+                <li>macOS</li>
+                <li>Windows</li>
+                <li>Postman</li>
+                <li>Canva</li>
+                <li>Microsoft 365</li>
+                <li>Microsoft Word</li>
+                <li>Microsoft PowerPoint</li>
+                <li>Microsoft Teams</li>
+                <li>Cursor</li>
+                <li>ChatGPT</li>
+                <li>Claude</li>
+              </ul>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Projects -->
+    <section class="section" id="projects" aria-labelledby="projects-heading">
+      <div class="section-inner">
+        <header class="section-header">
+          <p class="section-index">03</p>
+          <h2 id="projects-heading" class="section-title">Projects</h2>
+          <p class="section-intro">
+            Selected university projects across web development, programming, databases, design and analysis.
+          </p>
+        </header>
+
+        <div class="filter-bar" role="group" aria-label="Filter projects by category">
+          <button class="filter-btn is-active" type="button" data-filter="all">All</button>
+          <button class="filter-btn" type="button" data-filter="frontend">Frontend</button>
+          <button class="filter-btn" type="button" data-filter="backend">Backend</button>
+          <button class="filter-btn" type="button" data-filter="fullstack">Full-Stack</button>
+          <button class="filter-btn" type="button" data-filter="databases">Databases</button>
+          <button class="filter-btn" type="button" data-filter="design">Design</button>
+          <button class="filter-btn" type="button" data-filter="testing">Testing</button>
+          <button class="filter-btn" type="button" data-filter="business">Business</button>
+        </div>
+
+        <article class="project-card project-featured" data-category="fullstack">
+          <div class="project-featured-media">
+            <div class="placeholder-media project-image-slot">
+              <span class="placeholder-label">Digital China</span>
+              <span class="placeholder-hint">Screenshot coming soon</span>
+            </div>
+          </div>
+          <div class="project-featured-body">
+            <p class="project-eyebrow">Featured Project · Full-Stack</p>
+            <h3 class="project-title">Digital China</h3>
+            <p class="project-summary">
+              An educational website dedicated to Chinese culture, history, mythology, language, traditions and modern China.
+            </p>
+            <ul class="tech-tags" aria-label="Technologies">
+              <li>WordPress</li>
+              <li>PHP</li>
+              <li>HTML5</li>
+              <li>CSS3</li>
+              <li>JavaScript</li>
+              <li>REST API</li>
+              <li>AJAX</li>
+              <li>ACF</li>
+            </ul>
+            <details class="project-expand">
+              <summary>Project details</summary>
+              <ul class="feature-list">
+                <li>Custom WordPress theme</li>
+                <li>Custom Post Types</li>
+                <li>Dynamic content loading</li>
+                <li>Weather API integration</li>
+                <li>Chinese Character of the Day</li>
+                <li>Responsive web design</li>
+              </ul>
+            </details>
+            <div class="project-links">
+              <a class="btn btn-primary" href="https://arina.vt25.ee/" target="_blank" rel="noopener noreferrer">Live Website</a>
+            </div>
+          </div>
+        </article>
+
+        <ul class="projects-grid">
+          <li class="project-card" data-category="frontend">
+            <article>
+              <div class="project-media">
+                <div class="placeholder-media project-image-slot">
+                  <span class="placeholder-label">Personal Portfolio</span>
+                  <span class="placeholder-hint">Screenshot coming soon</span>
+                </div>
+              </div>
+              <div class="project-body">
+                <p class="project-category">Frontend</p>
+                <h3 class="project-title">Personal Portfolio Website</h3>
+                <p class="project-summary">
+                  An academic responsive personal website.
+                </p>
+                <ul class="tech-tags" aria-label="Technologies">
+                  <li>HTML5</li>
+                  <li>CSS3</li>
+                  <li>JavaScript</li>
+                  <li>Bootstrap 5</li>
+                  <li>jQuery</li>
+                </ul>
+                <details class="project-expand">
+                  <summary>Project details</summary>
+                  <p>An academic responsive personal website built with HTML5, CSS3, JavaScript, Bootstrap 5 and jQuery.</p>
+                </details>
+              </div>
+            </article>
+          </li>
+
+          <li class="project-card" data-category="databases">
+            <article>
+              <div class="project-media">
+                <div class="placeholder-media project-image-slot">
+                  <span class="placeholder-label">Relational Databases</span>
+                  <span class="placeholder-hint">Screenshot coming soon</span>
+                </div>
+              </div>
+              <div class="project-body">
+                <p class="project-category">Databases</p>
+                <h3 class="project-title">Relational Database Projects</h3>
+                <p class="project-summary">
+                  Academic database design and SQL development projects using Oracle APEX, relational tables, primary and foreign keys, joins, aggregate functions and views.
+                </p>
+                <ul class="tech-tags" aria-label="Technologies">
+                  <li>Oracle APEX</li>
+                  <li>SQL</li>
+                  <li>Relational Databases</li>
+                </ul>
+                <details class="project-expand">
+                  <summary>Project details</summary>
+                  <ul class="feature-list">
+                    <li>Relational tables</li>
+                    <li>Primary and foreign keys</li>
+                    <li>Joins</li>
+                    <li>Aggregate functions</li>
+                    <li>Views</li>
+                    <li>Oracle APEX</li>
+                  </ul>
+                </details>
+              </div>
+            </article>
+          </li>
+
+          <li class="project-card" data-category="backend">
+            <article>
+              <div class="project-media">
+                <div class="placeholder-media project-image-slot">
+                  <span class="placeholder-label">C# Programming</span>
+                  <span class="placeholder-hint">Screenshot coming soon</span>
+                </div>
+              </div>
+              <div class="project-body">
+                <p class="project-category">Backend</p>
+                <h3 class="project-title">C# Programming Projects</h3>
+                <p class="project-summary">
+                  Academic programming exercises involving object-oriented programming, classes, inheritance, interfaces, methods and file handling.
+                </p>
+                <ul class="tech-tags" aria-label="Technologies">
+                  <li>C#</li>
+                  <li>Object-Oriented Programming</li>
+                </ul>
+                <details class="project-expand">
+                  <summary>Project details</summary>
+                  <ul class="feature-list">
+                    <li>Object-oriented programming</li>
+                    <li>Classes</li>
+                    <li>Inheritance</li>
+                    <li>Interfaces</li>
+                    <li>Methods</li>
+                    <li>File handling</li>
+                  </ul>
+                </details>
+              </div>
+            </article>
+          </li>
+
+          <li class="project-card" data-category="design">
+            <article>
+              <div class="project-media">
+                <div class="placeholder-media project-image-slot">
+                  <span class="placeholder-label">E-commerce UX/UI</span>
+                  <span class="placeholder-hint">Screenshot coming soon</span>
+                </div>
+              </div>
+              <div class="project-body">
+                <p class="project-category">Design</p>
+                <h3 class="project-title">E-commerce UX/UI Design</h3>
+                <p class="project-summary">
+                  An academic e-commerce design project involving user personas, UX research, customer behavior analysis and low-fidelity prototyping in Figma.
+                </p>
+                <ul class="tech-tags" aria-label="Technologies">
+                  <li>Figma</li>
+                  <li>UX Research</li>
+                  <li>Prototyping</li>
+                </ul>
+                <details class="project-expand">
+                  <summary>Project details</summary>
+                  <ul class="feature-list">
+                    <li>User personas</li>
+                    <li>UX research</li>
+                    <li>Customer behavior analysis</li>
+                    <li>Low-fidelity prototyping in Figma</li>
+                  </ul>
+                </details>
+              </div>
+            </article>
+          </li>
+
+          <li class="project-card" data-category="testing">
+            <article>
+              <div class="project-media">
+                <div class="placeholder-media project-image-slot">
+                  <span class="placeholder-label">Website Quality Audit</span>
+                  <span class="placeholder-hint">Screenshot coming soon</span>
+                </div>
+              </div>
+              <div class="project-body">
+                <p class="project-category">Testing</p>
+                <h3 class="project-title">Website Quality Audit</h3>
+                <p class="project-summary">
+                  Academic website testing involving responsive design validation, HTML validation, performance evaluation and test case design.
+                </p>
+                <ul class="tech-tags" aria-label="Tools">
+                  <li>Google Lighthouse</li>
+                  <li>Chrome DevTools</li>
+                  <li>W3C Validator</li>
+                </ul>
+                <details class="project-expand">
+                  <summary>Project details</summary>
+                  <ul class="feature-list">
+                    <li>Responsive design validation</li>
+                    <li>HTML validation</li>
+                    <li>Performance evaluation</li>
+                    <li>Test case design</li>
+                  </ul>
+                </details>
+              </div>
+            </article>
+          </li>
+
+          <li class="project-card" data-category="business">
+            <article>
+              <div class="project-media">
+                <div class="placeholder-media project-image-slot">
+                  <span class="placeholder-label">Bridge to China</span>
+                  <span class="placeholder-hint">Screenshot coming soon</span>
+                </div>
+              </div>
+              <div class="project-body">
+                <p class="project-category">Business</p>
+                <h3 class="project-title">Bridge to China</h3>
+                <p class="project-summary">
+                  An academic business concept for an online Chinese language school, involving business process analysis and BPMN 2.0 modeling.
+                </p>
+                <ul class="tech-tags" aria-label="Focus areas">
+                  <li>BPMN 2.0</li>
+                  <li>Business Process Analysis</li>
+                </ul>
+                <details class="project-expand">
+                  <summary>Project details</summary>
+                  <ul class="feature-list">
+                    <li>Online Chinese language school concept</li>
+                    <li>Business process analysis</li>
+                    <li>BPMN 2.0 modeling</li>
+                  </ul>
+                </details>
+              </div>
+            </article>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 5. Design Gallery -->
+    <section class="section section-surface" id="gallery" aria-labelledby="gallery-heading">
+      <div class="section-inner">
+        <header class="section-header">
+          <p class="section-index">04</p>
+          <h2 id="gallery-heading" class="section-title">Design Gallery</h2>
+          <p class="section-intro">
+            Academic and personal design work across photo editing, illustration, animation, UI/UX and digital art.
+          </p>
+        </header>
+
+        <div
+          class="gallery-filters filter-bar is-hidden"
+          id="gallery-filters"
+          role="group"
+          aria-label="Filter gallery by category"
+          hidden
+        ></div>
+
+        <ul class="gallery-grid" id="gallery-grid" aria-live="polite"></ul>
+
+        <p class="gallery-empty" id="gallery-empty" role="status">
+          Design works will appear here as they are published.
+        </p>
+      </div>
+    </section>
+
+    <div
+      class="lightbox"
+      id="lightbox"
+      hidden
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="lightbox-title"
+    >
+      <div class="lightbox-backdrop" data-lightbox-close></div>
+      <div class="lightbox-dialog">
+        <button class="lightbox-close" type="button" data-lightbox-close aria-label="Close gallery viewer">
+          <span aria-hidden="true">×</span>
+        </button>
+        <button class="lightbox-nav lightbox-prev" type="button" aria-label="Previous artwork">
+          <span aria-hidden="true">‹</span>
+        </button>
+        <button class="lightbox-nav lightbox-next" type="button" aria-label="Next artwork">
+          <span aria-hidden="true">›</span>
+        </button>
+        <div class="lightbox-media" id="lightbox-media"></div>
+        <div class="lightbox-meta">
+          <p class="lightbox-category" id="lightbox-category"></p>
+          <h3 class="lightbox-title" id="lightbox-title"></h3>
+          <p class="lightbox-description" id="lightbox-description"></p>
+          <p class="lightbox-software" id="lightbox-software"></p>
+          <p class="lightbox-count" id="lightbox-count" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. Education -->
+    <section class="section" id="education" aria-labelledby="education-heading">
+      <div class="section-inner">
+        <header class="section-header">
+          <p class="section-index">05</p>
+          <h2 id="education-heading" class="section-title">Education</h2>
+        </header>
+
+        <ol class="timeline">
+          <li class="timeline-item">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-content">
+              <p class="timeline-period">2025–2028 · Expected graduation</p>
+              <h3 class="timeline-title">Bachelor’s degree in Web Technologies</h3>
+              <p class="timeline-org">Estonian Entrepreneurship University of Applied Sciences (Mainor)</p>
+              <p class="timeline-location">Tallinn, Estonia</p>
+              <p class="timeline-note">
+                Academic experience in web development, programming, relational databases, software testing and digital design.
+              </p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 7. Work Experience -->
+    <section class="section section-surface" id="experience" aria-labelledby="experience-heading">
+      <div class="section-inner">
+        <header class="section-header">
+          <p class="section-index">06</p>
+          <h2 id="experience-heading" class="section-title">Work Experience</h2>
+          <p class="section-intro">
+            Professional roles held alongside my studies, presented chronologically from most recent.
+          </p>
+        </header>
+
+        <ol class="timeline timeline-experience">
+          <li class="timeline-item is-current">
+            <div class="timeline-marker" aria-hidden="true">
+              <span class="timeline-marker-pulse"></span>
+            </div>
+            <div class="timeline-content">
+              <div class="timeline-heading-row">
+                <p class="timeline-period">September 2026 – Present</p>
+                <span class="employment-badge">Current</span>
+              </div>
+              <h3 class="timeline-title">Aviation Security Officer</h3>
+              <p class="timeline-org">G4S Eesti AS</p>
+              <p class="timeline-location">Tallinn Airport, Estonia</p>
+              <ul class="responsibility-list">
+                <li>Performing aviation security screening procedures.</li>
+                <li>Operating security screening equipment.</li>
+                <li>Ensuring compliance with established security regulations and procedures.</li>
+                <li>Working accurately and responsibly in a high-pressure environment.</li>
+                <li>Cooperating with colleagues in an international airport environment.</li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="timeline-item">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-content">
+              <p class="timeline-period">November 2025 – August 2026</p>
+              <h3 class="timeline-title">Customer Service Representative</h3>
+              <p class="timeline-org">Reitan Convenience Estonia AS&nbsp;(R&#8209;kiosk)</p>
+              <p class="timeline-location">Tallinn, Estonia</p>
+              <ul class="responsibility-list">
+                <li>Providing customer service in a fast-paced environment.</li>
+                <li>Handling payments and daily retail operations.</li>
+                <li>Managing multiple responsibilities independently.</li>
+                <li>Maintaining accuracy, organization and professional communication.</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 8. Contact -->
+    <section class="section" id="contact" aria-labelledby="contact-heading">
+      <div class="section-inner">
+        <header class="section-header">
+          <p class="section-index">07</p>
+          <h2 id="contact-heading" class="section-title">Contact</h2>
+          <p class="section-intro">
+            Let’s discuss internship opportunities for Summer 2027. I welcome conversations about meaningful IT roles where I can contribute and grow.
+          </p>
+        </header>
+
+        <div class="contact-cta-panel">
+          <div class="contact-cta-copy">
+            <p class="contact-cta-eyebrow">Get in touch</p>
+            <h3 class="contact-cta-title">Arina Safronova</h3>
+            <p class="contact-cta-text">
+              Available for a Summer 2027 IT Internship. Open to international remote internships, and to on-site, hybrid or remote opportunities in Estonia.
+            </p>
+          </div>
+          <div class="contact-cta-actions">
+            <a
+              class="btn btn-primary contact-email-btn is-hidden"
+              id="contact-email-btn"
+              hidden
+            >
+              Email Me
+            </a>
+            <a
+              class="btn btn-ghost"
+              href="https://www.linkedin.com/in/arina-safronova-70097b381/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Connect on LinkedIn
+            </a>
+          </div>
+        </div>
+
+        <ul class="contact-cards">
+          <li class="contact-card">
+            <span class="contact-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false"><path d="M12 2.5c-3.6 0-6.5 2.8-6.5 6.3 0 4.7 6.5 12.7 6.5 12.7s6.5-8 6.5-12.7c0-3.5-2.9-6.3-6.5-6.3zm0 8.6a2.3 2.3 0 1 1 0-4.6 2.3 2.3 0 0 1 0 4.6z"/></svg>
+            </span>
+            <div class="contact-card-body">
+              <p class="contact-card-label">Location</p>
+              <p class="contact-card-value">Tallinn, Estonia</p>
+            </div>
+          </li>
+
+          <li class="contact-card">
+            <span class="contact-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false"><path d="M8 3.2h1.4v1.4h5.2V3.2H16v1.4h2.2A1.8 1.8 0 0 1 20 6.4v12.4a1.8 1.8 0 0 1-1.8 1.8H5.8A1.8 1.8 0 0 1 4 18.8V6.4a1.8 1.8 0 0 1 1.8-1.8H8V3.2zm10.2 6.2H5.8v9.4h12.4V9.4zM8.2 12h2.2v2.2H8.2V12zm3.7 0h2.2v2.2h-2.2V12zm3.7 0H18v2.2h-2.4V12z"/></svg>
+            </span>
+            <div class="contact-card-body">
+              <p class="contact-card-label">Availability</p>
+              <p class="contact-card-value">Summer 2027 IT Internship</p>
+            </div>
+          </li>
+
+          <li class="contact-card">
+            <span class="contact-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false"><path d="M12 3.2a8.8 8.8 0 1 0 0 17.6 8.8 8.8 0 0 0 0-17.6zm6.9 8.1h-3.1c-.1-1.5-.4-2.9-.8-4.1a7.1 7.1 0 0 1 3.9 4.1zM12 4.9c.7 1 1.3 2.5 1.6 4.4H10.4c.3-1.9.9-3.4 1.6-4.4zM4.9 12.3a7.1 7.1 0 0 1 3.9-4.1c-.4 1.2-.7 2.6-.8 4.1H4.9zm3.9 1.5c.1 1.5.4 2.9.8 4.1a7.1 7.1 0 0 1-3.9-4.1h3.1zm3.2 5.3c-.7-1-1.3-2.5-1.6-4.4h3.2c-.3 1.9-.9 3.4-1.6 4.4zm4.1-1.2c.4-1.2.7-2.6.8-4.1h3.1a7.1 7.1 0 0 1-3.9 4.1z"/></svg>
+            </span>
+            <div class="contact-card-body">
+              <p class="contact-card-label">Opportunities</p>
+              <p class="contact-card-value">International remote · On-site, hybrid or remote in Estonia</p>
+            </div>
+          </li>
+
+          <li>
+            <a class="contact-card contact-card-link" href="https://github.com/safr0ra" target="_blank" rel="noopener noreferrer">
+              <span class="contact-card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false"><path d="M12 2.4c-5.3 0-9.6 4.3-9.6 9.6 0 4.2 2.7 7.8 6.5 9.1.5.1.7-.2.7-.5v-1.7c-2.6.6-3.2-1.1-3.2-1.1-.4-1.1-1-1.4-1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.1-.2-4.3-1.1-4.3-4.7 0-1 .4-1.9 1-2.6-.1-.2-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.3 9.3 0 0 1 4.9 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.4.1 2.6.6.7 1 1.6 1 2.6 0 3.6-2.2 4.5-4.3 4.7.3.3.7.9.7 1.8v2.6c0 .3.2.6.7.5 3.8-1.3 6.5-4.9 6.5-9.1 0-5.3-4.3-9.6-9.6-9.6z"/></svg>
+              </span>
+              <span class="contact-card-body">
+                <span class="contact-card-label">GitHub</span>
+                <span class="contact-card-value">github.com/safr0ra</span>
+              </span>
+            </a>
+          </li>
+
+          <li>
+            <a class="contact-card contact-card-link" href="https://www.linkedin.com/in/arina-safronova-70097b381/" target="_blank" rel="noopener noreferrer">
+              <span class="contact-card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false"><path d="M5.4 3.4A2.1 2.1 0 1 1 5.4 7.6 2.1 2.1 0 0 1 5.4 3.4zM3.7 9h3.4v11.6H3.7V9zm6.2 0h3.3v1.6h.1c.5-.9 1.6-1.8 3.3-1.8 3.5 0 4.1 2.3 4.1 5.3v6.5h-3.4v-5.8c0-1.4 0-3.2-1.9-3.2s-2.2 1.5-2.2 3.1v5.9H9.9V9z"/></svg>
+              </span>
+              <span class="contact-card-body">
+                <span class="contact-card-label">LinkedIn</span>
+                <span class="contact-card-value">arina-safronova</span>
+              </span>
+            </a>
+          </li>
+
+          <li class="contact-card contact-email-card is-hidden" id="contact-email-card" hidden>
+            <span class="contact-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false"><path d="M4.2 6.2h15.6A1.8 1.8 0 0 1 21.6 8v8a1.8 1.8 0 0 1-1.8 1.8H4.2A1.8 1.8 0 0 1 2.4 16V8a1.8 1.8 0 0 1 1.8-1.8zm.6 1.6 7.2 5 7.2-5v-.2H4.8v.2zm14.4 8.4V9.1l-6.8 4.7a1 1 0 0 1-1.1 0L4.5 9.1v7.1h14.7z"/></svg>
+            </span>
+            <div class="contact-card-body">
+              <p class="contact-card-label">Email</p>
+              <a class="contact-card-value contact-email-text" id="contact-email-text"></a>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 9. Download CV -->
+    <section class="section section-cv" id="cv" aria-labelledby="cv-heading">
+      <div class="section-inner cv-panel">
+        <header class="section-header">
+          <p class="section-index">08</p>
+          <h2 id="cv-heading" class="section-title">Download CV</h2>
+          <p class="section-intro">
+            Curriculum vitae for internship and collaboration inquiries.
+          </p>
+        </header>
+        <div class="cv-actions">
+          <a
+            class="btn btn-primary js-cv-download is-hidden"
+            id="cv-download"
+            href="assets/documents/Arina_Safronova_CV.pdf"
+            download="Arina_Safronova_CV.pdf"
+            hidden
+          >
+            Download CV (PDF)
+          </a>
+          <p class="cv-unavailable" id="cv-unavailable" role="status">
+            The CV download will be available here soon.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-brand">Arina Safronova</p>
+      <p class="footer-meta">&copy; <span id="footer-year"></span> · Tallinn, Estonia</p>
+      <ul class="footer-links">
+        <li><a href="https://github.com/safr0ra" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/arina-safronova-70097b381/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="#home">Back to top</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="js/site-config.js" defer></script>
+  <script src="js/gallery-data.js" defer></script>
+  <script src="js/gallery.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

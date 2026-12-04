@@ -1,0 +1,388 @@
+/**
+ * Arina Safronova — Portfolio interactions
+ * Navigation, smooth scrolling, project filters, contact email, reveals
+ */
+
+(function () {
+  "use strict";
+
+  const header = document.querySelector(".site-header");
+  const nav = document.querySelector(".site-nav");
+  const navToggle = document.querySelector(".nav-toggle");
+  const navLinks = document.querySelectorAll(".site-nav a[href^='#']");
+  const sections = document.querySelectorAll("main section[id]");
+  const filterButtons = document.querySelectorAll("#projects .filter-btn");
+  const projectCards = document.querySelectorAll(".project-card");
+  const footerYear = document.getElementById("footer-year");
+  const emailBtn = document.getElementById("contact-email-btn");
+  const emailCard = document.getElementById("contact-email-card");
+  const emailText = document.getElementById("contact-email-text");
+  const PORTRAIT_PATH = "assets/images/portrait.jpg";
+
+  /* --------------------------------------------------------------------------
+     Utilities
+     -------------------------------------------------------------------------- */
+
+  function prefersReducedMotion() {
+    return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  }
+
+  function closeNav() {
+    if (!nav || !navToggle) return;
+    nav.classList.remove("is-open");
+    navToggle.setAttribute("aria-expanded", "false");
+    navToggle.setAttribute("aria-label", "Open menu");
+    document.body.classList.remove("nav-open");
+  }
+
+  function openNav() {
+    if (!nav || !navToggle) return;
+    nav.classList.add("is-open");
+    navToggle.setAttribute("aria-expanded", "true");
+    navToggle.setAttribute("aria-label", "Close menu");
+    document.body.classList.add("nav-open");
+  }
+
+  /* --------------------------------------------------------------------------
+     Header scroll state
+     -------------------------------------------------------------------------- */
+
+  function updateHeaderState() {
+    if (!header) return;
+    header.classList.toggle("is-scrolled", window.scrollY > 12);
+  }
+
+  /* --------------------------------------------------------------------------
+     Mobile navigation
+     -------------------------------------------------------------------------- */
+
+  if (navToggle && nav) {
+    navToggle.addEventListener("click", function () {
+      const expanded = navToggle.getAttribute("aria-expanded") === "true";
+      if (expanded) {
+        closeNav();
+      } else {
+        openNav();
+      }
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") closeNav();
+    });
+
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 820) closeNav();
+    });
+  }
+
+  /* --------------------------------------------------------------------------
+     Smooth scrolling + active section
+     -------------------------------------------------------------------------- */
+
+  function scrollToHash(hash, updateHistory) {
+    if (!hash || hash === "#") return false;
+    const target = document.querySelector(hash);
+    if (!target) return false;
+
+    target.scrollIntoView({
+      behavior: prefersReducedMotion() ? "auto" : "smooth",
+      block: "start",
+    });
+
+    if (updateHistory) {
+      if (history.pushState) {
+        history.pushState(null, "", hash);
+      } else {
+        window.location.hash = hash;
+      }
+    }
+
+    return true;
+  }
+
+  document.addEventListener("click", function (event) {
+    const link = event.target.closest("a[href^='#']");
+    if (!link || link.hasAttribute("download")) return;
+    if (link.getAttribute("aria-disabled") === "true") return;
+
+    const hash = link.getAttribute("href");
+    if (!hash || hash === "#") return;
+    if (!document.querySelector(hash)) return;
+
+    event.preventDefault();
+    closeNav();
+    scrollToHash(hash, true);
+  });
+
+  function updateActiveNav() {
+    const offset = (header ? header.offsetHeight : 0) + 48;
+    let currentId = "";
+
+    sections.forEach(function (section) {
+      const top = section.offsetTop - offset;
+      if (window.scrollY >= top) {
+        currentId = section.id;
+      }
+    });
+
+    navLinks.forEach(function (link) {
+      const href = link.getAttribute("href");
+      const isActive = href === "#" + currentId;
+      link.classList.toggle("is-active", isActive);
+      if (isActive) {
+        link.setAttribute("aria-current", "true");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
+  }
+
+  /* --------------------------------------------------------------------------
+     Project category filters
+     -------------------------------------------------------------------------- */
+
+  filterButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      const filter = button.getAttribute("data-filter") || "all";
+
+      filterButtons.forEach(function (btn) {
+        const isActive = btn === button;
+        btn.classList.toggle("is-active", isActive);
+        btn.setAttribute("aria-pressed", String(isActive));
+      });
+
+      projectCards.forEach(function (card) {
+        const category = card.getAttribute("data-category");
+        const show = filter === "all" || category === filter;
+        card.classList.toggle("is-hidden", !show);
+      });
+    });
+  });
+
+  filterButtons.forEach(function (button, index) {
+    button.setAttribute("aria-pressed", String(index === 0));
+  });
+
+  /* --------------------------------------------------------------------------
+     CV download (hidden until PDF is available)
+     -------------------------------------------------------------------------- */
+
+  function setupCvDownloads() {
+    const config = window.SITE_CONFIG || {};
+    const cvPath =
+      typeof config.CV_PDF_PATH === "string" && config.CV_PDF_PATH.trim()
+        ? config.CV_PDF_PATH.trim()
+        : "assets/documents/Arina_Safronova_CV.pdf";
+    const links = document.querySelectorAll(".js-cv-download");
+    const unavailable = document.getElementById("cv-unavailable");
+
+    function setAvailable(isAvailable) {
+      links.forEach(function (link) {
+        link.href = cvPath;
+        link.setAttribute("download", "Arina_Safronova_CV.pdf");
+        if (isAvailable) {
+          link.hidden = false;
+          link.classList.remove("is-hidden");
+          link.removeAttribute("aria-disabled");
+          link.removeAttribute("tabindex");
+        } else {
+          link.hidden = true;
+          link.classList.add("is-hidden");
+          link.setAttribute("aria-disabled", "true");
+          link.setAttribute("tabindex", "-1");
+        }
+
+        const navItem = link.closest("li");
+        if (navItem) {
+          navItem.hidden = !isAvailable;
+        }
+      });
+
+      if (unavailable) {
+        unavailable.hidden = isAvailable;
+      }
+
+      document.body.classList.toggle("has-cv", isAvailable);
+    }
+
+    setAvailable(false);
+
+    function probe(method) {
+      return fetch(cvPath, { method: method, cache: "no-store" }).then(function (response) {
+        if (response && response.ok) {
+          return true;
+        }
+        if (method === "HEAD" && response && response.status === 405) {
+          return probe("GET");
+        }
+        return false;
+      });
+    }
+
+    probe("HEAD")
+      .then(function (isAvailable) {
+        setAvailable(Boolean(isAvailable));
+      })
+      .catch(function () {
+        setAvailable(false);
+      });
+  }
+
+  /* --------------------------------------------------------------------------
+     Hero portrait (hidden until assets/images/portrait.jpg loads)
+     -------------------------------------------------------------------------- */
+
+  function setupHeroPortrait() {
+    const hero = document.getElementById("home");
+    const portrait = document.getElementById("hero-portrait");
+    const image = document.getElementById("hero-portrait-image");
+    if (!hero || !portrait || !image) return;
+
+    const portraitPath =
+      image.getAttribute("data-src") || PORTRAIT_PATH;
+
+    function showPortrait() {
+      if (!image.naturalWidth) return;
+      portrait.hidden = false;
+      portrait.classList.remove("is-hidden");
+      hero.classList.add("has-portrait");
+    }
+
+    function hidePortrait() {
+      portrait.hidden = true;
+      portrait.classList.add("is-hidden");
+      hero.classList.remove("has-portrait");
+      image.removeAttribute("src");
+    }
+
+    hidePortrait();
+
+    image.addEventListener("load", showPortrait);
+    image.addEventListener("error", hidePortrait);
+
+    function probe(method) {
+      return fetch(portraitPath, { method: method, cache: "no-store" }).then(function (response) {
+        if (response && response.ok) return true;
+        if (method === "HEAD" && response && response.status === 405) {
+          return probe("GET");
+        }
+        return false;
+      });
+    }
+
+    probe("HEAD")
+      .then(function (isAvailable) {
+        if (!isAvailable) {
+          hidePortrait();
+          return;
+        }
+        image.src = portraitPath;
+      })
+      .catch(function () {
+        hidePortrait();
+      });
+  }
+
+  /* --------------------------------------------------------------------------
+     Configurable contact email
+     -------------------------------------------------------------------------- */
+
+  function setupContactEmail() {
+    const config = window.SITE_CONFIG || {};
+    const email = typeof config.CONTACT_EMAIL === "string" ? config.CONTACT_EMAIL.trim() : "";
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!email || !emailPattern.test(email)) {
+      if (emailBtn) {
+        emailBtn.hidden = true;
+        emailBtn.classList.add("is-hidden");
+        emailBtn.removeAttribute("href");
+      }
+      if (emailCard) {
+        emailCard.hidden = true;
+        emailCard.classList.add("is-hidden");
+      }
+      if (emailText) {
+        emailText.removeAttribute("href");
+        emailText.textContent = "";
+      }
+      return;
+    }
+
+    const mailto = "mailto:" + email;
+
+    if (emailBtn) {
+      emailBtn.hidden = false;
+      emailBtn.classList.remove("is-hidden");
+      emailBtn.href = mailto;
+    }
+
+    if (emailCard && emailText) {
+      emailCard.hidden = false;
+      emailCard.classList.remove("is-hidden");
+      emailText.href = mailto;
+      emailText.textContent = email;
+    }
+  }
+
+  /* --------------------------------------------------------------------------
+     Scroll reveal
+     -------------------------------------------------------------------------- */
+
+  function setupReveals() {
+    const targets = document.querySelectorAll(
+      ".section-header, .about-grid, .profile-panels, .skills-primary, .skills-secondary, #projects .filter-bar, .project-featured, .projects-grid, #gallery .section-header, .gallery-empty, .gallery-grid, .timeline, .contact-cta-panel, .contact-cards, .cv-panel"
+    );
+
+    targets.forEach(function (el) {
+      el.classList.add("reveal");
+    });
+
+    if (prefersReducedMotion() || !("IntersectionObserver" in window)) {
+      targets.forEach(function (el) {
+        el.classList.add("is-visible");
+      });
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -8% 0px" }
+    );
+
+    targets.forEach(function (el) {
+      observer.observe(el);
+    });
+  }
+
+  /* --------------------------------------------------------------------------
+     Init
+     -------------------------------------------------------------------------- */
+
+  if (footerYear) {
+    footerYear.textContent = String(new Date().getFullYear());
+  }
+
+  setupHeroPortrait();
+  setupContactEmail();
+  setupCvDownloads();
+  setupReveals();
+  updateHeaderState();
+  updateActiveNav();
+
+  window.addEventListener(
+    "scroll",
+    function () {
+      updateHeaderState();
+      updateActiveNav();
+    },
+    { passive: true }
+  );
+})();
