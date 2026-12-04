@@ -232,6 +232,22 @@
      Featured project screenshot (Digital China)
      -------------------------------------------------------------------------- */
 
+  function probeAsset(path) {
+    function probe(method) {
+      return fetch(path, { method: method, cache: "no-store" }).then(function (response) {
+        if (response && response.ok) return true;
+        if (method === "HEAD" && response && response.status === 405) {
+          return probe("GET");
+        }
+        return false;
+      });
+    }
+
+    return probe("HEAD").catch(function () {
+      return false;
+    });
+  }
+
   function setupDigitalChinaScreenshot() {
     const image = document.getElementById("digital-china-image");
     const placeholder = document.getElementById("digital-china-placeholder");
@@ -272,34 +288,72 @@
     image.addEventListener("load", showImage);
     image.addEventListener("error", showPlaceholder);
 
-    function probe(method) {
-      return fetch(imagePath, { method: method, cache: "no-store" }).then(function (response) {
-        if (response && response.ok) return true;
-        if (method === "HEAD" && response && response.status === 405) {
-          return probe("GET");
-        }
-        return false;
-      });
-    }
-
-    probe("HEAD")
-      .then(function (isAvailable) {
-        if (!isAvailable) {
-          showPlaceholder();
-          return;
-        }
-        // Keep the image in layout (not display:none) so the browser can load it,
-        // but leave it invisible until the load handler reveals it.
-        image.hidden = false;
-        image.classList.remove("is-hidden");
-        image.style.opacity = "0";
-        image.style.position = "absolute";
-        image.style.inset = "0";
-        image.src = imagePath;
-      })
-      .catch(function () {
+    probeAsset(imagePath).then(function (isAvailable) {
+      if (!isAvailable) {
         showPlaceholder();
+        return;
+      }
+      // Keep the image in layout (not display:none) so the browser can load it,
+      // but leave it invisible until the load handler reveals it.
+      image.hidden = false;
+      image.classList.remove("is-hidden");
+      image.style.opacity = "0";
+      image.style.position = "absolute";
+      image.style.inset = "0";
+      image.src = imagePath;
+    });
+  }
+
+  function setupDigitalChinaGallery() {
+    const gallery = document.getElementById("digital-china-gallery");
+    const grid = document.getElementById("digital-china-gallery-grid");
+    if (!gallery || !grid) return;
+
+    const optionalImages = [
+      {
+        src: "assets/images/projects/digital-china-01.jpg",
+        alt: "Additional Digital China screenshot 1",
+      },
+      {
+        src: "assets/images/projects/digital-china-02.jpg",
+        alt: "Additional Digital China screenshot 2",
+      },
+      {
+        src: "assets/images/projects/digital-china-03.jpg",
+        alt: "Additional Digital China screenshot 3",
+      },
+    ];
+
+    Promise.all(
+      optionalImages.map(function (item) {
+        return probeAsset(item.src).then(function (isAvailable) {
+          return isAvailable ? item : null;
+        });
+      })
+    ).then(function (results) {
+      const available = results.filter(Boolean);
+      grid.innerHTML = "";
+
+      if (!available.length) {
+        gallery.hidden = true;
+        gallery.classList.add("is-hidden");
+        return;
+      }
+
+      available.forEach(function (item) {
+        const li = document.createElement("li");
+        const img = document.createElement("img");
+        img.src = item.src;
+        img.alt = item.alt;
+        img.loading = "lazy";
+        img.decoding = "async";
+        li.appendChild(img);
+        grid.appendChild(li);
       });
+
+      gallery.hidden = false;
+      gallery.classList.remove("is-hidden");
+    });
   }
 
   /* --------------------------------------------------------------------------
@@ -446,6 +500,7 @@
 
   setupHeroPortrait();
   setupDigitalChinaScreenshot();
+  setupDigitalChinaGallery();
   setupContactEmail();
   setupCvDownloads();
   setupReveals();

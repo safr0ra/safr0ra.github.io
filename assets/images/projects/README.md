@@ -4,7 +4,7 @@ Optional cover images for the Projects section.
 
 Suggested filenames (JPEG or WebP):
 
-- `digital-china.jpg`
+- `digital-china.jpg` — featured cover for Digital China
 - `personal-portfolio.jpg`
 - `relational-databases.jpg`
 - `csharp-projects.jpg`
@@ -12,4 +12,12 @@ Suggested filenames (JPEG or WebP):
 - `website-quality-audit.jpg`
 - `bridge-to-china.jpg`
 
-After uploading a file, replace the matching “Screenshot coming soon” placeholder in `index.html` with an `<img>` that points to this folder. Do not commit fictional screenshots.
+## Digital China additional gallery (optional)
+
+Upload extra screenshots later with these exact names. They appear automatically under the featured project when present; if missing, the gallery stays hidden.
+
+- `digital-china-01.jpg`
+- `digital-china-02.jpg`
+- `digital-china-03.jpg`
+
+Do not commit fictional screenshots.
