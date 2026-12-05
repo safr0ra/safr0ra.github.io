@@ -250,15 +250,16 @@ Use the **id** value in code:
 | --- | --- |
 | Adobe Photoshop | `photoshop` |
 | Adobe Illustrator | `illustrator` |
-| Animation | `animation` |
+| Adobe Animate | `animate` |
+| Logo & Brand Design | `logo-brand` |
+| Digital Illustration | `digital-illustration` |
 | UI/UX Design | `ui-ux` |
-| Digital Art | `digital-art` |
 
 ### Allowed media types
 
 | `media.type` | Use for |
 | --- | --- |
-| `image` | JPG / PNG / WEBP / SVG |
+| `image` | JPG / PNG / WEBP |
 | `gif` | Animated GIF |
 | `video` | MP4 (optional poster image) |
 
@@ -266,7 +267,7 @@ Use the **id** value in code:
 
 1. Export your file into `assets/images/gallery/`, for example:
    - `assets/images/gallery/photo-retouch-01.jpg`
-   - `assets/images/gallery/animation-loop-01.mp4`
+   - `assets/images/gallery/animate-loop-01.mp4`
 2. Optional: add a smaller thumbnail (`*-thumb.jpg`) or video poster (`*-poster.jpg`).
 3. Open `js/gallery-data.js`.
 4. Add an object inside the array:
@@ -278,11 +279,12 @@ window.GALLERY_ARTWORKS = [
     title: "Portrait Retouch Study",
     description: "Academic photo retouching and colour refinement.",
     software: "Adobe Photoshop",
+    year: 2026,
     category: "photoshop",
     media: {
       type: "image",
       src: "assets/images/gallery/photo-retouch-01.jpg",
-      thumb: "assets/images/gallery/photo-retouch-01-thumb.jpg"
+      thumb: "assets/images/gallery/photo-retouch-01-thumb.webp"
     }
   }
 ];
@@ -292,16 +294,17 @@ Video example:
 
 ```js
 {
-  id: "animation-loop-01",
+  id: "animate-loop-01",
   title: "Motion Study",
-  description: "Short 2D animation loop.",
+  description: "Short academic 2D animation loop.",
   software: "Adobe Animate",
-  category: "animation",
+  year: 2026,
+  category: "animate",
   media: {
     type: "video",
-    src: "assets/images/gallery/animation-loop-01.mp4",
-    poster: "assets/images/gallery/animation-loop-01-poster.jpg",
-    thumb: "assets/images/gallery/animation-loop-01-poster.jpg"
+    src: "assets/images/gallery/animate-loop-01.mp4",
+    poster: "assets/images/gallery/animate-loop-01-poster.jpg",
+    thumb: "assets/images/gallery/animate-loop-01-poster.jpg"
   }
 }
 ```
