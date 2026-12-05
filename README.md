@@ -75,7 +75,9 @@ Replace each project’s “Screenshot coming soon” placeholder in `index.html
 
 | Item | Path |
 | --- | --- |
-| Open Graph / social share image | `assets/images/og-share.jpg` (1200×630; replace when you want a custom share card, e.g. with your portrait) |
+| Open Graph / social share image | `assets/images/og-share.jpg` (1200×630 JPEG; overwrite to refresh social previews) |
+| Canonical URL | `https://safr0ra.github.io/` |
+| robots.txt / sitemap.xml | Site root (`Allow: /`, sitemap lists the homepage) |
 
 ## Hero portrait
 
