@@ -795,6 +795,16 @@ code {
   vertical-align: 0.15em;
 }
 
+.profile-panel-prose {
+  display: grid;
+  gap: var(--space-md);
+  max-width: 48rem;
+}
+
+.profile-panel-prose p {
+  color: var(--color-text-muted);
+}
+
 /* --------------------------------------------------------------------------
    Skills
    -------------------------------------------------------------------------- */
