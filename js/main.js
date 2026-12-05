@@ -169,17 +169,23 @@
 
   function setupCvDownloads() {
     const config = window.SITE_CONFIG || {};
+    const defaultPath = "assets/documents/Arina_Safronova_CV.pdf";
     const cvPath =
       typeof config.CV_PDF_PATH === "string" && config.CV_PDF_PATH.trim()
         ? config.CV_PDF_PATH.trim()
-        : "assets/documents/Arina_Safronova_CV.pdf";
-    const links = document.querySelectorAll(".js-cv-download");
+        : defaultPath;
+    const cvFileName = cvPath.split("/").pop() || "Arina_Safronova_CV.pdf";
+    const links = Array.prototype.slice.call(
+      document.querySelectorAll(".js-cv-download")
+    );
     const unavailable = document.getElementById("cv-unavailable");
 
     function setAvailable(isAvailable) {
       links.forEach(function (link) {
         link.href = cvPath;
-        link.setAttribute("download", "Arina_Safronova_CV.pdf");
+        link.setAttribute("download", cvFileName);
+        link.setAttribute("type", "application/pdf");
+
         if (isAvailable) {
           link.hidden = false;
           link.classList.remove("is-hidden");
@@ -192,7 +198,7 @@
           link.setAttribute("tabindex", "-1");
         }
 
-        const navItem = link.closest("li");
+        const navItem = link.closest(".nav-list > li");
         if (navItem) {
           navItem.hidden = !isAvailable;
         }
@@ -205,14 +211,18 @@
       document.body.classList.toggle("has-cv", isAvailable);
     }
 
+    // Start hidden to avoid broken links before the availability probe finishes.
     setAvailable(false);
+
+    if (!links.length) return;
 
     function probe(method) {
       return fetch(cvPath, { method: method, cache: "no-store" }).then(function (response) {
         if (response && response.ok) {
           return true;
         }
-        if (method === "HEAD" && response && response.status === 405) {
+        // Some static hosts reject HEAD; fall back to a lightweight GET.
+        if (method === "HEAD" && response && (response.status === 405 || response.status === 501)) {
           return probe("GET");
         }
         return false;
