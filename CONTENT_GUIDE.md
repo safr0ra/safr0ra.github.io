@@ -470,16 +470,16 @@ There are two areas:
 Most skills use this pattern:
 
 ```html
-<div class="skill-row"><dt>HTML5</dt><dd>Intermediate</dd></div>
+<div class="skill-row"><dt>HTML5</dt><dd>Beginner</dd></div>
 ```
 
 - `<dt>` = skill name  
-- `<dd>` = proficiency label (for example `Beginner`, `Intermediate`, `Proficient`, `Theoretical Knowledge`)
+- `<dd>` = proficiency label (for example `Beginner`, `Intermediate`, `Theoretical Knowledge`)
 
-For the stronger “Proficient” styling used in some tools/design rows:
+For the accent styling used on selected Intermediate tool/design rows:
 
 ```html
-<div class="skill-row"><dt>Git</dt><dd><span class="level-proficient">Proficient</span></dd></div>
+<div class="skill-row"><dt>Git</dt><dd><span class="level-intermediate">Intermediate</span></dd></div>
 ```
 
 ### Add a skill
