@@ -386,7 +386,7 @@ assets/documents/Arina_Safronova_CV.pdf
 
 What happens automatically:
 
-- Nav **Download CV** and the section button appear when the PDF exists.
+- **Download CV** appears in the hero, contact panel, navigation, and Download CV section when the PDF exists.
 - If the PDF is missing, those buttons stay hidden and the section shows a short unavailable notice.
 
 Usually you do **not** need to edit code. The path is configured in `js/site-config.js`:

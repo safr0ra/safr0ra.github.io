@@ -91,7 +91,7 @@ Details: [`assets/images/README.md`](assets/images/README.md).
 1. Export your CV as a PDF named exactly `Arina_Safronova_CV.pdf`.
 2. Place it at `assets/documents/Arina_Safronova_CV.pdf`.
 3. Commit and deploy (or refresh a local server).
-4. The nav **Download CV** control and the section button appear automatically on desktop and mobile once the file is available.
+4. Once the file is available, **Download CV** appears in the hero, contact panel, navigation, and Download CV section — on desktop and mobile.
 5. To replace the CV later, overwrite the same file path — no markup changes are required.
 
 If the PDF is missing, all download buttons stay hidden and the Download CV section shows a short unavailable notice. Do not commit a fictional or placeholder PDF.
