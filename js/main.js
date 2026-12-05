@@ -27,20 +27,56 @@
     return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   }
 
-  function closeNav() {
+  let lastFocusedBeforeNav = null;
+
+  function getNavFocusable() {
+    if (!nav) return [];
+    const items = Array.prototype.slice.call(
+      nav.querySelectorAll('a[href]:not([tabindex="-1"]), button:not([disabled])')
+    ).filter(function (el) {
+      if (el.hasAttribute("hidden") || el.getAttribute("aria-disabled") === "true") {
+        return false;
+      }
+      if (el.classList.contains("is-hidden")) return false;
+      const style = window.getComputedStyle(el);
+      return style.display !== "none" && style.visibility !== "hidden";
+    });
+
+    if (navToggle) {
+      items.unshift(navToggle);
+    }
+    return items;
+  }
+
+  function closeNav(options) {
     if (!nav || !navToggle) return;
+    const wasOpen = nav.classList.contains("is-open");
     nav.classList.remove("is-open");
     navToggle.setAttribute("aria-expanded", "false");
     navToggle.setAttribute("aria-label", "Open menu");
     document.body.classList.remove("nav-open");
+    if (wasOpen && options && options.restoreFocus && lastFocusedBeforeNav) {
+      lastFocusedBeforeNav.focus();
+    }
   }
 
   function openNav() {
     if (!nav || !navToggle) return;
+    lastFocusedBeforeNav = document.activeElement;
     nav.classList.add("is-open");
     navToggle.setAttribute("aria-expanded", "true");
     navToggle.setAttribute("aria-label", "Close menu");
     document.body.classList.add("nav-open");
+
+    const focusable = getNavFocusable();
+    const firstLink = focusable.find(function (el) {
+      return el !== navToggle;
+    });
+    if (firstLink) {
+      window.requestAnimationFrame(function () {
+        firstLink.focus();
+      });
+    }
   }
 
   /* --------------------------------------------------------------------------
@@ -60,14 +96,43 @@
     navToggle.addEventListener("click", function () {
       const expanded = navToggle.getAttribute("aria-expanded") === "true";
       if (expanded) {
-        closeNav();
+        closeNav({ restoreFocus: true });
       } else {
         openNav();
       }
     });
 
     document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape") closeNav();
+      if (!nav.classList.contains("is-open")) return;
+
+      if (event.key === "Escape") {
+        closeNav({ restoreFocus: true });
+        return;
+      }
+
+      if (event.key !== "Tab") return;
+
+      const focusable = getNavFocusable();
+      if (!focusable.length) return;
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const active = document.activeElement;
+
+      if (event.shiftKey && (active === first || active === navToggle)) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && active === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
+
+    document.addEventListener("pointerdown", function (event) {
+      if (!nav.classList.contains("is-open")) return;
+      const target = event.target;
+      if (nav.contains(target) || navToggle.contains(target)) return;
+      closeNav({ restoreFocus: true });
     });
 
     window.addEventListener("resize", function () {
@@ -110,7 +175,7 @@
     if (!document.querySelector(hash)) return;
 
     event.preventDefault();
-    closeNav();
+    closeNav({ restoreFocus: false });
     scrollToHash(hash, true);
   });
 
@@ -307,6 +372,8 @@
       // but leave it invisible until the load handler reveals it.
       image.hidden = false;
       image.classList.remove("is-hidden");
+      image.loading = image.id === "digital-china-image" ? "eager" : "lazy";
+      image.decoding = "async";
       image.style.opacity = "0";
       image.style.position = "absolute";
       image.style.inset = "0";
@@ -360,6 +427,8 @@
       }
       image.hidden = false;
       image.classList.remove("is-hidden");
+      image.loading = "lazy";
+      image.decoding = "async";
       image.style.opacity = "0";
       image.style.position = "absolute";
       image.style.inset = "0";
@@ -549,6 +618,7 @@
       portrait.classList.add("is-hidden");
       hero.classList.remove("has-portrait");
       image.removeAttribute("src");
+      image.removeAttribute("fetchpriority");
     }
 
     hidePortrait();
@@ -572,6 +642,8 @@
           hidePortrait();
           return;
         }
+        image.decoding = "async";
+        image.setAttribute("fetchpriority", "high");
         image.src = portraitPath;
       })
       .catch(function () {
