@@ -37,5 +37,16 @@ Artwork metadata lives in `js/gallery-data.js`. The published site only shows en
 
 Already included:
 
-- `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`
-- `og-share.jpg` — Open Graph / social sharing card (replace with a custom 1200×630 image if desired)
+- `favicon.svg` — primary favicon
+- `favicon-32.png` — 32×32 PNG fallback
+- `apple-touch-icon.png` — 180×180 Apple touch icon
+- `og-share.jpg` — Open Graph / Twitter share card (**1200 × 630** JPEG)
+
+### Social sharing image (`og-share.jpg`)
+
+1. Export a 1200 × 630 JPEG (Dark Luxury branding works best).
+2. Save it exactly as `assets/images/og-share.jpg`.
+3. The HTML Open Graph and Twitter Card tags reference this path only while the file is present and valid.
+4. To refresh the share preview later, overwrite the same file and redeploy — no markup changes required.
+
+Do not commit fictional portraits or unrelated stock photos as the share card.

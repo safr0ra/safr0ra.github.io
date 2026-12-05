@@ -517,7 +517,27 @@ If you add or remove rows in that panel, update the number so it stays accurate.
 
 ---
 
-## 8. After every content change
+## 8. SEO & social sharing (usually leave alone)
+
+The homepage already includes:
+
+- Title and meta description
+- Canonical URL `https://safr0ra.github.io/`
+- Open Graph + Twitter Card tags
+- Person JSON-LD (name, student role, Tallinn, education affiliation, public profiles)
+- `robots.txt` and `sitemap.xml`
+
+To refresh the social preview image only:
+
+1. Export a **1200 × 630** JPEG.
+2. Overwrite `assets/images/og-share.jpg`.
+3. Commit and deploy.
+
+Do not invent certifications, awards, or job titles in metadata. Keep claims aligned with the visible site content.
+
+---
+
+## 9. After every content change
 
 1. Save the file(s).
 2. Preview with `python3 -m http.server 8000` (needed for CV/portrait availability checks).
@@ -533,7 +553,7 @@ Suggested commit message examples:
 
 ---
 
-## 9. Common mistakes to avoid
+## 10. Common mistakes to avoid
 
 - Changing a project category label but forgetting `data-category`
 - Uploading a CV or portrait with a different filename than expected
@@ -544,7 +564,7 @@ Suggested commit message examples:
 
 ---
 
-## 10. Related docs
+## 11. Related docs
 
 - [`README.md`](README.md) — overview + upload checklist
 - [`assets/images/README.md`](assets/images/README.md) — portrait and image notes
