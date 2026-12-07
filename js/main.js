@@ -698,36 +698,74 @@
      -------------------------------------------------------------------------- */
 
   function setupReveals() {
-    const targets = document.querySelectorAll(
-      ".section-header, .about-grid, .profile-panels, .skills-primary, .skills-secondary, #projects .filter-bar, .project-featured, .projects-grid, #gallery .section-header, .gallery-empty, .gallery-grid, .timeline, .contact-cta-panel, .contact-cards, .cv-panel"
+    const targets = Array.prototype.slice.call(
+      document.querySelectorAll(
+        ".section-header, .about-grid, .profile-panels, .skills-primary, .skills-secondary, #projects .filter-bar, .project-featured, .projects-grid, #gallery .section-header, .gallery-empty, .gallery-grid, .timeline, .contact-cta-panel, .contact-cards, .cv-panel"
+      )
     );
+
+    function showAll() {
+      targets.forEach(function (el) {
+        el.classList.add("is-visible");
+      });
+    }
 
     targets.forEach(function (el) {
       el.classList.add("reveal");
     });
 
+    // Keep content readable if motion is reduced or IntersectionObserver is unavailable.
     if (prefersReducedMotion() || !("IntersectionObserver" in window)) {
-      targets.forEach(function (el) {
-        el.classList.add("is-visible");
-      });
+      showAll();
       return;
     }
 
+    // threshold: 0 avoids tall elements (e.g. .projects-grid) never intersecting on
+    // short mobile viewports. Pixel rootMargin is more reliable than % on iOS Safari.
     const observer = new IntersectionObserver(
       function (entries) {
         entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
+          if (entry.isIntersecting || entry.intersectionRatio > 0) {
             entry.target.classList.add("is-visible");
             observer.unobserve(entry.target);
           }
         });
       },
-      { threshold: 0.12, rootMargin: "0px 0px -8% 0px" }
+      { threshold: 0, rootMargin: "0px 0px -48px 0px" }
     );
 
     targets.forEach(function (el) {
       observer.observe(el);
     });
+
+    // Safety net: if an observer callback never fires (known iOS Safari edge cases),
+    // force-reveal remaining nodes so project cards cannot stay at opacity: 0.
+    window.setTimeout(function () {
+      targets.forEach(function (el) {
+        if (!el.classList.contains("is-visible")) {
+          el.classList.add("is-visible");
+          observer.unobserve(el);
+        }
+      });
+    }, 1200);
+
+    window.addEventListener(
+      "load",
+      function () {
+        window.requestAnimationFrame(function () {
+          targets.forEach(function (el) {
+            if (el.classList.contains("is-visible")) return;
+            const rect = el.getBoundingClientRect();
+            const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+            if (rect.top < viewportHeight && rect.bottom > 0) {
+              el.classList.add("is-visible");
+              observer.unobserve(el);
+            }
+          });
+        });
+      },
+      { once: true }
+    );
   }
 
   /* --------------------------------------------------------------------------
