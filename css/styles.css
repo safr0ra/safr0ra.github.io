@@ -2199,7 +2199,56 @@ body.lightbox-open {
   }
 
   .projects-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-xl);
+    width: 100%;
+    min-width: 0;
+  }
+
+  /* Keep project content visible on mobile even if reveal observers lag. */
+  #projects .projects-grid.reveal,
+  #projects .projects-grid.reveal.is-visible,
+  #projects .project-featured.reveal,
+  #projects .project-featured.reveal.is-visible,
+  #projects .filter-bar.reveal,
+  #projects .filter-bar.reveal.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  #projects .project-card:not(.is-hidden) {
+    display: block;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  #projects .project-card article,
+  #projects .project-media,
+  #projects .project-body {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  #projects .project-card.is-hidden {
+    display: none !important;
+  }
+
+  #projects .project-summary,
+  #projects .project-title {
+    overflow-wrap: anywhere;
+  }
+
+  .cv-actions {
+    width: 100%;
+  }
+
+  .cv-actions .btn {
+    width: 100%;
   }
 
   .project-featured-media {
@@ -2534,43 +2583,4 @@ body.lightbox-open {
   .section-title {
     font-size: clamp(1.85rem, 8vw, 2.4rem);
   }
-
-   
-/* Mobile project visibility fix */
-
-@media (max-width: 960px) {
-
-  #projects .projects-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    width: 100%;
-    min-width: 0;
-  }
-
-  #projects .reveal,
-  #projects .project-card:not(.is-hidden) {
-    opacity: 1 !important;
-    visibility: visible !important;
-    transform: none !important;
-    animation: none !important;
-  }
-
-  #projects .project-card,
-  #projects .project-card article,
-  #projects .project-media,
-  #projects .project-body {
-    min-width: 0;
-    max-width: 100%;
-  }
-
-  #projects .project-card.is-hidden {
-    display: none !important;
-  }
-
-  #projects .project-summary,
-  #projects .project-title {
-    overflow-wrap: anywhere;
-  }
-}
-
 }
