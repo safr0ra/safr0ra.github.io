@@ -426,6 +426,7 @@
         return;
       }
       // Eager load after a successful probe: lazy + opacity:0 can stall decode in Chromium.
+      // Keep the element in layout (invisible) until decode succeeds; never show a broken <img>.
       image.hidden = false;
       image.classList.remove("is-hidden");
       image.loading = "eager";

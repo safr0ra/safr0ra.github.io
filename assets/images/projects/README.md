@@ -5,6 +5,7 @@ Optional cover images for the Projects section.
 Suggested filenames (JPEG or WebP):
 
 - `digital-china.jpg` — featured cover for Digital China
+- `digital-china-original.jpg` — preserved earlier Digital China capture (optional archive)
 - `career-tracker.jpg` — cover for Career Tracker (appears automatically when present)
 - `personal-portfolio.jpg` — cover for the academic Personal Portfolio Website project (appears automatically when present; separate from this professional portfolio site)
 - `relational-databases.jpg` — cover for Relational Database Design & SQL (appears automatically when present)
