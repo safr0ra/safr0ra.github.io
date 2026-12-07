@@ -1408,11 +1408,31 @@ code {
   aspect-ratio: 16 / 10;
 }
 
+.project-gallery-thumb {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+
+.project-gallery-thumb:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
 .project-extra-gallery-grid img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center;
+}
+
+.project-featured-image[role="button"],
+.project-card-image[role="button"] {
+  cursor: zoom-in;
 }
 
 .project-links {

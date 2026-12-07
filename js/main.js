@@ -425,9 +425,8 @@
         showPlaceholder();
         return;
       }
-      // Keep the element in layout for loading, but invisible until decode succeeds.
-      // Never leave a broken <img> visible if the request fails after probing.
-      // Use eager loading: lazy + opacity:0 can stall decode indefinitely in Chromium.
+      // Eager load after a successful probe: lazy + opacity:0 can stall decode in Chromium.
+      // Keep the element in layout (invisible) until decode succeeds; never show a broken <img>.
       image.hidden = false;
       image.classList.remove("is-hidden");
       image.loading = "eager";
@@ -482,12 +481,38 @@
     );
   }
 
-  function setupOptionalProjectGallery(galleryId, gridId, optionalImages) {
+  function toLightboxItems(images, meta) {
+    return images.map(function (item, index) {
+      return {
+        title: meta.title,
+        category: meta.category || "Project screenshot",
+        description: item.alt || meta.description || "",
+        media: {
+          type: "image",
+          src: item.src,
+        },
+        _index: index,
+      };
+    });
+  }
+
+  function openProjectLightbox(images, startIndex, meta) {
+    if (
+      !window.PortfolioLightbox ||
+      typeof window.PortfolioLightbox.open !== "function" ||
+      !images.length
+    ) {
+      return;
+    }
+    window.PortfolioLightbox.open(toLightboxItems(images, meta), startIndex || 0);
+  }
+
+  function setupOptionalProjectGallery(galleryId, gridId, optionalImages, lightboxMeta) {
     const gallery = document.getElementById(galleryId);
     const grid = document.getElementById(gridId);
-    if (!gallery || !grid) return;
+    if (!gallery || !grid) return Promise.resolve([]);
 
-    Promise.all(
+    return Promise.all(
       optionalImages.map(function (item) {
         return probeAsset(item.src).then(function (isAvailable) {
           return isAvailable ? item : null;
@@ -500,40 +525,132 @@
       if (!available.length) {
         gallery.hidden = true;
         gallery.classList.add("is-hidden");
-        return;
+        return available;
       }
 
-      available.forEach(function (item) {
+      const meta = lightboxMeta || {
+        title: "Project screenshot",
+        category: "Project screenshot",
+      };
+
+      available.forEach(function (item, index) {
         const li = document.createElement("li");
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "project-gallery-thumb";
+        button.setAttribute(
+          "aria-label",
+          "Open larger view: " + (item.alt || meta.title || "screenshot")
+        );
         const img = document.createElement("img");
         img.src = item.src;
         img.alt = item.alt;
-        img.loading = "lazy";
+        // Already probed available — eager avoids stalled lazy thumbs offscreen.
+        img.loading = "eager";
         img.decoding = "async";
-        li.appendChild(img);
+        button.appendChild(img);
+        button.addEventListener("click", function () {
+          openProjectLightbox(available, index, meta);
+        });
+        li.appendChild(button);
         grid.appendChild(li);
       });
 
       gallery.hidden = false;
       gallery.classList.remove("is-hidden");
+      return available;
+    });
+  }
+
+  function bindCoverLightbox(imageId, coverItem, galleryImages, meta) {
+    const image = document.getElementById(imageId);
+    if (!image || !coverItem) return;
+
+    function openFromCover() {
+      if (image.hidden || image.classList.contains("is-hidden") || !image.naturalWidth) {
+        return;
+      }
+      const items = [coverItem].concat(galleryImages || []);
+      openProjectLightbox(items, 0, meta);
+    }
+
+    image.style.cursor = "zoom-in";
+    image.setAttribute("tabindex", "0");
+    image.setAttribute(
+      "role",
+      "button"
+    );
+    image.setAttribute(
+      "aria-label",
+      "Open larger view: " + (coverItem.alt || meta.title || "screenshot")
+    );
+    image.addEventListener("click", openFromCover);
+    image.addEventListener("keydown", function (event) {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openFromCover();
+      }
     });
   }
 
   function setupDigitalChinaGallery() {
-    setupOptionalProjectGallery("digital-china-gallery", "digital-china-gallery-grid", [
-      {
-        src: "assets/images/projects/digital-china-01.jpg",
-        alt: "Additional Digital China screenshot 1",
-      },
-      {
-        src: "assets/images/projects/digital-china-02.jpg",
-        alt: "Additional Digital China screenshot 2",
-      },
-      {
-        src: "assets/images/projects/digital-china-03.jpg",
-        alt: "Additional Digital China screenshot 3",
-      },
-    ]);
+    const cover = {
+      src: "assets/images/projects/digital-china.jpg",
+      alt: "Digital China website hero screenshot",
+    };
+    const meta = {
+      title: "Digital China",
+      category: "Project screenshot",
+      description: "Digital China project screenshots",
+    };
+
+    setupOptionalProjectGallery(
+      "digital-china-gallery",
+      "digital-china-gallery-grid",
+      [
+        {
+          src: "assets/images/projects/digital-china-01.jpg",
+          alt: "Additional Digital China screenshot 1",
+        },
+        {
+          src: "assets/images/projects/digital-china-02.jpg",
+          alt: "Additional Digital China screenshot 2",
+        },
+        {
+          src: "assets/images/projects/digital-china-03.jpg",
+          alt: "Additional Digital China screenshot 3",
+        },
+      ],
+      meta
+    ).then(function (galleryImages) {
+      bindCoverLightbox("digital-china-image", cover, galleryImages, meta);
+    });
+  }
+
+  function setupCareerTrackerGallery() {
+    const cover = {
+      src: "assets/images/projects/career-tracker.jpg",
+      alt: "Career Tracker application dashboard",
+    };
+    const meta = {
+      title: "Career Tracker",
+      category: "Project screenshot",
+      description: "Career Tracker project screenshots",
+    };
+
+    setupOptionalProjectGallery(
+      "career-tracker-gallery",
+      "career-tracker-gallery-grid",
+      [
+        {
+          src: "assets/images/projects/career-tracker-01.jpg",
+          alt: "Additional Career Tracker screenshot",
+        },
+      ],
+      meta
+    ).then(function (galleryImages) {
+      bindCoverLightbox("career-tracker-image", cover, galleryImages, meta);
+    });
   }
 
   function setupEcommerceUxUiScreenshot() {
@@ -545,20 +662,37 @@
   }
 
   function setupEcommerceUxUiGallery() {
-    setupOptionalProjectGallery("ecommerce-ux-ui-gallery", "ecommerce-ux-ui-gallery-grid", [
-      {
-        src: "assets/images/projects/ecommerce-ux-ui-01.jpg",
-        alt: "E-commerce UX/UI design or research material 1",
-      },
-      {
-        src: "assets/images/projects/ecommerce-ux-ui-02.jpg",
-        alt: "E-commerce UX/UI design or research material 2",
-      },
-      {
-        src: "assets/images/projects/ecommerce-ux-ui-03.jpg",
-        alt: "E-commerce UX/UI design or research material 3",
-      },
-    ]);
+    const cover = {
+      src: "assets/images/projects/ecommerce-ux-ui.jpg",
+      alt: "E-commerce UX/UI Research & Design — RetroZone cover",
+    };
+    const meta = {
+      title: "E-commerce UX/UI — RetroZone",
+      category: "Project screenshot",
+      description: "RetroZone e-commerce UX/UI design materials",
+    };
+
+    setupOptionalProjectGallery(
+      "ecommerce-ux-ui-gallery",
+      "ecommerce-ux-ui-gallery-grid",
+      [
+        {
+          src: "assets/images/projects/ecommerce-ux-ui-01.jpg",
+          alt: "RetroZone e-commerce UX/UI design or research material 1",
+        },
+        {
+          src: "assets/images/projects/ecommerce-ux-ui-02.jpg",
+          alt: "RetroZone e-commerce UX/UI design or research material 2",
+        },
+        {
+          src: "assets/images/projects/ecommerce-ux-ui-03.jpg",
+          alt: "RetroZone e-commerce UX/UI design or research material 3",
+        },
+      ],
+      meta
+    ).then(function (galleryImages) {
+      bindCoverLightbox("ecommerce-ux-ui-image", cover, galleryImages, meta);
+    });
   }
 
   function setupWebsiteQualityAuditScreenshot() {
@@ -802,6 +936,7 @@
   setupDigitalChinaScreenshot();
   setupDigitalChinaGallery();
   setupCareerTrackerScreenshot();
+  setupCareerTrackerGallery();
   setupRelationalDatabasesScreenshot();
   setupCsharpProjectsScreenshot();
   setupPersonalPortfolioScreenshot();

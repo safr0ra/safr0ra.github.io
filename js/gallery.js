@@ -327,6 +327,51 @@
     }
   }
 
+  /**
+   * Shared lightbox opener for Design Gallery and project screenshot galleries.
+   * items: [{ title, category?, description?, software?, year?, media: { type, src, poster? } }]
+   */
+  function openExternalLightbox(items, startIndex) {
+    if (!Array.isArray(items) || !items.length) return;
+
+    visibleItems = items
+      .filter(function (item) {
+        return (
+          item &&
+          item.media &&
+          typeof item.media.src === "string" &&
+          item.media.src.trim() &&
+          typeof item.media.type === "string" &&
+          ALLOWED_MEDIA_TYPES[item.media.type]
+        );
+      })
+      .map(function (item) {
+        return {
+          title: item.title || "Screenshot",
+          category: item.category || "project",
+          description: item.description || "",
+          software: item.software || "",
+          year: item.year,
+          media: {
+            type: item.media.type,
+            src: item.media.src,
+            poster: item.media.poster || "",
+            thumb: item.media.thumb || "",
+          },
+        };
+      });
+
+    if (!visibleItems.length) return;
+
+    var index = Number(startIndex) || 0;
+    if (index < 0 || index >= visibleItems.length) index = 0;
+    openLightbox(index);
+  }
+
+  window.PortfolioLightbox = {
+    open: openExternalLightbox,
+  };
+
   function closeLightbox() {
     if (!lightboxEl || lightboxEl.hidden) return;
     clearLightboxMedia();
