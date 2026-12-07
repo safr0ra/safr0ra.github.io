@@ -425,14 +425,28 @@
         showPlaceholder();
         return;
       }
+      // Keep the element in layout for loading, but invisible until decode succeeds.
+      // Never leave a broken <img> visible if the request fails after probing.
+      // Use eager loading: lazy + opacity:0 can stall decode indefinitely in Chromium.
       image.hidden = false;
       image.classList.remove("is-hidden");
-      image.loading = "lazy";
+      image.loading = "eager";
       image.decoding = "async";
       image.style.opacity = "0";
       image.style.position = "absolute";
       image.style.inset = "0";
+      image.addEventListener(
+        "error",
+        function onLateError() {
+          image.removeEventListener("error", onLateError);
+          showPlaceholder();
+        },
+        { once: true }
+      );
       image.src = imagePath;
+      if (image.complete && image.naturalWidth) {
+        showImage();
+      }
     });
   }
 
@@ -449,6 +463,14 @@
       "csharp-projects-image",
       "csharp-projects-placeholder",
       "assets/images/projects/csharp-projects.jpg"
+    );
+  }
+
+  function setupCareerTrackerScreenshot() {
+    setupProjectCoverImage(
+      "career-tracker-image",
+      "career-tracker-placeholder",
+      "assets/images/projects/career-tracker.jpg"
     );
   }
 
@@ -779,6 +801,7 @@
   setupHeroPortrait();
   setupDigitalChinaScreenshot();
   setupDigitalChinaGallery();
+  setupCareerTrackerScreenshot();
   setupRelationalDatabasesScreenshot();
   setupCsharpProjectsScreenshot();
   setupPersonalPortfolioScreenshot();
