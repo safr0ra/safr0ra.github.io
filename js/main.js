@@ -488,6 +488,10 @@
           src: "assets/images/projects/personal-portfolio-02.jpg",
           alt: "Additional Personal Portfolio Website screenshot 2",
         },
+        {
+          src: "assets/images/projects/personal-portfolio-03.jpg",
+          alt: "Additional Personal Portfolio Website screenshot 3",
+        },
       ],
       meta
     ).then(function (galleryImages) {
@@ -517,6 +521,10 @@
         {
           src: "assets/images/projects/relational-databases-02.jpg",
           alt: "Additional Relational Database Design & SQL screenshot 2",
+        },
+        {
+          src: "assets/images/projects/relational-databases-03.jpg",
+          alt: "Additional Relational Database Design & SQL screenshot 3",
         },
       ],
       meta
