@@ -1275,6 +1275,19 @@ code {
   color: var(--color-text-muted);
 }
 
+.project-summary a {
+  color: var(--color-accent-text);
+  text-decoration: underline;
+  text-decoration-color: rgba(173, 37, 69, 0.45);
+  text-underline-offset: 0.18em;
+}
+
+.project-summary a:hover,
+.project-summary a:focus-visible {
+  color: var(--color-text);
+  text-decoration-color: rgba(173, 37, 69, 0.8);
+}
+
 .tech-tags {
   display: flex;
   flex-wrap: wrap;
@@ -1362,6 +1375,63 @@ code {
   height: 0.3rem;
   border-radius: 50%;
   background: var(--color-burgundy);
+}
+
+.audit-metrics {
+  margin-top: var(--space-sm);
+  padding: 0.85rem 0.95rem;
+  border: 1px solid rgba(173, 37, 69, 0.28);
+  background:
+    linear-gradient(145deg, rgba(25, 25, 29, 0.92), rgba(117, 15, 40, 0.16));
+}
+
+.audit-metrics-eyebrow {
+  margin: 0 0 0.7rem;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-accent-text);
+}
+
+.audit-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem 0.75rem;
+  margin: 0;
+}
+
+.audit-metric {
+  min-width: 0;
+}
+
+.audit-metric dt {
+  margin: 0 0 0.15rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.audit-metric dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 2vw, 1.4rem);
+  line-height: 1.1;
+  color: var(--color-text);
+}
+
+.audit-metric-unit {
+  margin-left: 0.12rem;
+  font-family: var(--font-body);
+  font-size: 0.72em;
+  color: var(--color-text-subtle);
+}
+
+@media (max-width: 520px) {
+  .audit-metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .project-extra-gallery {

@@ -724,49 +724,37 @@
   }
 
   function setupWebsiteQualityAuditGallery() {
+    const cover = {
+      src: "assets/images/projects/website-quality-audit.jpg",
+      alt: "Cover image for Website Quality Audit & Software Testing on KV.ee",
+    };
+    const meta = {
+      title: "Website Quality Audit & Software Testing",
+      category: "University software testing project",
+      description: "KV.ee website quality audit screenshots",
+    };
+
     setupOptionalProjectGallery(
       "website-quality-audit-gallery",
       "website-quality-audit-gallery-grid",
       [
         {
           src: "assets/images/projects/website-quality-audit-01.jpg",
-          alt: "Website quality audit screenshot or testing documentation 1",
+          alt: "KV.ee W3C HTML validation results",
         },
         {
           src: "assets/images/projects/website-quality-audit-02.jpg",
-          alt: "Website quality audit screenshot or testing documentation 2",
+          alt: "KV.ee mobile responsive testing on device emulation",
         },
         {
           src: "assets/images/projects/website-quality-audit-03.jpg",
-          alt: "Website quality audit screenshot or testing documentation 3",
+          alt: "KV.ee Google Lighthouse performance metrics under Slow 4G",
         },
-      ]
-    );
-  }
-
-  function setupBridgeToChinaScreenshot() {
-    setupProjectCoverImage(
-      "bridge-to-china-image",
-      "bridge-to-china-placeholder",
-      "assets/images/projects/bridge-to-china.jpg"
-    );
-  }
-
-  function setupBridgeToChinaGallery() {
-    setupOptionalProjectGallery("bridge-to-china-gallery", "bridge-to-china-gallery-grid", [
-      {
-        src: "assets/images/projects/bridge-to-china-01.jpg",
-        alt: "Bridge to China BPMN diagram or business documentation 1",
-      },
-      {
-        src: "assets/images/projects/bridge-to-china-02.jpg",
-        alt: "Bridge to China BPMN diagram or business documentation 2",
-      },
-      {
-        src: "assets/images/projects/bridge-to-china-03.jpg",
-        alt: "Bridge to China BPMN diagram or business documentation 3",
-      },
-    ]);
+      ],
+      meta
+    ).then(function (galleryImages) {
+      bindCoverLightbox("website-quality-audit-image", cover, galleryImages, meta);
+    });
   }
 
   /* --------------------------------------------------------------------------
@@ -919,8 +907,6 @@
   setupEcommerceUxUiGallery();
   setupWebsiteQualityAuditScreenshot();
   setupWebsiteQualityAuditGallery();
-  setupBridgeToChinaScreenshot();
-  setupBridgeToChinaGallery();
   setupContactEmail();
   setupCvDownloads();
   setupReveals();

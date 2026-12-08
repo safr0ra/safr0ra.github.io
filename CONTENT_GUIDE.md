@@ -170,7 +170,6 @@ Suggested filenames:
 | C# Programming Projects | `assets/images/projects/csharp-projects.jpg` |
 | E-commerce UX/UI Design | `assets/images/projects/ecommerce-ux-ui.jpg` |
 | Website Quality Audit | `assets/images/projects/website-quality-audit.jpg` |
-| Bridge to China | `assets/images/projects/bridge-to-china.jpg` |
 
 ### Steps
 

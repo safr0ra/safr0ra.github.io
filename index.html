@@ -230,7 +230,6 @@
           <button class="filter-btn" type="button" data-filter="databases">Databases</button>
           <button class="filter-btn" type="button" data-filter="design">Design</button>
           <button class="filter-btn" type="button" data-filter="testing">Testing</button>
-          <button class="filter-btn" type="button" data-filter="business">Business</button>
         </div>
 
         <article class="project-card project-featured" data-category="fullstack">
@@ -653,9 +652,9 @@
                   class="project-card-image is-hidden"
                   id="website-quality-audit-image"
                   data-src="assets/images/projects/website-quality-audit.jpg"
-                  alt="Cover image for Website Quality Audit &amp; Software Testing"
-                  width="800"
-                  height="500"
+                  alt="Cover image for Website Quality Audit &amp; Software Testing on KV.ee"
+                  width="1289"
+                  height="737"
                   loading="lazy"
                   decoding="async"
                   hidden
@@ -665,34 +664,76 @@
                 <p class="project-category">University Software Testing Project, 2026</p>
                 <h3 class="project-title">Website Quality Audit &amp; Software Testing</h3>
                 <p class="project-summary">
-                  An academic website quality assessment project focused on identifying technical issues, evaluating website performance, validating HTML markup and assessing responsive design.
+                  Academic coursework combining a real website quality audit of
+                  <a href="https://www.kv.ee/" target="_blank" rel="noopener noreferrer">KV.ee</a>
+                  with separate software testing exercises. The audit evaluated HTML validity,
+                  responsive behaviour and Lighthouse performance under Slow 4G conditions.
                 </p>
                 <ul class="tech-tags" aria-label="Tools and technologies">
-                  <li>Google Lighthouse</li>
-                  <li>Chrome DevTools</li>
                   <li>W3C Markup Validation Service</li>
+                  <li>Chrome DevTools</li>
+                  <li>Google Lighthouse</li>
                   <li>HTML5</li>
                   <li>CSS3</li>
                 </ul>
+                <div class="audit-metrics" aria-label="KV.ee Lighthouse metrics under Slow 4G">
+                  <p class="audit-metrics-eyebrow">KV.ee · Lighthouse · Slow 4G</p>
+                  <dl class="audit-metrics-grid">
+                    <div class="audit-metric">
+                      <dt>Performance</dt>
+                      <dd>71<span class="audit-metric-unit">/100</span></dd>
+                    </div>
+                    <div class="audit-metric">
+                      <dt>FCP</dt>
+                      <dd>2.2<span class="audit-metric-unit">s</span></dd>
+                    </div>
+                    <div class="audit-metric">
+                      <dt>LCP</dt>
+                      <dd>8.1<span class="audit-metric-unit">s</span></dd>
+                    </div>
+                    <div class="audit-metric">
+                      <dt>TBT</dt>
+                      <dd>180<span class="audit-metric-unit">ms</span></dd>
+                    </div>
+                    <div class="audit-metric">
+                      <dt>CLS</dt>
+                      <dd>0</dd>
+                    </div>
+                    <div class="audit-metric">
+                      <dt>Speed Index</dt>
+                      <dd>2.2<span class="audit-metric-unit">s</span></dd>
+                    </div>
+                  </dl>
+                </div>
                 <details class="project-expand">
-                  <summary>Project details</summary>
+                  <summary>KV.ee website audit</summary>
+                  <p class="project-note">
+                    Findings below refer to the audited public website KV.ee. They are not invented defects.
+                  </p>
                   <ul class="feature-list">
-                    <li>HTML markup validation</li>
-                    <li>Responsive layout testing</li>
-                    <li>Mobile website assessment</li>
-                    <li>Website performance analysis</li>
-                    <li>Largest Contentful Paint (LCP) assessment</li>
-                    <li>Identification of technical and usability issues</li>
-                    <li>Documentation of findings</li>
-                    <li>Preparation of improvement recommendations</li>
+                    <li>W3C HTML markup validation</li>
+                    <li>Identification of invalid HTML attributes and element nesting issues</li>
+                    <li>Responsive testing with iPhone 16 and iPad Pro 13 device emulation</li>
+                    <li>Google Lighthouse performance analysis under Slow 4G conditions</li>
+                    <li>Documentation of findings and optimization recommendations</li>
                   </ul>
-                  <p class="project-examples-label">Additional academic testing experience</p>
+                  <p class="project-examples-label">Audit screenshots</p>
                   <ul class="feature-list">
-                    <li>Test case design</li>
+                    <li>HTML validation results</li>
+                    <li>Mobile responsive testing</li>
+                    <li>Performance metrics</li>
+                  </ul>
+                </details>
+                <details class="project-expand">
+                  <summary>Separate academic testing exercises</summary>
+                  <p class="project-note">
+                    These exercises were completed as separate coursework scenarios and are not presented as defects found on KV.ee.
+                  </p>
+                  <ul class="feature-list">
                     <li>Boundary Value Analysis</li>
-                    <li>Equivalence Partitioning</li>
-                    <li>Black-box Testing</li>
-                    <li>Functional Testing</li>
+                    <li>Nine test cases for an e-commerce discount calculation function</li>
+                    <li>Core Web Vitals interpretation</li>
+                    <li>Severity and Priority classification</li>
                   </ul>
                 </details>
                 <div
@@ -700,74 +741,8 @@
                   id="website-quality-audit-gallery"
                   hidden
                 >
-                  <p class="project-extra-gallery-label">Audit screenshots &amp; testing documentation</p>
+                  <p class="project-extra-gallery-label">Audit screenshots</p>
                   <ul class="project-extra-gallery-grid" id="website-quality-audit-gallery-grid"></ul>
-                </div>
-              </div>
-            </article>
-          </li>
-
-          <li class="project-card" data-category="business">
-            <article>
-              <div class="project-media">
-                <div
-                  class="placeholder-media project-image-slot"
-                  id="bridge-to-china-placeholder"
-                >
-                  <span class="placeholder-label">Bridge to China — Online Language School</span>
-                  <span class="placeholder-hint">Screenshot coming soon</span>
-                </div>
-                <img
-                  class="project-card-image is-hidden"
-                  id="bridge-to-china-image"
-                  data-src="assets/images/projects/bridge-to-china.jpg"
-                  alt="Cover image for Bridge to China — Online Language School"
-                  width="1491"
-                  height="1055"
-                  loading="lazy"
-                  decoding="async"
-                  hidden
-                >
-              </div>
-              <div class="project-body">
-                <p class="project-category">University Business Modeling Project, 2026</p>
-                <h3 class="project-title">Bridge to China — Online Language School</h3>
-                <p class="project-summary">
-                  An academic business concept for an online Chinese language school, focused on educational service design, customer experience and business process modeling.
-                </p>
-                <p class="project-note">
-                  Individual academic project — a business concept for coursework, not an operating company.
-                </p>
-                <ul class="tech-tags" aria-label="Tools and methodologies">
-                  <li>BPMN</li>
-                  <li>Business Process Modeling</li>
-                  <li>Business Analysis</li>
-                  <li>Customer Journey Mapping</li>
-                  <li>Process Visualization</li>
-                  <li>Business Documentation</li>
-                </ul>
-                <details class="project-expand">
-                  <summary>Project details</summary>
-                  <ul class="feature-list">
-                    <li>Development of an online language school concept</li>
-                    <li>Definition of educational services</li>
-                    <li>Customer journey planning</li>
-                    <li>Business process modeling</li>
-                    <li>Visualization of interactions between customers and the company</li>
-                    <li>Documentation of the proposed business processes</li>
-                  </ul>
-                  <p class="project-examples-label">Project scope</p>
-                  <ul class="feature-list">
-                    <li>Individual academic project</li>
-                  </ul>
-                </details>
-                <div
-                  class="project-extra-gallery is-hidden"
-                  id="bridge-to-china-gallery"
-                  hidden
-                >
-                  <p class="project-extra-gallery-label">BPMN diagrams &amp; business documentation</p>
-                  <ul class="project-extra-gallery-grid" id="bridge-to-china-gallery-grid"></ul>
                 </div>
               </div>
             </article>
