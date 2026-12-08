@@ -324,6 +324,90 @@
   }
 
 
+  function setupDigitalChinaScreenshot() {
+    setupProjectCoverImage(
+      "digital-china-image",
+      "digital-china-placeholder",
+      "assets/images/projects/digital-china.jpg"
+    );
+  }
+
+  function setupDigitalChinaGallery() {
+    const cover = {
+      src: "assets/images/projects/digital-china.jpg",
+      alt: "Preview of the Digital China website",
+    };
+    const meta = {
+      title: "Digital China",
+      category: "Live demo project",
+      description: "Digital China website screenshots",
+    };
+
+    setupOptionalProjectGallery(
+      "digital-china-gallery",
+      "digital-china-gallery-grid",
+      [
+        {
+          src: "assets/images/projects/digital-china-01.jpg",
+          alt: "Additional Digital China screenshot 1",
+        },
+        {
+          src: "assets/images/projects/digital-china-02.jpg",
+          alt: "Additional Digital China screenshot 2",
+        },
+        {
+          src: "assets/images/projects/digital-china-03.jpg",
+          alt: "Additional Digital China screenshot 3",
+        },
+      ],
+      meta
+    ).then(function (galleryImages) {
+      bindCoverLightbox("digital-china-image", cover, galleryImages, meta);
+    });
+  }
+
+  function setupCareerTrackerScreenshot() {
+    setupProjectCoverImage(
+      "career-tracker-image",
+      "career-tracker-placeholder",
+      "assets/images/projects/career-tracker.jpg"
+    );
+  }
+
+  function setupCareerTrackerGallery() {
+    const cover = {
+      src: "assets/images/projects/career-tracker.jpg",
+      alt: "Preview of the Career Tracker application",
+    };
+    const meta = {
+      title: "Career Tracker",
+      category: "Live demo project",
+      description: "Career Tracker application screenshots",
+    };
+
+    setupOptionalProjectGallery(
+      "career-tracker-gallery",
+      "career-tracker-gallery-grid",
+      [
+        {
+          src: "assets/images/projects/career-tracker-01.jpg",
+          alt: "Additional Career Tracker screenshot 1",
+        },
+        {
+          src: "assets/images/projects/career-tracker-02.jpg",
+          alt: "Additional Career Tracker screenshot 2",
+        },
+        {
+          src: "assets/images/projects/career-tracker-03.jpg",
+          alt: "Additional Career Tracker screenshot 3",
+        },
+      ],
+      meta
+    ).then(function (galleryImages) {
+      bindCoverLightbox("career-tracker-image", cover, galleryImages, meta);
+    });
+  }
+
   function setupProjectCoverImage(imageId, placeholderId, fallbackPath) {
     const image = document.getElementById(imageId);
     const placeholder = document.getElementById(placeholderId);
@@ -503,10 +587,6 @@
         {
           src: "assets/images/projects/csharp-projects-03.jpg",
           alt: "Additional C# & Object-Oriented Programming screenshot 3",
-        },
-        {
-          src: "assets/images/projects/csharp-projects-04.jpg",
-          alt: "Additional C# & Object-Oriented Programming screenshot 4",
         },
       ],
       meta
@@ -861,6 +941,10 @@
     footerYear.textContent = String(new Date().getFullYear());
   }
 
+  setupDigitalChinaScreenshot();
+  setupDigitalChinaGallery();
+  setupCareerTrackerScreenshot();
+  setupCareerTrackerGallery();
   setupRelationalDatabasesScreenshot();
   setupRelationalDatabasesGallery();
   setupCsharpProjectsScreenshot();
