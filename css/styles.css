@@ -1821,7 +1821,8 @@ code {
 }
 
 .lightbox-media img,
-.lightbox-media video {
+.lightbox-media video,
+.lightbox-media iframe.lightbox-animation-frame {
   display: block;
   max-width: 100%;
   max-height: min(70vh, 40rem);
@@ -1829,6 +1830,14 @@ code {
   height: auto;
   object-fit: contain;
   object-position: center;
+}
+
+.lightbox-media iframe.lightbox-animation-frame {
+  width: 100%;
+  height: auto;
+  max-height: min(70vh, 40rem);
+  border: 0;
+  background: #fff;
 }
 
 .lightbox-meta {
@@ -2499,7 +2508,8 @@ body.lightbox-open {
   }
 
   .lightbox-media img,
-  .lightbox-media video {
+  .lightbox-media video,
+  .lightbox-media iframe.lightbox-animation-frame {
     max-height: min(50vh, 28rem);
   }
 }

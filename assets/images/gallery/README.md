@@ -28,10 +28,11 @@ Missing media files stay hidden even if listed in `gallery-data.js`. Empty categ
 | `software` | No | Software used, e.g. `Adobe Photoshop`, `Figma` |
 | `year` | No | Creation year, e.g. `2026` |
 | `category` | Yes | One of the category ids below |
-| `media.type` | Yes | `image`, `gif`, or `video` |
-| `media.src` | Yes | Path to the main cover file |
-| `media.thumb` | No | Optimized grid preview path |
+| `media.type` | Yes | `image`, `gif`, `video`, or `html` |
+| `media.src` | Yes | Path to the main cover file, or Animate HTML export for `html` |
+| `media.thumb` | Required for `html` | Static carousel preview path |
 | `media.poster` | No | Poster frame for MP4 videos |
+| `media.width` / `media.height` | Recommended for `html` | Original stage size for lightbox aspect ratio |
 | `pages` | No | Extra screens for the same project. Each entry: `{ src, label? }`. The carousel shows one card; the lightbox browses available pages. |
 
 ## Categories
@@ -44,4 +45,4 @@ Missing media files stay hidden even if listed in `gallery-data.js`. Empty categ
 | UI/UX Design | `ui-ux` |
 | Animation | `animate` |
 
-Fullscreen preview preserves original artwork proportions. GIF and MP4 entries support animation playback in the lightbox.
+Fullscreen preview preserves original artwork proportions. GIF and MP4 entries support animation playback in the lightbox. HTML5 Canvas (`html`) entries play inside a lightbox iframe and stop when the lightbox closes.

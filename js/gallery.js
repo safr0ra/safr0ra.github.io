@@ -23,6 +23,7 @@
     image: true,
     gif: true,
     video: true,
+    html: true,
   };
 
   var CATEGORY_LABELS = CATEGORIES.reduce(function (map, item) {
@@ -96,7 +97,7 @@
   function getThumbSrc(item) {
     if (item.media.thumb) return item.media.thumb;
     if (item.media.poster) return item.media.poster;
-    if (item.media.type === "video") return "";
+    if (item.media.type === "video" || item.media.type === "html") return "";
     return item.media.src;
   }
 
@@ -151,10 +152,12 @@
       software: item.software || "",
       year: item.year,
       media: {
-        type: page.type || "image",
+        type: page.type || (item.media && item.media.type) || "image",
         src: page.src,
         poster: page.poster || "",
-        thumb: "",
+        thumb: (item.media && item.media.thumb) || "",
+        width: item.media && item.media.width,
+        height: item.media && item.media.height,
       },
       pageLabel: label,
       pageIndex: pageIndex,
@@ -241,6 +244,7 @@
   function mediaBadge(type) {
     if (type === "video") return '<span class="gallery-media-badge">Video</span>';
     if (type === "gif") return '<span class="gallery-media-badge">GIF</span>';
+    if (type === "html") return '<span class="gallery-media-badge">Animation</span>';
     return "";
   }
 
@@ -511,12 +515,34 @@
       playing.removeAttribute("src");
       playing.load();
     }
+    var frame = lightboxMedia.querySelector("iframe");
+    if (frame) {
+      // Unload the Animate composition so CreateJS playback stops.
+      frame.src = "about:blank";
+    }
     lightboxMedia.innerHTML = "";
   }
 
   function renderLightboxMedia(item) {
     clearLightboxMedia();
     if (!lightboxMedia || !item) return;
+
+    if (item.media.type === "html") {
+      var frame = document.createElement("iframe");
+      frame.className = "lightbox-animation-frame";
+      frame.src = item.media.src;
+      frame.title = item.title || "Animation";
+      frame.setAttribute("loading", "eager");
+      frame.setAttribute("referrerpolicy", "no-referrer");
+      frame.allow = "autoplay";
+      var width = Number(item.media.width) || 0;
+      var height = Number(item.media.height) || 0;
+      if (width > 0 && height > 0) {
+        frame.style.aspectRatio = width + " / " + height;
+      }
+      lightboxMedia.appendChild(frame);
+      return;
+    }
 
     if (item.media.type === "video") {
       var video = document.createElement("video");
@@ -689,7 +715,7 @@
     return Array.prototype.slice
       .call(
         lightboxEl.querySelectorAll(
-          'button:not([hidden]), [href], input, select, textarea, video[controls], [tabindex]:not([tabindex="-1"])'
+          'button:not([hidden]), [href], input, select, textarea, video[controls], iframe, [tabindex]:not([tabindex="-1"])'
         )
       )
       .filter(function (el) {
@@ -758,6 +784,15 @@
       candidates.map(function (item) {
         return probeAsset(item.media.src).then(function (coverAvailable) {
           if (!coverAvailable) return null;
+
+          if (item.media.type === "html") {
+            var thumbPath =
+              typeof item.media.thumb === "string" ? item.media.thumb.trim() : "";
+            if (!thumbPath) return null;
+            return probeAsset(thumbPath).then(function (thumbAvailable) {
+              return thumbAvailable ? Object.assign({}, item) : null;
+            });
+          }
 
           var declaredPages = Array.isArray(item.pages) ? item.pages : [];
           if (!declaredPages.length) {
