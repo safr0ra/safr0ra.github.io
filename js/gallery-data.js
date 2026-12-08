@@ -9,10 +9,13 @@
  *   illustrator        → Illustrator
  *   creative-projects  → Creative Projects
  *   ui-ux              → UI/UX Design
- *   animate            → Animation (when animation assets are available)
+ *   animate            → Animation
  *
  * Multi-page projects may include a `pages` array. The carousel shows one card
  * per project (using `media.src` as the cover); extra pages open in the lightbox.
+ *
+ * HTML5 Canvas animations use media.type = "html" with media.src pointing at the
+ * Animate export and media.thumb for the static carousel preview.
  */
 
 window.GALLERY_ARTWORKS = [
@@ -368,5 +371,39 @@ window.GALLERY_ARTWORKS = [
     year: 2025,
     category: "ui-ux",
     media: { type: "image", src: "assets/images/gallery/figma-bat.jpg" },
+  },
+
+  // Animation — Adobe Animate HTML5 Canvas
+  {
+    id: "animate-car",
+    title: "Car — 2D Animation",
+    description:
+      "Academic Adobe Animate HTML5 Canvas project featuring a looping 2D car animation.",
+    software: "Adobe Animate",
+    year: 2026,
+    category: "animate",
+    media: {
+      type: "html",
+      src: "animation/car1.html",
+      thumb: "assets/images/gallery/animate-car-thumb.jpg",
+      width: 1005,
+      height: 291,
+    },
+  },
+  {
+    id: "animate-goal",
+    title: "Goal — 2D Animation",
+    description:
+      "Academic Adobe Animate HTML5 Canvas project featuring a 2D goal animation.",
+    software: "Adobe Animate",
+    year: 2026,
+    category: "animate",
+    media: {
+      type: "html",
+      src: "animation/goal.html",
+      thumb: "assets/images/gallery/animate-goal-thumb.jpg",
+      width: 1280,
+      height: 1024,
+    },
   },
 ];
