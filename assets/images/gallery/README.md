@@ -37,11 +37,9 @@ Missing media files stay hidden even if listed in `gallery-data.js`. Empty categ
 
 | Label | `category` id |
 | --- | --- |
-| Adobe Photoshop | `photoshop` |
-| Adobe Illustrator | `illustrator` |
-| Adobe Animate | `animate` |
-| Logo & Brand Design | `logo-brand` |
-| Digital Illustration | `digital-illustration` |
-| UI/UX Design | `ui-ux` |
+| Photoshop | `photoshop` |
+| Illustrator | `illustrator` |
+| Creative Projects | `creative-projects` |
+| Animation | `animate` |
 
 Fullscreen preview preserves original artwork proportions. GIF and MP4 entries support animation playback in the lightbox.

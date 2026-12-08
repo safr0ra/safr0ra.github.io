@@ -323,63 +323,6 @@
     });
   }
 
-  function setupDigitalChinaScreenshot() {
-    const image = document.getElementById("digital-china-image");
-    const placeholder = document.getElementById("digital-china-placeholder");
-    if (!image) return;
-
-    const imagePath =
-      image.getAttribute("data-src") || "assets/images/projects/digital-china.jpg";
-
-    function clearLoadingStyles() {
-      image.style.opacity = "";
-      image.style.position = "";
-      image.style.inset = "";
-    }
-
-    function showImage() {
-      if (!image.naturalWidth) return;
-      clearLoadingStyles();
-      image.hidden = false;
-      image.classList.remove("is-hidden");
-      if (placeholder) {
-        placeholder.hidden = true;
-        placeholder.classList.add("is-hidden");
-      }
-    }
-
-    function showPlaceholder() {
-      clearLoadingStyles();
-      image.hidden = true;
-      image.classList.add("is-hidden");
-      image.removeAttribute("src");
-      if (placeholder) {
-        placeholder.hidden = false;
-        placeholder.classList.remove("is-hidden");
-      }
-    }
-
-    showPlaceholder();
-    image.addEventListener("load", showImage);
-    image.addEventListener("error", showPlaceholder);
-
-    probeAsset(imagePath).then(function (isAvailable) {
-      if (!isAvailable) {
-        showPlaceholder();
-        return;
-      }
-      // Keep the image in layout (not display:none) so the browser can load it,
-      // but leave it invisible until the load handler reveals it.
-      image.hidden = false;
-      image.classList.remove("is-hidden");
-      image.loading = image.id === "digital-china-image" ? "eager" : "lazy";
-      image.decoding = "async";
-      image.style.opacity = "0";
-      image.style.position = "absolute";
-      image.style.inset = "0";
-      image.src = imagePath;
-    });
-  }
 
   function setupProjectCoverImage(imageId, placeholderId, fallbackPath) {
     const image = document.getElementById(imageId);
@@ -465,13 +408,6 @@
     );
   }
 
-  function setupCareerTrackerScreenshot() {
-    setupProjectCoverImage(
-      "career-tracker-image",
-      "career-tracker-placeholder",
-      "assets/images/projects/career-tracker.jpg"
-    );
-  }
 
   function setupPersonalPortfolioScreenshot() {
     setupProjectCoverImage(
@@ -691,65 +627,7 @@
     });
   }
 
-  function setupDigitalChinaGallery() {
-    const cover = {
-      src: "assets/images/projects/digital-china.jpg",
-      alt: "Digital China website hero screenshot",
-    };
-    const meta = {
-      title: "Digital China",
-      category: "Project screenshot",
-      description: "Digital China project screenshots",
-    };
 
-    setupOptionalProjectGallery(
-      "digital-china-gallery",
-      "digital-china-gallery-grid",
-      [
-        {
-          src: "assets/images/projects/digital-china-01.jpg",
-          alt: "Additional Digital China screenshot 1",
-        },
-        {
-          src: "assets/images/projects/digital-china-02.jpg",
-          alt: "Additional Digital China screenshot 2",
-        },
-        {
-          src: "assets/images/projects/digital-china-03.jpg",
-          alt: "Additional Digital China screenshot 3",
-        },
-      ],
-      meta
-    ).then(function (galleryImages) {
-      bindCoverLightbox("digital-china-image", cover, galleryImages, meta);
-    });
-  }
-
-  function setupCareerTrackerGallery() {
-    const cover = {
-      src: "assets/images/projects/career-tracker.jpg",
-      alt: "Career Tracker application dashboard",
-    };
-    const meta = {
-      title: "Career Tracker",
-      category: "Project screenshot",
-      description: "Career Tracker project screenshots",
-    };
-
-    setupOptionalProjectGallery(
-      "career-tracker-gallery",
-      "career-tracker-gallery-grid",
-      [
-        {
-          src: "assets/images/projects/career-tracker-01.jpg",
-          alt: "Additional Career Tracker screenshot",
-        },
-      ],
-      meta
-    ).then(function (galleryImages) {
-      bindCoverLightbox("career-tracker-image", cover, galleryImages, meta);
-    });
-  }
 
   function setupEcommerceUxUiScreenshot() {
     setupProjectCoverImage(
@@ -907,7 +785,7 @@
   function setupReveals() {
     const targets = Array.prototype.slice.call(
       document.querySelectorAll(
-        ".section-header, .about-grid, .skills-primary, #projects .filter-bar, .project-featured, .projects-grid, #gallery .section-header, .gallery-empty, .gallery-grid, .timeline, .contact-cta-panel, .contact-cards, .cv-panel"
+        ".section-header, .about-grid, .skills-primary, #projects .filter-bar, .project-featured, .projects-grid, #gallery .section-header, .gallery-empty, .timeline, .contact-cta-panel, .contact-cards, .cv-panel"
       )
     );
 
@@ -983,10 +861,6 @@
     footerYear.textContent = String(new Date().getFullYear());
   }
 
-  setupDigitalChinaScreenshot();
-  setupDigitalChinaGallery();
-  setupCareerTrackerScreenshot();
-  setupCareerTrackerGallery();
   setupRelationalDatabasesScreenshot();
   setupRelationalDatabasesGallery();
   setupCsharpProjectsScreenshot();
