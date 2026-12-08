@@ -10,6 +10,7 @@
     { id: "photoshop", label: "Photoshop" },
     { id: "illustrator", label: "Illustrator" },
     { id: "creative-projects", label: "Creative Projects" },
+    { id: "ui-ux", label: "UI/UX Design" },
     { id: "animate", label: "Animation" },
   ];
 
@@ -50,6 +51,7 @@
   var artworks = [];
   var activeFilter = "all";
   var visibleItems = [];
+  var lightboxItems = [];
   var currentIndex = 0;
   var lastFocused = null;
   var loopEnabled = false;
@@ -96,6 +98,68 @@
     if (item.media.poster) return item.media.poster;
     if (item.media.type === "video") return "";
     return item.media.src;
+  }
+
+  function normalizePage(page, fallbackTitle) {
+    if (!page || typeof page.src !== "string" || !page.src.trim()) return null;
+    var type = typeof page.type === "string" && ALLOWED_MEDIA_TYPES[page.type] ? page.type : "image";
+    return {
+      src: page.src.trim(),
+      type: type,
+      label: typeof page.label === "string" ? page.label.trim() : "",
+      alt: typeof page.alt === "string" && page.alt.trim() ? page.alt.trim() : fallbackTitle || "",
+      poster: typeof page.poster === "string" ? page.poster : "",
+    };
+  }
+
+  function getArtworkPages(item) {
+    if (!item || !item.media) return [];
+    var fallbackTitle = item.title || "";
+    if (Array.isArray(item.pages) && item.pages.length) {
+      return item.pages
+        .map(function (page) {
+          return normalizePage(page, fallbackTitle);
+        })
+        .filter(Boolean);
+    }
+    return [
+      normalizePage(
+        {
+          src: item.media.src,
+          type: item.media.type,
+          poster: item.media.poster || "",
+          label: "",
+          alt: fallbackTitle,
+        },
+        fallbackTitle
+      ),
+    ].filter(Boolean);
+  }
+
+  function toLightboxEntry(item, page, pageIndex, pageCount) {
+    var label = page && page.label ? page.label : "";
+    var description = item.description || "";
+    if (label && pageCount > 1) {
+      description = description
+        ? description + " — " + label + " page"
+        : label + " page";
+    }
+    return {
+      title: item.title || "Artwork",
+      category: item.category || "",
+      description: description,
+      software: item.software || "",
+      year: item.year,
+      media: {
+        type: page.type || "image",
+        src: page.src,
+        poster: page.poster || "",
+        thumb: "",
+      },
+      pageLabel: label,
+      pageIndex: pageIndex,
+      pageCount: pageCount,
+    };
   }
 
   function probeAsset(path) {
@@ -184,6 +248,7 @@
     var thumb = getThumbSrc(item);
     var categoryLabel = CATEGORY_LABELS[item.category] || item.category;
     var year = formatYear(item.year);
+    var pageCount = getArtworkPages(item).length;
     var metaBits = [];
     if (item.software) metaBits.push(escapeHtml(item.software));
     if (year) metaBits.push(escapeHtml(year));
@@ -196,16 +261,24 @@
         '" loading="eager" decoding="async">'
       : '<div class="gallery-thumb-fallback" aria-hidden="true"></div>';
 
+    var pageBadge =
+      pageCount > 1
+        ? '<span class="gallery-media-badge gallery-pages-badge">' +
+          pageCount +
+          " screens</span>"
+        : mediaBadge(item.media.type);
+
     return (
       '<li class="gallery-item">' +
       '<button class="gallery-card" type="button" data-gallery-index="' +
       index +
       '" aria-label="Open ' +
       escapeHtml(item.title) +
+      (pageCount > 1 ? " (" + pageCount + " screens)" : "") +
       ' in fullscreen viewer">' +
       '<span class="gallery-thumb">' +
       thumbMarkup +
-      mediaBadge(item.media.type) +
+      pageBadge +
       "</span>" +
       '<span class="gallery-card-body">' +
       '<span class="gallery-card-category">' +
@@ -379,7 +452,7 @@
     gridEl.querySelectorAll("[data-gallery-index]").forEach(function (button) {
       button.addEventListener("click", function () {
         var index = Number(button.getAttribute("data-gallery-index"));
-        openLightbox(index);
+        openArtworkLightbox(index);
       });
     });
 
@@ -465,13 +538,13 @@
   }
 
   function updateLightbox() {
-    var item = visibleItems[currentIndex];
+    var item = lightboxItems[currentIndex];
     if (!item) return;
 
     renderLightboxMedia(item);
 
     if (lightboxCategory) {
-      lightboxCategory.textContent = CATEGORY_LABELS[item.category] || item.category;
+      lightboxCategory.textContent = CATEGORY_LABELS[item.category] || item.category || "";
     }
     if (lightboxTitle) lightboxTitle.textContent = item.title || "";
     if (lightboxDescription) {
@@ -488,19 +561,22 @@
       lightboxYear.hidden = !year;
     }
     if (lightboxCount) {
-      lightboxCount.textContent =
-        visibleItems.length > 1
-          ? currentIndex + 1 + " / " + visibleItems.length
-          : "";
+      if (item.pageCount > 1) {
+        lightboxCount.textContent = item.pageIndex + 1 + " / " + item.pageCount;
+      } else if (lightboxItems.length > 1) {
+        lightboxCount.textContent = currentIndex + 1 + " / " + lightboxItems.length;
+      } else {
+        lightboxCount.textContent = "";
+      }
     }
 
-    var showNav = visibleItems.length > 1;
+    var showNav = lightboxItems.length > 1;
     if (prevBtn) prevBtn.hidden = !showNav;
     if (nextBtn) nextBtn.hidden = !showNav;
   }
 
   function openLightbox(index) {
-    if (!lightboxEl || !visibleItems.length) return;
+    if (!lightboxEl || !lightboxItems.length) return;
     currentIndex = index;
     lastFocused = document.activeElement;
     updateLightbox();
@@ -511,6 +587,33 @@
     }
   }
 
+  function openArtworkLightbox(artworkIndex) {
+    var artwork = visibleItems[artworkIndex];
+    if (!artwork) return;
+
+    var pages = getArtworkPages(artwork);
+    if (pages.length > 1) {
+      lightboxItems = pages.map(function (page, pageIndex) {
+        return toLightboxEntry(artwork, page, pageIndex, pages.length);
+      });
+      openLightbox(0);
+      return;
+    }
+
+    // Single-screen artworks keep browsing the current filtered carousel set.
+    lightboxItems = visibleItems.map(function (item) {
+      var itemPages = getArtworkPages(item);
+      var page = itemPages[0] || {
+        src: item.media.src,
+        type: item.media.type,
+        label: "",
+        poster: item.media.poster || "",
+      };
+      return toLightboxEntry(item, page, 0, 1);
+    });
+    openLightbox(artworkIndex);
+  }
+
   /**
    * Shared lightbox opener for Design Gallery and project screenshot galleries.
    * items: [{ title, category?, description?, software?, year?, media: { type, src, poster? } }]
@@ -518,7 +621,7 @@
   function openExternalLightbox(items, startIndex) {
     if (!Array.isArray(items) || !items.length) return;
 
-    visibleItems = items
+    lightboxItems = items
       .filter(function (item) {
         return (
           item &&
@@ -529,7 +632,7 @@
           ALLOWED_MEDIA_TYPES[item.media.type]
         );
       })
-      .map(function (item) {
+      .map(function (item, index, list) {
         return {
           title: item.title || "Screenshot",
           category: item.category || "project",
@@ -542,13 +645,15 @@
             poster: item.media.poster || "",
             thumb: item.media.thumb || "",
           },
+          pageIndex: index,
+          pageCount: list.length > 1 ? list.length : 1,
         };
       });
 
-    if (!visibleItems.length) return;
+    if (!lightboxItems.length) return;
 
     var index = Number(startIndex) || 0;
-    if (index < 0 || index >= visibleItems.length) index = 0;
+    if (index < 0 || index >= lightboxItems.length) index = 0;
     openLightbox(index);
   }
 
@@ -559,6 +664,7 @@
   function closeLightbox() {
     if (!lightboxEl || lightboxEl.hidden) return;
     clearLightboxMedia();
+    lightboxItems = [];
     lightboxEl.hidden = true;
     document.body.classList.remove("lightbox-open");
     if (lastFocused && typeof lastFocused.focus === "function") {
@@ -567,14 +673,14 @@
   }
 
   function showPrev() {
-    if (!visibleItems.length) return;
-    currentIndex = (currentIndex - 1 + visibleItems.length) % visibleItems.length;
+    if (!lightboxItems.length) return;
+    currentIndex = (currentIndex - 1 + lightboxItems.length) % lightboxItems.length;
     updateLightbox();
   }
 
   function showNext() {
-    if (!visibleItems.length) return;
-    currentIndex = (currentIndex + 1) % visibleItems.length;
+    if (!lightboxItems.length) return;
+    currentIndex = (currentIndex + 1) % lightboxItems.length;
     updateLightbox();
   }
 
@@ -650,8 +756,41 @@
 
     return Promise.all(
       candidates.map(function (item) {
-        return probeAsset(item.media.src).then(function (isAvailable) {
-          return isAvailable ? item : null;
+        return probeAsset(item.media.src).then(function (coverAvailable) {
+          if (!coverAvailable) return null;
+
+          var declaredPages = Array.isArray(item.pages) ? item.pages : [];
+          if (!declaredPages.length) {
+            return Object.assign({}, item, { pages: undefined });
+          }
+
+          return Promise.all(
+            declaredPages.map(function (page) {
+              var normalized = normalizePage(page, item.title);
+              if (!normalized) return Promise.resolve(null);
+              return probeAsset(normalized.src).then(function (pageAvailable) {
+                return pageAvailable ? normalized : null;
+              });
+            })
+          ).then(function (pageResults) {
+            var availablePages = pageResults.filter(Boolean);
+            if (!availablePages.length) {
+              return Object.assign({}, item, { pages: undefined });
+            }
+            var coverSrc = item.media.src;
+            var coverStillAvailable = availablePages.some(function (page) {
+              return page.src === coverSrc;
+            });
+            return Object.assign({}, item, {
+              media: Object.assign({}, item.media, {
+                src: coverStillAvailable ? coverSrc : availablePages[0].src,
+                type: coverStillAvailable
+                  ? item.media.type
+                  : availablePages[0].type || item.media.type,
+              }),
+              pages: availablePages,
+            });
+          });
         });
       })
     ).then(function (results) {

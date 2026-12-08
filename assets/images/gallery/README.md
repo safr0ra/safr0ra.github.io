@@ -29,9 +29,10 @@ Missing media files stay hidden even if listed in `gallery-data.js`. Empty categ
 | `year` | No | Creation year, e.g. `2026` |
 | `category` | Yes | One of the category ids below |
 | `media.type` | Yes | `image`, `gif`, or `video` |
-| `media.src` | Yes | Path to the main file |
+| `media.src` | Yes | Path to the main cover file |
 | `media.thumb` | No | Optimized grid preview path |
 | `media.poster` | No | Poster frame for MP4 videos |
+| `pages` | No | Extra screens for the same project. Each entry: `{ src, label? }`. The carousel shows one card; the lightbox browses available pages. |
 
 ## Categories
 
@@ -40,6 +41,7 @@ Missing media files stay hidden even if listed in `gallery-data.js`. Empty categ
 | Photoshop | `photoshop` |
 | Illustrator | `illustrator` |
 | Creative Projects | `creative-projects` |
+| UI/UX Design | `ui-ux` |
 | Animation | `animate` |
 
 Fullscreen preview preserves original artwork proportions. GIF and MP4 entries support animation playback in the lightbox.
