@@ -52,6 +52,9 @@
   var visibleItems = [];
   var currentIndex = 0;
   var lastFocused = null;
+  var loopEnabled = false;
+  var loopSetWidth = 0;
+  var normalizingLoop = false;
 
   function isValidArtwork(item) {
     return (
@@ -174,16 +177,92 @@
     return "";
   }
 
+  function buildGalleryCardMarkup(item, index) {
+    var thumb = getThumbSrc(item);
+    var categoryLabel = CATEGORY_LABELS[item.category] || item.category;
+    var year = formatYear(item.year);
+    var metaBits = [];
+    if (item.software) metaBits.push(escapeHtml(item.software));
+    if (year) metaBits.push(escapeHtml(year));
+
+    var thumbMarkup = thumb
+      ? '<img src="' +
+        escapeHtml(thumb) +
+        '" alt="' +
+        escapeHtml(item.title) +
+        '" loading="eager" decoding="async">'
+      : '<div class="gallery-thumb-fallback" aria-hidden="true"></div>';
+
+    return (
+      '<li class="gallery-item">' +
+      '<button class="gallery-card" type="button" data-gallery-index="' +
+      index +
+      '" aria-label="Open ' +
+      escapeHtml(item.title) +
+      ' in fullscreen viewer">' +
+      '<span class="gallery-thumb">' +
+      thumbMarkup +
+      mediaBadge(item.media.type) +
+      "</span>" +
+      '<span class="gallery-card-body">' +
+      '<span class="gallery-card-category">' +
+      escapeHtml(categoryLabel) +
+      "</span>" +
+      '<span class="gallery-card-title">' +
+      escapeHtml(item.title) +
+      "</span>" +
+      '<span class="gallery-card-software">' +
+      metaBits.join(" · ") +
+      "</span>" +
+      "</span>" +
+      "</button>" +
+      "</li>"
+    );
+  }
+
+  function measureLoopSetWidth() {
+    if (!gridEl || !visibleItems.length) return 0;
+    var items = gridEl.querySelectorAll(".gallery-item");
+    var count = visibleItems.length;
+    if (items.length < count * 2) return 0;
+    return items[count].offsetLeft - items[0].offsetLeft;
+  }
+
+  function syncLoopMetrics() {
+    loopSetWidth = loopEnabled ? measureLoopSetWidth() : 0;
+  }
+
+  function normalizeLoopPosition() {
+    if (!trackWrapEl || !loopEnabled || !loopSetWidth || normalizingLoop) return;
+    var left = trackWrapEl.scrollLeft;
+    if (left < loopSetWidth * 0.5) {
+      normalizingLoop = true;
+      trackWrapEl.scrollLeft = left + loopSetWidth;
+      normalizingLoop = false;
+    } else if (left >= loopSetWidth * 1.5) {
+      normalizingLoop = true;
+      trackWrapEl.scrollLeft = left - loopSetWidth;
+      normalizingLoop = false;
+    }
+  }
+
   function updateCarouselNav() {
-    if (!trackWrapEl || !galleryPrevBtn || !galleryNextBtn) return;
+    if (!galleryPrevBtn || !galleryNextBtn) return;
+    if (loopEnabled && visibleItems.length > 0) {
+      galleryPrevBtn.disabled = false;
+      galleryNextBtn.disabled = false;
+      return;
+    }
+    if (!trackWrapEl) return;
     var maxScroll = Math.max(0, trackWrapEl.scrollWidth - trackWrapEl.clientWidth);
     var left = trackWrapEl.scrollLeft;
-    galleryPrevBtn.disabled = left <= 2;
-    galleryNextBtn.disabled = left >= maxScroll - 2;
+    galleryPrevBtn.disabled = left <= 2 || maxScroll <= 2;
+    galleryNextBtn.disabled = left >= maxScroll - 2 || maxScroll <= 2;
   }
 
   function scrollCarousel(direction) {
     if (!trackWrapEl) return;
+    normalizeLoopPosition();
     var amount = Math.max(trackWrapEl.clientWidth * 0.72, 180);
     trackWrapEl.scrollBy({ left: direction * amount, behavior: "smooth" });
   }
@@ -203,11 +282,20 @@
       trackWrapEl.addEventListener(
         "scroll",
         function () {
+          if (!normalizingLoop) normalizeLoopPosition();
           updateCarouselNav();
         },
         { passive: true }
       );
-      window.addEventListener("resize", updateCarouselNav);
+      trackWrapEl.addEventListener("scrollend", function () {
+        normalizeLoopPosition();
+        updateCarouselNav();
+      });
+      window.addEventListener("resize", function () {
+        syncLoopMetrics();
+        normalizeLoopPosition();
+        updateCarouselNav();
+      });
     }
   }
 
@@ -215,6 +303,8 @@
     if (!gridEl) return;
 
     visibleItems = getFilteredArtworks();
+    loopEnabled = false;
+    loopSetWidth = 0;
 
     if (artworks.length === 0) {
       gridEl.innerHTML = "";
@@ -235,50 +325,15 @@
       return;
     }
 
-    gridEl.innerHTML = visibleItems
+    var cardsMarkup = visibleItems
       .map(function (item, index) {
-        var thumb = getThumbSrc(item);
-        var categoryLabel = CATEGORY_LABELS[item.category] || item.category;
-        var year = formatYear(item.year);
-        var metaBits = [];
-        if (item.software) metaBits.push(escapeHtml(item.software));
-        if (year) metaBits.push(escapeHtml(year));
-
-        var thumbMarkup = thumb
-          ? '<img src="' +
-            escapeHtml(thumb) +
-            '" alt="' +
-            escapeHtml(item.title) +
-            '" loading="eager" decoding="async">'
-          : '<div class="gallery-thumb-fallback" aria-hidden="true"></div>';
-
-        return (
-          '<li class="gallery-item">' +
-          '<button class="gallery-card" type="button" data-gallery-index="' +
-          index +
-          '" aria-label="Open ' +
-          escapeHtml(item.title) +
-          ' in fullscreen viewer">' +
-          '<span class="gallery-thumb">' +
-          thumbMarkup +
-          mediaBadge(item.media.type) +
-          "</span>" +
-          '<span class="gallery-card-body">' +
-          '<span class="gallery-card-category">' +
-          escapeHtml(categoryLabel) +
-          "</span>" +
-          '<span class="gallery-card-title">' +
-          escapeHtml(item.title) +
-          "</span>" +
-          '<span class="gallery-card-software">' +
-          metaBits.join(" · ") +
-          "</span>" +
-          "</span>" +
-          "</button>" +
-          "</li>"
-        );
+        return buildGalleryCardMarkup(item, index);
       })
       .join("");
+
+    // Triple the track so the carousel can loop without empty trailing space.
+    loopEnabled = visibleItems.length > 0;
+    gridEl.innerHTML = loopEnabled ? cardsMarkup + cardsMarkup + cardsMarkup : cardsMarkup;
 
     gridEl.querySelectorAll("[data-gallery-index]").forEach(function (button) {
       button.addEventListener("click", function () {
@@ -287,10 +342,13 @@
       });
     });
 
-    if (trackWrapEl) {
-      trackWrapEl.scrollLeft = 0;
-    }
-    window.requestAnimationFrame(updateCarouselNav);
+    window.requestAnimationFrame(function () {
+      syncLoopMetrics();
+      if (trackWrapEl) {
+        trackWrapEl.scrollLeft = loopEnabled && loopSetWidth ? loopSetWidth : 0;
+      }
+      updateCarouselNav();
+    });
   }
 
   function clearLightboxMedia() {
