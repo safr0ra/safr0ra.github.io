@@ -17,7 +17,7 @@
   const emailBtn = document.getElementById("contact-email-btn");
   const emailCard = document.getElementById("contact-email-card");
   const emailText = document.getElementById("contact-email-text");
-  const PORTRAIT_PATH = "assets/images/portrait.jpg";
+  const heroEmailLinks = document.querySelectorAll(".js-hero-email");
 
   /* --------------------------------------------------------------------------
      Utilities
@@ -848,64 +848,6 @@
   }
 
   /* --------------------------------------------------------------------------
-     Hero portrait (hidden until assets/images/portrait.jpg loads)
-     -------------------------------------------------------------------------- */
-
-  function setupHeroPortrait() {
-    const hero = document.getElementById("home");
-    const portrait = document.getElementById("hero-portrait");
-    const image = document.getElementById("hero-portrait-image");
-    if (!hero || !portrait || !image) return;
-
-    const portraitPath =
-      image.getAttribute("data-src") || PORTRAIT_PATH;
-
-    function showPortrait() {
-      if (!image.naturalWidth) return;
-      portrait.hidden = false;
-      portrait.classList.remove("is-hidden");
-      hero.classList.add("has-portrait");
-    }
-
-    function hidePortrait() {
-      portrait.hidden = true;
-      portrait.classList.add("is-hidden");
-      hero.classList.remove("has-portrait");
-      image.removeAttribute("src");
-      image.removeAttribute("fetchpriority");
-    }
-
-    hidePortrait();
-
-    image.addEventListener("load", showPortrait);
-    image.addEventListener("error", hidePortrait);
-
-    function probe(method) {
-      return fetch(portraitPath, { method: method, cache: "no-store" }).then(function (response) {
-        if (response && response.ok) return true;
-        if (method === "HEAD" && response && response.status === 405) {
-          return probe("GET");
-        }
-        return false;
-      });
-    }
-
-    probe("HEAD")
-      .then(function (isAvailable) {
-        if (!isAvailable) {
-          hidePortrait();
-          return;
-        }
-        image.decoding = "async";
-        image.setAttribute("fetchpriority", "high");
-        image.src = portraitPath;
-      })
-      .catch(function () {
-        hidePortrait();
-      });
-  }
-
-  /* --------------------------------------------------------------------------
      Configurable contact email
      -------------------------------------------------------------------------- */
 
@@ -928,6 +870,11 @@
         emailText.removeAttribute("href");
         emailText.textContent = "";
       }
+      heroEmailLinks.forEach(function (link) {
+        link.hidden = true;
+        link.classList.add("is-hidden");
+        link.removeAttribute("href");
+      });
       return;
     }
 
@@ -945,6 +892,12 @@
       emailText.href = mailto;
       emailText.textContent = email;
     }
+
+    heroEmailLinks.forEach(function (link) {
+      link.hidden = false;
+      link.classList.remove("is-hidden");
+      link.href = mailto;
+    });
   }
 
   /* --------------------------------------------------------------------------
@@ -954,7 +907,7 @@
   function setupReveals() {
     const targets = Array.prototype.slice.call(
       document.querySelectorAll(
-        ".section-header, .about-grid, .profile-panels, .skills-primary, .skills-secondary, #projects .filter-bar, .project-featured, .projects-grid, #gallery .section-header, .gallery-empty, .gallery-grid, .timeline, .contact-cta-panel, .contact-cards, .cv-panel"
+        ".section-header, .about-grid, .skills-primary, #projects .filter-bar, .project-featured, .projects-grid, #gallery .section-header, .gallery-empty, .gallery-grid, .timeline, .contact-cta-panel, .contact-cards, .cv-panel"
       )
     );
 
@@ -1030,7 +983,6 @@
     footerYear.textContent = String(new Date().getFullYear());
   }
 
-  setupHeroPortrait();
   setupDigitalChinaScreenshot();
   setupDigitalChinaGallery();
   setupCareerTrackerScreenshot();

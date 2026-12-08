@@ -328,7 +328,7 @@ More detail: [`assets/images/gallery/README.md`](assets/images/gallery/README.md
 
 ---
 
-## 4. Replace your portrait
+## 4. Portrait asset (optional / unused by hero)
 
 Exact path expected by the site:
 
