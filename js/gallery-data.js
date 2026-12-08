@@ -8,7 +8,11 @@
  *   photoshop          → Photoshop
  *   illustrator        → Illustrator
  *   creative-projects  → Creative Projects
+ *   ui-ux              → UI/UX Design
  *   animate            → Animation (when animation assets are available)
+ *
+ * Multi-page projects may include a `pages` array. The carousel shows one card
+ * per project (using `media.src` as the cover); extra pages open in the lightbox.
  */
 
 window.GALLERY_ARTWORKS = [
@@ -322,5 +326,47 @@ window.GALLERY_ARTWORKS = [
     year: 2025,
     category: "creative-projects",
     media: { type: "image", src: "assets/images/gallery/creative-ballet-website.jpg" },
+  },
+
+  // UI/UX Design — Figma academic website concepts
+  {
+    id: "figma-four-paws-atelier",
+    title: "Four Paws Atelier — E-commerce Design",
+    description:
+      "Academic website design concept created in Figma for a pet e-commerce brand, covering key storefront pages.",
+    software: "Figma",
+    year: 2025,
+    category: "ui-ux",
+    media: { type: "image", src: "assets/images/gallery/figma-four-paws-home.jpg" },
+    pages: [
+      { src: "assets/images/gallery/figma-four-paws-home.jpg", label: "Home" },
+      { src: "assets/images/gallery/figma-four-paws-catalog.jpg", label: "Catalog" },
+      { src: "assets/images/gallery/figma-four-paws-about.jpg", label: "About" },
+      { src: "assets/images/gallery/figma-four-paws-contact.jpg", label: "Contact" },
+    ],
+  },
+  {
+    id: "figma-eco-friendly-company",
+    title: "Eco-Friendly Company — Website Concept",
+    description:
+      "Academic website design concept created in Figma for an eco-friendly company, focusing on clear content structure and contact flow.",
+    software: "Figma",
+    year: 2025,
+    category: "ui-ux",
+    media: { type: "image", src: "assets/images/gallery/figma-eco-about.jpg" },
+    pages: [
+      { src: "assets/images/gallery/figma-eco-about.jpg", label: "About" },
+      { src: "assets/images/gallery/figma-eco-contact.jpg", label: "Contact" },
+    ],
+  },
+  {
+    id: "figma-bat-educational",
+    title: "Bat — Educational Website Concept",
+    description:
+      "Academic website design concept created in Figma for an educational project about bats.",
+    software: "Figma",
+    year: 2025,
+    category: "ui-ux",
+    media: { type: "image", src: "assets/images/gallery/figma-bat.jpg" },
   },
 ];
