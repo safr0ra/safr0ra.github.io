@@ -55,6 +55,9 @@
   var loopEnabled = false;
   var loopSetWidth = 0;
   var normalizingLoop = false;
+  var loopReady = false;
+  var loopStartTimer = null;
+  var userScrolledCarousel = false;
 
   function isValidArtwork(item) {
     return (
@@ -232,16 +235,38 @@
     loopSetWidth = loopEnabled ? measureLoopSetWidth() : 0;
   }
 
+  function setTrackScrollLeft(value) {
+    if (!trackWrapEl) return;
+    var previousSnap = trackWrapEl.style.scrollSnapType;
+    trackWrapEl.style.scrollSnapType = "none";
+    trackWrapEl.scrollLeft = value;
+    // Force layout before restoring snap so the browser does not re-snap away.
+    void trackWrapEl.offsetWidth;
+    trackWrapEl.style.scrollSnapType = previousSnap;
+  }
+
+  function jumpToLoopStart() {
+    if (!trackWrapEl || !gridEl) return;
+    syncLoopMetrics();
+    if (!loopEnabled || !loopSetWidth) {
+      setTrackScrollLeft(0);
+      updateCarouselNav();
+      return;
+    }
+    setTrackScrollLeft(loopSetWidth);
+    updateCarouselNav();
+  }
+
   function normalizeLoopPosition() {
-    if (!trackWrapEl || !loopEnabled || !loopSetWidth || normalizingLoop) return;
+    if (!trackWrapEl || !loopEnabled || !loopSetWidth || normalizingLoop || !loopReady) return;
     var left = trackWrapEl.scrollLeft;
     if (left < loopSetWidth * 0.5) {
       normalizingLoop = true;
-      trackWrapEl.scrollLeft = left + loopSetWidth;
+      setTrackScrollLeft(left + loopSetWidth);
       normalizingLoop = false;
     } else if (left >= loopSetWidth * 1.5) {
       normalizingLoop = true;
-      trackWrapEl.scrollLeft = left - loopSetWidth;
+      setTrackScrollLeft(left - loopSetWidth);
       normalizingLoop = false;
     }
   }
@@ -262,6 +287,8 @@
 
   function scrollCarousel(direction) {
     if (!trackWrapEl) return;
+    userScrolledCarousel = true;
+    loopReady = true;
     normalizeLoopPosition();
     var amount = Math.max(trackWrapEl.clientWidth * 0.72, 180);
     trackWrapEl.scrollBy({ left: direction * amount, behavior: "smooth" });
@@ -279,6 +306,14 @@
       });
     }
     if (trackWrapEl) {
+      trackWrapEl.addEventListener(
+        "pointerdown",
+        function () {
+          userScrolledCarousel = true;
+          loopReady = true;
+        },
+        { passive: true }
+      );
       trackWrapEl.addEventListener(
         "scroll",
         function () {
@@ -305,6 +340,12 @@
     visibleItems = getFilteredArtworks();
     loopEnabled = false;
     loopSetWidth = 0;
+    loopReady = false;
+    userScrolledCarousel = false;
+    if (loopStartTimer) {
+      window.clearTimeout(loopStartTimer);
+      loopStartTimer = null;
+    }
 
     if (artworks.length === 0) {
       gridEl.innerHTML = "";
@@ -342,12 +383,50 @@
       });
     });
 
-    window.requestAnimationFrame(function () {
-      syncLoopMetrics();
-      if (trackWrapEl) {
-        trackWrapEl.scrollLeft = loopEnabled && loopSetWidth ? loopSetWidth : 0;
+    // scrollWidth grows as images load; browsers clamp scrollLeft early, so keep
+    // correcting to the middle-set start until layout is stable or the user scrolls.
+    var settleTries = 0;
+
+    function finishLoopStart() {
+      if (userScrolledCarousel) {
+        loopReady = true;
+        return;
       }
-      updateCarouselNav();
+      jumpToLoopStart();
+      settleTries += 1;
+      syncLoopMetrics();
+      var aligned =
+        !loopEnabled ||
+        (loopSetWidth > 0 && Math.abs(trackWrapEl.scrollLeft - loopSetWidth) < 24);
+      if (aligned || settleTries >= 40) {
+        loopReady = true;
+        return;
+      }
+      loopStartTimer = window.setTimeout(finishLoopStart, 50);
+    }
+
+    jumpToLoopStart();
+    window.requestAnimationFrame(function () {
+      jumpToLoopStart();
+      window.requestAnimationFrame(finishLoopStart);
+    });
+
+    gridEl.querySelectorAll("img").forEach(function (img) {
+      if (img.complete) return;
+      img.addEventListener(
+        "load",
+        function () {
+          if (!userScrolledCarousel) jumpToLoopStart();
+        },
+        { once: true }
+      );
+      img.addEventListener(
+        "error",
+        function () {
+          if (!userScrolledCarousel) jumpToLoopStart();
+        },
+        { once: true }
+      );
     });
   }
 
