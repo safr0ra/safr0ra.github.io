@@ -31,6 +31,10 @@
 
   var filtersEl = document.getElementById("gallery-filters");
   var gridEl = document.getElementById("gallery-grid");
+  var carouselEl = document.getElementById("gallery-carousel");
+  var trackWrapEl = document.getElementById("gallery-track-wrap");
+  var galleryPrevBtn = document.getElementById("gallery-prev");
+  var galleryNextBtn = document.getElementById("gallery-next");
   var emptyEl = document.getElementById("gallery-empty");
   var lightboxEl = document.getElementById("lightbox");
   var lightboxMedia = document.getElementById("lightbox-media");
@@ -170,6 +174,43 @@
     return "";
   }
 
+  function updateCarouselNav() {
+    if (!trackWrapEl || !galleryPrevBtn || !galleryNextBtn) return;
+    var maxScroll = Math.max(0, trackWrapEl.scrollWidth - trackWrapEl.clientWidth);
+    var left = trackWrapEl.scrollLeft;
+    galleryPrevBtn.disabled = left <= 2;
+    galleryNextBtn.disabled = left >= maxScroll - 2;
+  }
+
+  function scrollCarousel(direction) {
+    if (!trackWrapEl) return;
+    var amount = Math.max(trackWrapEl.clientWidth * 0.72, 180);
+    trackWrapEl.scrollBy({ left: direction * amount, behavior: "smooth" });
+  }
+
+  function bindCarouselControls() {
+    if (galleryPrevBtn) {
+      galleryPrevBtn.addEventListener("click", function () {
+        scrollCarousel(-1);
+      });
+    }
+    if (galleryNextBtn) {
+      galleryNextBtn.addEventListener("click", function () {
+        scrollCarousel(1);
+      });
+    }
+    if (trackWrapEl) {
+      trackWrapEl.addEventListener(
+        "scroll",
+        function () {
+          updateCarouselNav();
+        },
+        { passive: true }
+      );
+      window.addEventListener("resize", updateCarouselNav);
+    }
+  }
+
   function renderGrid() {
     if (!gridEl) return;
 
@@ -178,16 +219,19 @@
     if (artworks.length === 0) {
       gridEl.innerHTML = "";
       gridEl.classList.add("is-hidden");
+      if (carouselEl) carouselEl.hidden = true;
       if (emptyEl) emptyEl.hidden = false;
       return;
     }
 
     if (emptyEl) emptyEl.hidden = true;
     gridEl.classList.remove("is-hidden");
+    if (carouselEl) carouselEl.hidden = false;
 
     if (visibleItems.length === 0) {
       gridEl.innerHTML =
         '<li class="gallery-empty-filter"><p>No artworks in this category yet.</p></li>';
+      updateCarouselNav();
       return;
     }
 
@@ -242,6 +286,11 @@
         openLightbox(index);
       });
     });
+
+    if (trackWrapEl) {
+      trackWrapEl.scrollLeft = 0;
+    }
+    window.requestAnimationFrame(updateCarouselNav);
   }
 
   function clearLightboxMedia() {
@@ -475,6 +524,7 @@
 
   function init() {
     bindLightboxControls();
+    bindCarouselControls();
 
     loadAvailableArtworks().then(function () {
       if (activeFilter !== "all" && !artworks.some(function (item) {

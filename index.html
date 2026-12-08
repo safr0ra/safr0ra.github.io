@@ -218,7 +218,7 @@
           <p class="section-index">02</p>
           <h2 id="projects-heading" class="section-title">Projects</h2>
           <p class="section-intro">
-            Selected academic and personal projects. Digital China and Career Tracker are live demos; other projects include screenshots when available.
+            Selected academic and personal projects with preview images. Digital China and Career Tracker include working live demos.
           </p>
         </header>
 
@@ -233,7 +233,28 @@
           <button class="filter-btn" type="button" data-filter="business">Business</button>
         </div>
 
-        <article class="project-card project-featured project-featured-text" data-category="fullstack">
+        <article class="project-card project-featured" data-category="fullstack">
+          <div class="project-featured-media">
+            <div
+              class="placeholder-media project-image-slot"
+              id="digital-china-placeholder"
+            >
+              <span class="placeholder-label">Digital China</span>
+              <span class="placeholder-hint">Screenshot coming soon</span>
+            </div>
+            <img
+              class="project-featured-image is-hidden"
+              id="digital-china-image"
+              data-src="assets/images/projects/digital-china.jpg"
+              alt="Preview of the Digital China website"
+              width="1600"
+              height="934"
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+              hidden
+            >
+          </div>
           <div class="project-featured-body">
             <p class="project-eyebrow">Featured · Live demo · University project, 2026</p>
             <h3 class="project-title">Digital China</h3>
@@ -272,10 +293,38 @@
                 rel="noopener noreferrer"
               >Live Demo</a>
             </div>
+            <div
+              class="project-extra-gallery is-hidden"
+              id="digital-china-gallery"
+              hidden
+            >
+              <p class="project-extra-gallery-label">More screenshots</p>
+              <ul class="project-extra-gallery-grid" id="digital-china-gallery-grid"></ul>
+            </div>
           </div>
         </article>
 
-        <article class="project-card project-featured project-featured-secondary project-featured-text" data-category="frontend">
+        <article class="project-card project-featured project-featured-secondary" data-category="frontend">
+          <div class="project-featured-media">
+            <div
+              class="placeholder-media project-image-slot"
+              id="career-tracker-placeholder"
+            >
+              <span class="placeholder-label">Career Tracker</span>
+              <span class="placeholder-hint">Screenshot coming soon</span>
+            </div>
+            <img
+              class="project-featured-image is-hidden"
+              id="career-tracker-image"
+              data-src="assets/images/projects/career-tracker.jpg"
+              alt="Preview of the Career Tracker application"
+              width="1600"
+              height="934"
+              loading="eager"
+              decoding="async"
+              hidden
+            >
+          </div>
           <div class="project-featured-body">
             <p class="project-eyebrow">Featured · Live demo · Personal web application, 2026</p>
             <h3 class="project-title">Career Tracker</h3>
@@ -287,13 +336,11 @@
               Personal project developed using AI-assisted development tools, with a focus on product
               planning, UI/UX design, functional testing and deployment.
             </p>
-            <ul class="tech-tags" aria-label="Technologies and tools">
+            <ul class="tech-tags" aria-label="Technologies">
               <li>Web Development</li>
               <li>UI/UX Design</li>
               <li>Git</li>
               <li>GitHub</li>
-              <li>GitHub Actions</li>
-              <li>GitHub Pages</li>
               <li>QA Testing</li>
             </ul>
             <details class="project-expand">
@@ -324,6 +371,14 @@
                 target="_blank"
                 rel="noopener noreferrer"
               >View on GitHub</a>
+            </div>
+            <div
+              class="project-extra-gallery is-hidden"
+              id="career-tracker-gallery"
+              hidden
+            >
+              <p class="project-extra-gallery-label">More screenshots</p>
+              <ul class="project-extra-gallery-grid" id="career-tracker-gallery-grid"></ul>
             </div>
           </div>
         </article>
@@ -786,9 +841,6 @@
               <div class="skill-row"><dt>SQL</dt><dd>Beginner</dd></div>
               <div class="skill-row"><dt>Relational Databases</dt><dd>Beginner</dd></div>
               <div class="skill-row"><dt>Oracle APEX</dt><dd>Beginner</dd></div>
-              <div class="skill-row"><dt>MySQL</dt><dd>Beginner</dd></div>
-              <div class="skill-row"><dt>PostgreSQL</dt><dd>Theoretical</dd></div>
-              <div class="skill-row"><dt>Microsoft SQL Server</dt><dd>Theoretical</dd></div>
             </dl>
           </article>
 
@@ -797,7 +849,7 @@
               <h3 class="skill-title">UX/UI &amp; Graphic Design</h3>
             </header>
             <dl class="skill-list">
-              <div class="skill-row"><dt>Figma / Prototyping</dt><dd><span class="level-intermediate">Intermediate</span></dd></div>
+              <div class="skill-row"><dt>Prototyping</dt><dd><span class="level-intermediate">Intermediate</span></dd></div>
               <div class="skill-row"><dt>UX Research</dt><dd>Beginner</dd></div>
               <div class="skill-row"><dt>UI Design</dt><dd>Beginner</dd></div>
               <div class="skill-row"><dt>Typography &amp; Composition</dt><dd>Beginner</dd></div>
@@ -814,32 +866,20 @@
               <div class="skill-row"><dt>Software Testing Fundamentals</dt><dd>Beginner</dd></div>
               <div class="skill-row"><dt>Test Case Design</dt><dd>Beginner</dd></div>
               <div class="skill-row"><dt>Functional &amp; Usability Testing</dt><dd>Beginner</dd></div>
-              <div class="skill-row"><dt>W3C Validator / Lighthouse</dt><dd>Beginner</dd></div>
               <div class="skill-row"><dt>ISTQB Fundamentals</dt><dd>Beginner (not certified)</dd></div>
             </dl>
           </article>
 
           <article class="skill-category">
             <header class="skill-category-header">
-              <h3 class="skill-title">Version Control</h3>
-            </header>
-            <dl class="skill-list">
-              <div class="skill-row"><dt>Git</dt><dd><span class="level-intermediate">Intermediate</span></dd></div>
-              <div class="skill-row"><dt>GitHub</dt><dd><span class="level-intermediate">Intermediate</span></dd></div>
-              <div class="skill-row"><dt>GitHub Actions / Pages</dt><dd>Beginner</dd></div>
-            </dl>
-          </article>
-
-          <article class="skill-category skill-category-wide">
-            <header class="skill-category-header">
               <h3 class="skill-title">Business Process Modeling</h3>
             </header>
             <dl class="skill-list">
               <div class="skill-row"><dt>BPMN 2.0</dt><dd>Beginner</dd></div>
-              <div class="skill-row"><dt>Business Process Analysis</dt><dd>Beginner</dd></div>
               <div class="skill-row"><dt>Customer Journey Mapping</dt><dd>Beginner</dd></div>
-              <div class="skill-row"><dt>SDLC Fundamentals</dt><dd>Beginner</dd></div>
               <div class="skill-row"><dt>Data Analysis Basics</dt><dd>Beginner</dd></div>
+              <div class="skill-row"><dt>Business Process Analysis</dt><dd>Beginner</dd></div>
+              <div class="skill-row"><dt>SDLC Fundamentals</dt><dd>Beginner</dd></div>
             </dl>
           </article>
         </div>
@@ -854,7 +894,7 @@
           <p class="section-index">04</p>
           <h2 id="gallery-heading" class="section-title">Design Gallery</h2>
           <p class="section-intro">
-            Academic artwork across Adobe Photoshop, Illustrator, Animate, logo and brand design, digital illustration and UI/UX.
+            Selected academic design exercises. Browse by category or scroll through the gallery.
           </p>
         </header>
 
@@ -866,7 +906,27 @@
           hidden
         ></div>
 
-        <ul class="gallery-grid" id="gallery-grid" aria-live="polite"></ul>
+        <div class="gallery-carousel" id="gallery-carousel" hidden>
+          <button
+            class="gallery-nav gallery-nav-prev"
+            type="button"
+            id="gallery-prev"
+            aria-label="Scroll gallery left"
+          >
+            <span aria-hidden="true">‹</span>
+          </button>
+          <div class="gallery-track-wrap" id="gallery-track-wrap">
+            <ul class="gallery-grid gallery-track" id="gallery-grid" aria-live="polite"></ul>
+          </div>
+          <button
+            class="gallery-nav gallery-nav-next"
+            type="button"
+            id="gallery-next"
+            aria-label="Scroll gallery right"
+          >
+            <span aria-hidden="true">›</span>
+          </button>
+        </div>
 
         <p class="gallery-empty" id="gallery-empty" role="status">
           Academic artworks will appear here as they are published.
