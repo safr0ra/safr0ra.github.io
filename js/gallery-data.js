@@ -1,68 +1,326 @@
 /**
  * Design Gallery data
  * ---------------------
- * Add real academic artworks below. Leave the array empty until files are ready.
- * Empty categories and missing media files stay hidden on the site.
+ * Genuine academic design exercises only.
+ * Empty categories and missing media files stay hidden.
  *
- * Supported categories (use the `id` value):
- *   photoshop            → Adobe Photoshop
- *   illustrator          → Adobe Illustrator
- *   animate              → Adobe Animate
- *   logo-brand           → Logo & Brand Design
- *   digital-illustration → Digital Illustration
- *   ui-ux                → UI/UX Design
- *
- * Supported media.type values:
- *   image → JPG / PNG / WEBP
- *   gif   → animated GIF (plays in fullscreen preview)
- *   video → MP4 (controls for optional playback; optional poster image)
- *
- * Artwork fields:
- *   id          — unique string (required)
- *   title       — project title (required)
- *   description — short English description (optional)
- *   software    — software used (optional)
- *   year        — creation year, e.g. 2026 (optional)
- *   category    — one of the category ids above (required)
- *   media.type  — image | gif | video (required)
- *   media.src   — path to the main file (required)
- *   media.thumb — optional optimized preview/thumbnail path
- *   media.poster — optional poster frame for MP4 videos
- *
- * Example image entry:
- *
- * {
- *   id: "photo-retouch-01",
- *   title: "Portrait Retouch Study",
- *   description: "Academic photo retouching and colour refinement.",
- *   software: "Adobe Photoshop",
- *   year: 2026,
- *   category: "photoshop",
- *   media: {
- *     type: "image",
- *     src: "assets/images/gallery/photo-retouch-01.jpg",
- *     thumb: "assets/images/gallery/photo-retouch-01-thumb.webp"
- *   }
- * }
- *
- * Example animation entry:
- *
- * {
- *   id: "animate-loop-01",
- *   title: "Motion Study",
- *   description: "Short academic 2D animation loop.",
- *   software: "Adobe Animate",
- *   year: 2026,
- *   category: "animate",
- *   media: {
- *     type: "video",
- *     src: "assets/images/gallery/animate-loop-01.mp4",
- *     poster: "assets/images/gallery/animate-loop-01-poster.jpg",
- *     thumb: "assets/images/gallery/animate-loop-01-poster.jpg"
- *   }
- * }
+ * Categories:
+ *   photoshop          → Photoshop
+ *   illustrator        → Illustrator
+ *   creative-projects  → Creative Projects
+ *   animate            → Animation (when animation assets are available)
  */
 
 window.GALLERY_ARTWORKS = [
-  // Add published academic artworks here.
+  // Photoshop
+  {
+    id: "ps-bird-cat-composite",
+    title: "Bird and Cat Composite",
+    description: "Academic photo composite combining animal subjects in a shared scene.",
+    software: "Adobe Photoshop",
+    year: 2025,
+    category: "photoshop",
+    media: { type: "image", src: "assets/images/gallery/photoshop-bird-cat-composite.jpg" },
+  },
+  {
+    id: "ps-bmw-ad",
+    title: "BMW Advertisement Study",
+    description: "Academic advertising layout study built around product photography.",
+    software: "Adobe Photoshop",
+    year: 2025,
+    category: "photoshop",
+    media: { type: "image", src: "assets/images/gallery/photoshop-bmw-ad.jpg" },
+  },
+  {
+    id: "ps-bridge",
+    title: "Bridge Landscape Edit",
+    description: "Academic landscape retouching and tonal refinement exercise.",
+    software: "Adobe Photoshop",
+    year: 2025,
+    category: "photoshop",
+    media: { type: "image", src: "assets/images/gallery/photoshop-bridge.jpg" },
+  },
+  {
+    id: "ps-cowboy",
+    title: "Cowboy Portrait Composite",
+    description: "Academic portrait composite with environmental storytelling.",
+    software: "Adobe Photoshop",
+    year: 2025,
+    category: "photoshop",
+    media: { type: "image", src: "assets/images/gallery/photoshop-cowboy.jpg" },
+  },
+  {
+    id: "ps-headphones",
+    title: "Headphones Product Study",
+    description: "Academic product presentation and lighting study.",
+    software: "Adobe Photoshop",
+    year: 2025,
+    category: "photoshop",
+    media: { type: "image", src: "assets/images/gallery/photoshop-headphones.jpg" },
+  },
+  {
+    id: "ps-historical-composite",
+    title: "Historical Scene Composite",
+    description: "Academic multi-layer composite exploring historical atmosphere.",
+    software: "Adobe Photoshop",
+    year: 2025,
+    category: "photoshop",
+    media: { type: "image", src: "assets/images/gallery/photoshop-historical-composite.jpg" },
+  },
+  {
+    id: "ps-hockey-ad",
+    title: "Hockey Advertisement Study",
+    description: "Academic sports advertisement composition and typography layout.",
+    software: "Adobe Photoshop",
+    year: 2025,
+    category: "photoshop",
+    media: { type: "image", src: "assets/images/gallery/photoshop-hockey-ad.jpg" },
+  },
+  {
+    id: "ps-jeep",
+    title: "Jeep Campaign Visual",
+    description: "Academic automotive campaign visual combining product and environment.",
+    software: "Adobe Photoshop",
+    year: 2025,
+    category: "photoshop",
+    media: { type: "image", src: "assets/images/gallery/photoshop-jeep.jpg" },
+  },
+  {
+    id: "ps-lake",
+    title: "Lake Landscape Retouch",
+    description: "Academic colour grading and landscape cleanup exercise.",
+    software: "Adobe Photoshop",
+    year: 2025,
+    category: "photoshop",
+    media: { type: "image", src: "assets/images/gallery/photoshop-lake.jpg" },
+  },
+  {
+    id: "ps-lion-portrait",
+    title: "Lion Portrait Study",
+    description: "Academic wildlife portrait enhancement and detail refinement.",
+    software: "Adobe Photoshop",
+    year: 2025,
+    category: "photoshop",
+    media: { type: "image", src: "assets/images/gallery/photoshop-lion-portrait.jpg" },
+  },
+  {
+    id: "ps-mountain",
+    title: "Mountain Landscape Study",
+    description: "Academic mountain landscape retouching and contrast control.",
+    software: "Adobe Photoshop",
+    year: 2025,
+    category: "photoshop",
+    media: { type: "image", src: "assets/images/gallery/photoshop-mountain.jpg" },
+  },
+  {
+    id: "ps-protein-ad",
+    title: "Protein Product Advertisement",
+    description: "Academic packaging-focused advertisement layout study.",
+    software: "Adobe Photoshop",
+    year: 2025,
+    category: "photoshop",
+    media: { type: "image", src: "assets/images/gallery/photoshop-protein-ad.jpg" },
+  },
+  {
+    id: "ps-veggies",
+    title: "Vegetable Still-Life Edit",
+    description: "Academic still-life colour correction and composition exercise.",
+    software: "Adobe Photoshop",
+    year: 2025,
+    category: "photoshop",
+    media: { type: "image", src: "assets/images/gallery/photoshop-veggies.jpg" },
+  },
+  {
+    id: "ps-wall",
+    title: "Textured Wall Composite",
+    description: "Academic surface and texture blending exercise.",
+    software: "Adobe Photoshop",
+    year: 2025,
+    category: "photoshop",
+    media: { type: "image", src: "assets/images/gallery/photoshop-wall.jpg" },
+  },
+  {
+    id: "ps-woman-retouch",
+    title: "Portrait Retouch Study",
+    description: "Academic beauty retouching with natural skin detail preservation.",
+    software: "Adobe Photoshop",
+    year: 2025,
+    category: "photoshop",
+    media: { type: "image", src: "assets/images/gallery/photoshop-woman-retouch.jpg" },
+  },
+  {
+    id: "ps-younglady",
+    title: "Young Woman Portrait I",
+    description: "Academic portrait colour and tone refinement exercise.",
+    software: "Adobe Photoshop",
+    year: 2025,
+    category: "photoshop",
+    media: { type: "image", src: "assets/images/gallery/photoshop-younglady.jpg" },
+  },
+  {
+    id: "ps-younglady2",
+    title: "Young Woman Portrait II",
+    description: "Academic portrait lighting and colour balance study.",
+    software: "Adobe Photoshop",
+    year: 2025,
+    category: "photoshop",
+    media: { type: "image", src: "assets/images/gallery/photoshop-younglady2.jpg" },
+  },
+  {
+    id: "ps-youngman",
+    title: "Young Man Portrait",
+    description: "Academic male portrait retouching and tonal consistency exercise.",
+    software: "Adobe Photoshop",
+    year: 2025,
+    category: "photoshop",
+    media: { type: "image", src: "assets/images/gallery/photoshop-youngman.jpg" },
+  },
+
+  // Illustrator
+  {
+    id: "ai-aquarium",
+    title: "Aquarium Illustration",
+    description: "Academic vector illustration exploring underwater composition.",
+    software: "Adobe Illustrator",
+    year: 2025,
+    category: "illustrator",
+    media: { type: "image", src: "assets/images/gallery/illustrator-aquarium.jpg" },
+  },
+  {
+    id: "ai-canadaday",
+    title: "Canada Day Poster",
+    description: "Academic commemorative poster design with vector graphics.",
+    software: "Adobe Illustrator",
+    year: 2025,
+    category: "illustrator",
+    media: { type: "image", src: "assets/images/gallery/illustrator-canadaday.jpg" },
+  },
+  {
+    id: "ai-chess-pawn",
+    title: "Chess Pawn Study",
+    description: "Academic object illustration focusing on form and shading.",
+    software: "Adobe Illustrator",
+    year: 2025,
+    category: "illustrator",
+    media: { type: "image", src: "assets/images/gallery/illustrator-chess-pawn.jpg" },
+  },
+  {
+    id: "ai-chess-rook",
+    title: "Chess Rook Study",
+    description: "Academic vector study of geometric structure and volume.",
+    software: "Adobe Illustrator",
+    year: 2025,
+    category: "illustrator",
+    media: { type: "image", src: "assets/images/gallery/illustrator-chess-rook.jpg" },
+  },
+  {
+    id: "ai-city",
+    title: "Cityscape Illustration",
+    description: "Academic city illustration with simplified architectural shapes.",
+    software: "Adobe Illustrator",
+    year: 2025,
+    category: "illustrator",
+    media: { type: "image", src: "assets/images/gallery/illustrator-city.jpg" },
+  },
+  {
+    id: "ai-egg-coffee",
+    title: "Egg Coffee Still Life",
+    description: "Academic food illustration emphasizing colour and composition.",
+    software: "Adobe Illustrator",
+    year: 2025,
+    category: "illustrator",
+    media: { type: "image", src: "assets/images/gallery/illustrator-egg-coffee.jpg" },
+  },
+  {
+    id: "ai-key-lock",
+    title: "Key and Lock Icons",
+    description: "Academic iconography exercise with clean vector forms.",
+    software: "Adobe Illustrator",
+    year: 2025,
+    category: "illustrator",
+    media: { type: "image", src: "assets/images/gallery/illustrator-key-and-lock.jpg" },
+  },
+  {
+    id: "ai-leprechaun",
+    title: "Leprechaun Character Design",
+    description: "Academic character illustration for seasonal visual storytelling.",
+    software: "Adobe Illustrator",
+    year: 2025,
+    category: "illustrator",
+    media: { type: "image", src: "assets/images/gallery/illustrator-leprechaun.jpg" },
+  },
+  {
+    id: "ai-man-flat",
+    title: "Flat Design Figure",
+    description: "Academic flat-design character study with limited colour palette.",
+    software: "Adobe Illustrator",
+    year: 2025,
+    category: "illustrator",
+    media: { type: "image", src: "assets/images/gallery/illustrator-man-flatdesign.jpg" },
+  },
+  {
+    id: "ai-pixelart1",
+    title: "Pixel Art Study I",
+    description: "Academic pixel-inspired illustration exploring pattern and colour.",
+    software: "Adobe Illustrator",
+    year: 2025,
+    category: "illustrator",
+    media: { type: "image", src: "assets/images/gallery/illustrator-pixelart1.jpg" },
+  },
+  {
+    id: "ai-pixelart2",
+    title: "Pixel Art Study II",
+    description: "Academic pixel-style composition exercise.",
+    software: "Adobe Illustrator",
+    year: 2025,
+    category: "illustrator",
+    media: { type: "image", src: "assets/images/gallery/illustrator-pixelart2.jpg" },
+  },
+  {
+    id: "ai-pixelart3",
+    title: "Pixel Art Study III",
+    description: "Academic pixel illustration focusing on silhouette readability.",
+    software: "Adobe Illustrator",
+    year: 2025,
+    category: "illustrator",
+    media: { type: "image", src: "assets/images/gallery/illustrator-pixelart3.jpg" },
+  },
+  {
+    id: "ai-spiderman",
+    title: "Spider-Man Fan Illustration",
+    description: "Academic character illustration practice using vector techniques.",
+    software: "Adobe Illustrator",
+    year: 2025,
+    category: "illustrator",
+    media: { type: "image", src: "assets/images/gallery/illustrator-spider-man.jpg" },
+  },
+
+  // Creative Projects
+  {
+    id: "creative-ballet-logo",
+    title: "Ballet School Logo",
+    description: "Academic brand mark exploration for a fictional ballet school identity.",
+    software: "Adobe Illustrator",
+    year: 2025,
+    category: "creative-projects",
+    media: { type: "image", src: "assets/images/gallery/creative-ballet-logo.jpg" },
+  },
+  {
+    id: "creative-ballet-favicon",
+    title: "Ballet School Favicon",
+    description: "Academic favicon adaptation derived from the ballet school brand mark.",
+    software: "Adobe Illustrator",
+    year: 2025,
+    category: "creative-projects",
+    media: { type: "image", src: "assets/images/gallery/creative-ballet-favicon.jpg" },
+  },
+  {
+    id: "creative-ballet-website",
+    title: "Ballet School Website Concept",
+    description: "Academic website visual concept connecting logo, layout and brand atmosphere.",
+    software: "Adobe Illustrator / Photoshop",
+    year: 2025,
+    category: "creative-projects",
+    media: { type: "image", src: "assets/images/gallery/creative-ballet-website.jpg" },
+  },
 ];

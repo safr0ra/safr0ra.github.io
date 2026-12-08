@@ -7,12 +7,10 @@
 
   var CATEGORIES = [
     { id: "all", label: "All" },
-    { id: "photoshop", label: "Adobe Photoshop" },
-    { id: "illustrator", label: "Adobe Illustrator" },
-    { id: "animate", label: "Adobe Animate" },
-    { id: "logo-brand", label: "Logo & Brand Design" },
-    { id: "digital-illustration", label: "Digital Illustration" },
-    { id: "ui-ux", label: "UI/UX Design" },
+    { id: "photoshop", label: "Photoshop" },
+    { id: "illustrator", label: "Illustrator" },
+    { id: "creative-projects", label: "Creative Projects" },
+    { id: "animate", label: "Animation" },
   ];
 
   var ALLOWED_CATEGORIES = CATEGORIES.reduce(function (map, item) {
@@ -207,7 +205,7 @@
             escapeHtml(thumb) +
             '" alt="' +
             escapeHtml(item.title) +
-            '" loading="lazy" decoding="async" width="640" height="800">'
+            '" loading="eager" decoding="async">'
           : '<div class="gallery-thumb-fallback" aria-hidden="true"></div>';
 
         return (
