@@ -17,7 +17,7 @@
   const emailBtn = document.getElementById("contact-email-btn");
   const emailCard = document.getElementById("contact-email-card");
   const emailText = document.getElementById("contact-email-text");
-  const PORTRAIT_PATH = "assets/images/portrait.jpg";
+  const heroEmailLinks = document.querySelectorAll(".js-hero-email");
 
   /* --------------------------------------------------------------------------
      Utilities
@@ -481,6 +481,104 @@
     );
   }
 
+  function setupPersonalPortfolioGallery() {
+    const cover = {
+      src: "assets/images/projects/personal-portfolio.jpg",
+      alt: "Cover image for the academic Personal Portfolio Website project",
+    };
+    const meta = {
+      title: "Personal Portfolio Website",
+      category: "Project screenshot",
+      description: "Academic Personal Portfolio Website screenshots",
+    };
+
+    setupOptionalProjectGallery(
+      "personal-portfolio-gallery",
+      "personal-portfolio-gallery-grid",
+      [
+        {
+          src: "assets/images/projects/personal-portfolio-01.jpg",
+          alt: "Additional Personal Portfolio Website screenshot 1",
+        },
+        {
+          src: "assets/images/projects/personal-portfolio-02.jpg",
+          alt: "Additional Personal Portfolio Website screenshot 2",
+        },
+      ],
+      meta
+    ).then(function (galleryImages) {
+      bindCoverLightbox("personal-portfolio-image", cover, galleryImages, meta);
+    });
+  }
+
+  function setupRelationalDatabasesGallery() {
+    const cover = {
+      src: "assets/images/projects/relational-databases.jpg",
+      alt: "Cover image for Relational Database Design & SQL",
+    };
+    const meta = {
+      title: "Relational Database Design & SQL",
+      category: "Project screenshot",
+      description: "Relational database project screenshots",
+    };
+
+    setupOptionalProjectGallery(
+      "relational-databases-gallery",
+      "relational-databases-gallery-grid",
+      [
+        {
+          src: "assets/images/projects/relational-databases-01.jpg",
+          alt: "Additional Relational Database Design & SQL screenshot 1",
+        },
+        {
+          src: "assets/images/projects/relational-databases-02.jpg",
+          alt: "Additional Relational Database Design & SQL screenshot 2",
+        },
+      ],
+      meta
+    ).then(function (galleryImages) {
+      bindCoverLightbox("relational-databases-image", cover, galleryImages, meta);
+    });
+  }
+
+  function setupCsharpProjectsGallery() {
+    const cover = {
+      src: "assets/images/projects/csharp-projects.jpg",
+      alt: "Cover image for C# & Object-Oriented Programming",
+    };
+    const meta = {
+      title: "C# & Object-Oriented Programming",
+      category: "Project screenshot",
+      description: "C# and OOP project screenshots",
+    };
+
+    setupOptionalProjectGallery(
+      "csharp-projects-gallery",
+      "csharp-projects-gallery-grid",
+      [
+        {
+          src: "assets/images/projects/csharp-projects-01.jpg",
+          alt: "Additional C# & Object-Oriented Programming screenshot 1",
+        },
+        {
+          src: "assets/images/projects/csharp-projects-02.jpg",
+          alt: "Additional C# & Object-Oriented Programming screenshot 2",
+        },
+        {
+          src: "assets/images/projects/csharp-projects-03.jpg",
+          alt: "Additional C# & Object-Oriented Programming screenshot 3",
+        },
+        {
+          src: "assets/images/projects/csharp-projects-04.jpg",
+          alt: "Additional C# & Object-Oriented Programming screenshot 4",
+        },
+      ],
+      meta
+    ).then(function (galleryImages) {
+      bindCoverLightbox("csharp-projects-image", cover, galleryImages, meta);
+    });
+  }
+
   function toLightboxItems(images, meta) {
     return images.map(function (item, index) {
       return {
@@ -750,64 +848,6 @@
   }
 
   /* --------------------------------------------------------------------------
-     Hero portrait (hidden until assets/images/portrait.jpg loads)
-     -------------------------------------------------------------------------- */
-
-  function setupHeroPortrait() {
-    const hero = document.getElementById("home");
-    const portrait = document.getElementById("hero-portrait");
-    const image = document.getElementById("hero-portrait-image");
-    if (!hero || !portrait || !image) return;
-
-    const portraitPath =
-      image.getAttribute("data-src") || PORTRAIT_PATH;
-
-    function showPortrait() {
-      if (!image.naturalWidth) return;
-      portrait.hidden = false;
-      portrait.classList.remove("is-hidden");
-      hero.classList.add("has-portrait");
-    }
-
-    function hidePortrait() {
-      portrait.hidden = true;
-      portrait.classList.add("is-hidden");
-      hero.classList.remove("has-portrait");
-      image.removeAttribute("src");
-      image.removeAttribute("fetchpriority");
-    }
-
-    hidePortrait();
-
-    image.addEventListener("load", showPortrait);
-    image.addEventListener("error", hidePortrait);
-
-    function probe(method) {
-      return fetch(portraitPath, { method: method, cache: "no-store" }).then(function (response) {
-        if (response && response.ok) return true;
-        if (method === "HEAD" && response && response.status === 405) {
-          return probe("GET");
-        }
-        return false;
-      });
-    }
-
-    probe("HEAD")
-      .then(function (isAvailable) {
-        if (!isAvailable) {
-          hidePortrait();
-          return;
-        }
-        image.decoding = "async";
-        image.setAttribute("fetchpriority", "high");
-        image.src = portraitPath;
-      })
-      .catch(function () {
-        hidePortrait();
-      });
-  }
-
-  /* --------------------------------------------------------------------------
      Configurable contact email
      -------------------------------------------------------------------------- */
 
@@ -830,6 +870,11 @@
         emailText.removeAttribute("href");
         emailText.textContent = "";
       }
+      heroEmailLinks.forEach(function (link) {
+        link.hidden = true;
+        link.classList.add("is-hidden");
+        link.removeAttribute("href");
+      });
       return;
     }
 
@@ -847,6 +892,12 @@
       emailText.href = mailto;
       emailText.textContent = email;
     }
+
+    heroEmailLinks.forEach(function (link) {
+      link.hidden = false;
+      link.classList.remove("is-hidden");
+      link.href = mailto;
+    });
   }
 
   /* --------------------------------------------------------------------------
@@ -856,7 +907,7 @@
   function setupReveals() {
     const targets = Array.prototype.slice.call(
       document.querySelectorAll(
-        ".section-header, .about-grid, .profile-panels, .skills-primary, .skills-secondary, #projects .filter-bar, .project-featured, .projects-grid, #gallery .section-header, .gallery-empty, .gallery-grid, .timeline, .contact-cta-panel, .contact-cards, .cv-panel"
+        ".section-header, .about-grid, .skills-primary, #projects .filter-bar, .project-featured, .projects-grid, #gallery .section-header, .gallery-empty, .gallery-grid, .timeline, .contact-cta-panel, .contact-cards, .cv-panel"
       )
     );
 
@@ -932,14 +983,16 @@
     footerYear.textContent = String(new Date().getFullYear());
   }
 
-  setupHeroPortrait();
   setupDigitalChinaScreenshot();
   setupDigitalChinaGallery();
   setupCareerTrackerScreenshot();
   setupCareerTrackerGallery();
   setupRelationalDatabasesScreenshot();
+  setupRelationalDatabasesGallery();
   setupCsharpProjectsScreenshot();
+  setupCsharpProjectsGallery();
   setupPersonalPortfolioScreenshot();
+  setupPersonalPortfolioGallery();
   setupEcommerceUxUiScreenshot();
   setupEcommerceUxUiGallery();
   setupWebsiteQualityAuditScreenshot();

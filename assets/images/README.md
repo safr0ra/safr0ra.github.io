@@ -22,7 +22,7 @@ assets/images/portrait.jpg
 ```
 
 3. Prefer a clear portrait crop. The site preserves the original proportions with `object-fit: contain` inside an elegant frame — the image is never stretched.
-4. Refresh the website. When the file is present, the hero portrait frame appears automatically. If the file is missing, the portrait container stays hidden and the hero remains text-focused.
+4. Refresh the website. The live hero is typography-focused and does not render a portrait frame.
 
 Do not commit stock photos or AI-generated stand-ins.
 

@@ -63,7 +63,7 @@ There is **no** Node/npm build pipeline, bundler or CMS in this repository.
 
 ### Implemented
 
-- **Home / hero** — name, professional introduction, call-to-action buttons; optional portrait frame when `assets/images/portrait.jpg` is present
+- **Home / hero** — name, professional introduction, call-to-action buttons; typography-focused hero introduction (no portrait)
 - **About** — biography, languages, strengths and internship preferences
 - **Technical skills** — frontend, backend, databases, tools, UX/UI & design, plus expandable additional competencies
 - **Projects** — seven academic project cards with category filters (`Frontend`, `Backend`, `Full-Stack`, `Databases`, `Design`, `Testing`, `Business`); featured **Digital China** project with Live Demo link and cover image support; expandable project details
@@ -197,7 +197,7 @@ See [`CONTENT_GUIDE.md`](CONTENT_GUIDE.md) and [`assets/images/gallery/README.md
 2. Save it as **`assets/images/portrait.jpg`** (exact filename).
 3. Commit and push (or refresh a local server).
 
-When the file is present, the hero portrait frame appears automatically and keeps original proportions (`object-fit: contain`). If the file is missing, the portrait stays hidden.
+The hero is typography-focused and does not display a portrait. `portrait.jpg` is unused by the live site layout.
 
 Details: [`assets/images/README.md`](assets/images/README.md).
 
@@ -233,7 +233,7 @@ Details: [`assets/documents/README.md`](assets/documents/README.md).
 | SEO & social sharing metadata | Implemented |
 | Academic project cards & filters | Implemented (Digital China cover + Live Demo live; other covers optional) |
 | Design Gallery system | Implemented; awaiting real artwork files and `gallery-data.js` entries |
-| Hero portrait | Implemented; `portrait.jpg` present |
+| Hero | Typography-focused; portrait removed from layout |
 | Contact email controls | Implemented; email configured |
 | CV download plumbing | Implemented; PDF file not yet added |
 | Build tooling / backend | Not in scope for this static site |
