@@ -26,6 +26,23 @@ Upload extra screenshots later with these exact names. They appear automatically
 
 - `career-tracker-01.jpg`
 
+## Personal Portfolio Website additional gallery (optional)
+
+- `personal-portfolio-01.jpg`
+- `personal-portfolio-02.jpg`
+
+## Relational Database Design & SQL additional gallery (optional)
+
+- `relational-databases-01.jpg`
+- `relational-databases-02.jpg`
+
+## C# & Object-Oriented Programming additional gallery (optional)
+
+- `csharp-projects-01.jpg`
+- `csharp-projects-02.jpg`
+- `csharp-projects-03.jpg`
+- `csharp-projects-04.jpg`
+
 ## E-commerce UX/UI additional gallery (optional)
 
 Upload Figma designs or research materials later with these exact names. They appear automatically under the project when present; if missing, the gallery stays hidden. Click a thumbnail to open the larger lightbox view.

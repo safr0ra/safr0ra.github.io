@@ -481,6 +481,104 @@
     );
   }
 
+  function setupPersonalPortfolioGallery() {
+    const cover = {
+      src: "assets/images/projects/personal-portfolio.jpg",
+      alt: "Cover image for the academic Personal Portfolio Website project",
+    };
+    const meta = {
+      title: "Personal Portfolio Website",
+      category: "Project screenshot",
+      description: "Academic Personal Portfolio Website screenshots",
+    };
+
+    setupOptionalProjectGallery(
+      "personal-portfolio-gallery",
+      "personal-portfolio-gallery-grid",
+      [
+        {
+          src: "assets/images/projects/personal-portfolio-01.jpg",
+          alt: "Additional Personal Portfolio Website screenshot 1",
+        },
+        {
+          src: "assets/images/projects/personal-portfolio-02.jpg",
+          alt: "Additional Personal Portfolio Website screenshot 2",
+        },
+      ],
+      meta
+    ).then(function (galleryImages) {
+      bindCoverLightbox("personal-portfolio-image", cover, galleryImages, meta);
+    });
+  }
+
+  function setupRelationalDatabasesGallery() {
+    const cover = {
+      src: "assets/images/projects/relational-databases.jpg",
+      alt: "Cover image for Relational Database Design & SQL",
+    };
+    const meta = {
+      title: "Relational Database Design & SQL",
+      category: "Project screenshot",
+      description: "Relational database project screenshots",
+    };
+
+    setupOptionalProjectGallery(
+      "relational-databases-gallery",
+      "relational-databases-gallery-grid",
+      [
+        {
+          src: "assets/images/projects/relational-databases-01.jpg",
+          alt: "Additional Relational Database Design & SQL screenshot 1",
+        },
+        {
+          src: "assets/images/projects/relational-databases-02.jpg",
+          alt: "Additional Relational Database Design & SQL screenshot 2",
+        },
+      ],
+      meta
+    ).then(function (galleryImages) {
+      bindCoverLightbox("relational-databases-image", cover, galleryImages, meta);
+    });
+  }
+
+  function setupCsharpProjectsGallery() {
+    const cover = {
+      src: "assets/images/projects/csharp-projects.jpg",
+      alt: "Cover image for C# & Object-Oriented Programming",
+    };
+    const meta = {
+      title: "C# & Object-Oriented Programming",
+      category: "Project screenshot",
+      description: "C# and OOP project screenshots",
+    };
+
+    setupOptionalProjectGallery(
+      "csharp-projects-gallery",
+      "csharp-projects-gallery-grid",
+      [
+        {
+          src: "assets/images/projects/csharp-projects-01.jpg",
+          alt: "Additional C# & Object-Oriented Programming screenshot 1",
+        },
+        {
+          src: "assets/images/projects/csharp-projects-02.jpg",
+          alt: "Additional C# & Object-Oriented Programming screenshot 2",
+        },
+        {
+          src: "assets/images/projects/csharp-projects-03.jpg",
+          alt: "Additional C# & Object-Oriented Programming screenshot 3",
+        },
+        {
+          src: "assets/images/projects/csharp-projects-04.jpg",
+          alt: "Additional C# & Object-Oriented Programming screenshot 4",
+        },
+      ],
+      meta
+    ).then(function (galleryImages) {
+      bindCoverLightbox("csharp-projects-image", cover, galleryImages, meta);
+    });
+  }
+
   function toLightboxItems(images, meta) {
     return images.map(function (item, index) {
       return {
@@ -938,8 +1036,11 @@
   setupCareerTrackerScreenshot();
   setupCareerTrackerGallery();
   setupRelationalDatabasesScreenshot();
+  setupRelationalDatabasesGallery();
   setupCsharpProjectsScreenshot();
+  setupCsharpProjectsGallery();
   setupPersonalPortfolioScreenshot();
+  setupPersonalPortfolioGallery();
   setupEcommerceUxUiScreenshot();
   setupEcommerceUxUiGallery();
   setupWebsiteQualityAuditScreenshot();
