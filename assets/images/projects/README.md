@@ -25,22 +25,24 @@ Upload extra screenshots later with these exact names. They appear automatically
 
 - `career-tracker-01.jpg`
 
-## Personal Portfolio Website additional gallery (optional)
+## Personal Portfolio Website additional gallery
 
 - `personal-portfolio-01.jpg`
 - `personal-portfolio-02.jpg`
+- `personal-portfolio-03.jpg`
 
-## Relational Database Design & SQL additional gallery (optional)
+## Relational Database Design & SQL additional gallery
 
 - `relational-databases-01.jpg`
 - `relational-databases-02.jpg`
+- `relational-databases-03.jpg`
 
 ## C# & Object-Oriented Programming additional gallery (optional)
 
 - `csharp-projects-01.jpg`
 - `csharp-projects-02.jpg`
 - `csharp-projects-03.jpg`
-- `csharp-projects-04.jpg`
+- `csharp-projects-04.jpg` (archive; site gallery uses up to three extras)
 
 ## E-commerce UX/UI additional gallery (optional)
 
