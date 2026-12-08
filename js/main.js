@@ -332,38 +332,20 @@
     );
   }
 
-  function setupDigitalChinaGallery() {
-    const cover = {
-      src: "assets/images/projects/digital-china.jpg",
-      alt: "Preview of the Digital China website",
-    };
-    const meta = {
-      title: "Digital China",
-      category: "Live demo project",
-      description: "Digital China website screenshots",
-    };
-
-    setupOptionalProjectGallery(
-      "digital-china-gallery",
-      "digital-china-gallery-grid",
-      [
-        {
-          src: "assets/images/projects/digital-china-01.jpg",
-          alt: "Additional Digital China screenshot 1",
-        },
-        {
-          src: "assets/images/projects/digital-china-02.jpg",
-          alt: "Additional Digital China screenshot 2",
-        },
-        {
-          src: "assets/images/projects/digital-china-03.jpg",
-          alt: "Additional Digital China screenshot 3",
-        },
-      ],
-      meta
-    ).then(function (galleryImages) {
-      bindCoverLightbox("digital-china-image", cover, galleryImages, meta);
-    });
+  function setupDigitalChinaCoverLightbox() {
+    bindCoverLightbox(
+      "digital-china-image",
+      {
+        src: "assets/images/projects/digital-china.jpg",
+        alt: "Preview of the Digital China website",
+      },
+      [],
+      {
+        title: "Digital China",
+        category: "Live demo project",
+        description: "Digital China website preview",
+      }
+    );
   }
 
   function setupCareerTrackerScreenshot() {
@@ -374,38 +356,20 @@
     );
   }
 
-  function setupCareerTrackerGallery() {
-    const cover = {
-      src: "assets/images/projects/career-tracker.jpg",
-      alt: "Preview of the Career Tracker application",
-    };
-    const meta = {
-      title: "Career Tracker",
-      category: "Live demo project",
-      description: "Career Tracker application screenshots",
-    };
-
-    setupOptionalProjectGallery(
-      "career-tracker-gallery",
-      "career-tracker-gallery-grid",
-      [
-        {
-          src: "assets/images/projects/career-tracker-01.jpg",
-          alt: "Additional Career Tracker screenshot 1",
-        },
-        {
-          src: "assets/images/projects/career-tracker-02.jpg",
-          alt: "Additional Career Tracker screenshot 2",
-        },
-        {
-          src: "assets/images/projects/career-tracker-03.jpg",
-          alt: "Additional Career Tracker screenshot 3",
-        },
-      ],
-      meta
-    ).then(function (galleryImages) {
-      bindCoverLightbox("career-tracker-image", cover, galleryImages, meta);
-    });
+  function setupCareerTrackerCoverLightbox() {
+    bindCoverLightbox(
+      "career-tracker-image",
+      {
+        src: "assets/images/projects/career-tracker.jpg",
+        alt: "Preview of the Career Tracker application",
+      },
+      [],
+      {
+        title: "Career Tracker",
+        category: "Live demo project",
+        description: "Career Tracker application preview",
+      }
+    );
   }
 
   function setupProjectCoverImage(imageId, placeholderId, fallbackPath) {
@@ -942,9 +906,9 @@
   }
 
   setupDigitalChinaScreenshot();
-  setupDigitalChinaGallery();
+  setupDigitalChinaCoverLightbox();
   setupCareerTrackerScreenshot();
-  setupCareerTrackerGallery();
+  setupCareerTrackerCoverLightbox();
   setupRelationalDatabasesScreenshot();
   setupRelationalDatabasesGallery();
   setupCsharpProjectsScreenshot();
